@@ -128,7 +128,7 @@ check(contactHtml.includes('name="_honeypot"'), 'Contact page: Contains honeypot
 check(contactHtml.includes('id="form-error-alert"'), 'Contact page: Contains form-error-alert');
 check(contactHtml.includes('id="success-modal"') && contactHtml.includes('opacity-0 pointer-events-none'), 'Contact page: Success modal starts hidden');
 check(!contactHtml.includes('Ada Lovelace') && !contactHtml.includes('12.9165° N'), 'Contact page: No Ada Lovelace placeholder or GPS coordinates');
-check(contactHtml.includes('id="form-topic"') && contactHtml.includes('<noscript>'), 'Contact page: Includes topic selector and noscript email fallback');
+check(contactHtml.includes('id="form-topic"') && contactHtml.includes('id="form-consent"') && contactHtml.includes('<noscript>'), 'Contact page: Includes topic selector, consent checkbox, and noscript email fallback');
 
 // 9. Legal accuracy checks
 const privacyHtml = fs.readFileSync(path.join(rootDir, 'privacy.html'), 'utf8');
@@ -204,6 +204,9 @@ if (fs.existsSync(ardPath)) {
   const ardJson = JSON.parse(fs.readFileSync(ardPath, 'utf8'));
   check(Array.isArray(ardJson.entries) && ardJson.entries.length === 3 && ardJson.host?.identifier === 'panav.xyz', 'dist/.well-known/ard.json valid ARD manifest');
 }
+
+const humansTxt = fs.readFileSync(path.join(rootDir, 'dist/humans.txt'), 'utf8');
+check(humansTxt.includes('https://github.com/Panav-Payappagoudar/ISRO-Hackathon') && !humansTxt.includes('Geospatial-Change-Detection-and-Alert-System') && !humansTxt.includes('Twitter: @panav'), 'dist/humans.txt: Synced with verified portfolio data');
 
 console.log('\n==========================================');
 if (errors.length > 0) {

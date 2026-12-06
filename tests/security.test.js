@@ -63,6 +63,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Research Collaborator',
         email: 'collab@university.edu',
         message: 'Inquiring regarding satellite observation pipeline.',
+        consent: true,
         altcha: altchaPayload
       })
     });
@@ -100,6 +101,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Legit',
         email: 'alice@example.com',
         message: 'Testing production fail closed',
+        consent: true,
         altcha: 'dGVzdA=='
       })
     });
@@ -136,6 +138,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Legit',
         email: 'alice@example.com',
         message: 'Hello world',
+        consent: true,
         altcha: '!!!not-base64-or-json???'
       })
     });
@@ -158,6 +161,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Legit',
         email: 'alice@example.com',
         message: 'Testing forged signature',
+        consent: true,
         altcha: forgedToken
       })
     });
@@ -195,6 +199,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Legit',
         email: 'alice@example.com',
         message: 'Testing expired challenge',
+        consent: true,
         altcha: expiredToken
       })
     });
@@ -225,6 +230,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Legit',
         email: 'alice@example.com',
         message: 'First valid submission',
+        consent: true,
         altcha: freshToken
       })
     });
@@ -238,6 +244,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Legit',
         email: 'alice@example.com',
         message: 'Second replay attempt',
+        consent: true,
         altcha: freshToken
       })
     });
@@ -289,6 +296,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Recovered',
         email: 'alice@example.com',
         message: 'Now with corrected valid inputs.',
+        consent: true,
         altcha: retryToken
       })
     });
@@ -321,7 +329,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
     const rateLimitedSubmit = await submitHandler({
       httpMethod: 'POST',
       headers: { 'client-ip': testIp },
-      body: JSON.stringify({ name: 'Spammer', email: 'spam@test.com', message: 'Hello', altcha: 'token' })
+      body: JSON.stringify({ name: 'Spammer', email: 'spam@test.com', message: 'Hello', consent: true, altcha: 'token' })
     });
     assert.equal(rateLimitedSubmit.statusCode, 429);
     assert.equal(rateLimitedSubmit.headers['Retry-After'], '3600');
@@ -387,6 +395,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Legit',
         email: 'alice@example.com',
         message: 'Inquiring message',
+        consent: true,
         altcha: 'dGVzdA==' // invalid token
       })
     });
@@ -412,6 +421,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         name: 'Alice Legit',
         email: 'alice@example.com',
         message: 'Inquiring message',
+        consent: true,
         altcha: validToken
       })
     });
@@ -505,12 +515,12 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
       submitHandler({
         httpMethod: 'POST',
         headers: { 'client-ip': '198.51.100.30' },
-        body: JSON.stringify({ name: 'Race Tester', email: 'race@example.com', message: 'Concurrent submission A', altcha: raceToken })
+        body: JSON.stringify({ name: 'Race Tester', email: 'race@example.com', message: 'Concurrent submission A', consent: true, altcha: raceToken })
       }),
       submitHandler({
         httpMethod: 'POST',
         headers: { 'client-ip': '198.51.100.31' },
-        body: JSON.stringify({ name: 'Race Tester', email: 'race@example.com', message: 'Concurrent submission B', altcha: raceToken })
+        body: JSON.stringify({ name: 'Race Tester', email: 'race@example.com', message: 'Concurrent submission B', consent: true, altcha: raceToken })
       })
     ]);
 
@@ -524,7 +534,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
       httpMethod: 'POST',
       path: '/.netlify/functions/api/submit',
       headers: { 'client-ip': '198.51.100.32' },
-      body: JSON.stringify({ name: 'Cross Tester', email: 'cross@example.com', message: 'Cross-endpoint replay attempt', altcha: raceToken })
+      body: JSON.stringify({ name: 'Cross Tester', email: 'cross@example.com', message: 'Cross-endpoint replay attempt', consent: true, altcha: raceToken })
     });
     assert.equal(crossEndpointRes.statusCode, 400);
     assert.equal(JSON.parse(crossEndpointRes.body).code, 'REPLAY_REJECTED');
@@ -556,11 +566,28 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         email: 'topic@example.com',
         topic: 'Injected\r\nHeader',
         message: 'Testing invalid topic value',
+        consent: true,
         altcha: 'token'
       })
     });
     assert.equal(badTopicRes.statusCode, 400);
     assert.equal(JSON.parse(badTopicRes.body).code, 'INVALID_PAYLOAD');
+
+    // Missing/false consent rejected by Zod schema
+    const missingConsentRes = await submitHandler({
+      httpMethod: 'POST',
+      headers: { 'client-ip': '198.51.100.40' },
+      body: JSON.stringify({
+        name: 'Consent Tester',
+        email: 'consent@example.com',
+        topic: 'General Inquiry',
+        message: 'Testing required consent boolean.',
+        consent: false,
+        altcha: 'token'
+      })
+    });
+    assert.equal(missingConsentRes.statusCode, 400);
+    assert.equal(JSON.parse(missingConsentRes.body).code, 'INVALID_PAYLOAD');
 
     // Valid topic passes schema and ALTCHA down to SMTP check
     const topicCh = await createChallenge({ hmacKey: key, maxNumber: 1000, expires: new Date(Date.now() + 300000) });
@@ -581,6 +608,7 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
         email: 'topic@example.com',
         topic: 'Research Collaboration',
         message: 'Valid topic submission test.',
+        consent: true,
         altcha: topicToken
       })
     });

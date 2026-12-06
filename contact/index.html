@@ -220,6 +220,23 @@
               <textarea id="form-message" name="message" rows="5" required aria-required="true" class="w-full px-3.5 py-3 bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] placeholder:text-neutral-400 font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors resize-y" placeholder="Share details regarding your inquiry, project, or question..."></textarea>
             </div>
 
+            <!-- Voluntary Communication Consent -->
+            <div class="pt-1">
+              <div class="flex items-start gap-3 p-3.5 rounded-[6px] bg-[#F9F9F9] border border-neutral-300 focus-within:border-[#111111] transition-colors">
+                <input
+                  type="checkbox"
+                  id="form-consent"
+                  name="consent"
+                  required
+                  aria-required="true"
+                  class="mt-0.5 h-4 w-4 shrink-0 rounded border-neutral-300 accent-[#111111] cursor-pointer"
+                />
+                <label for="form-consent" class="text-xs sm:text-[13px] font-sans text-neutral-600 leading-relaxed cursor-pointer">
+                  I voluntarily submit this information and acknowledge that it will be used solely to respond to my inquiry, in accordance with the <a href="/privacy.html" class="underline text-[#111111] hover:text-neutral-600 transition-colors">Privacy Policy</a>. <span class="text-neutral-400" aria-hidden="true">*</span>
+                </label>
+              </div>
+            </div>
+
             <!-- ALTCHA Verification -->
             <div class="pt-1">
               <altcha-widget

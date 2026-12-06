@@ -194,7 +194,7 @@ const llmsTxt = `# Panav Payappagoudar
 ## Portfolio Sections
 
 - [Home](https://panav.xyz/): Personal introduction and research/engineering overview.
-- [Work](https://panav.xyz/work): Complete index of 12 software, ML, remote sensing, decentralized systems, and robotics projects.
+- [Work](https://panav.xyz/work): Complete index of ${portfolioData.projects.length} software, ML, remote sensing, decentralized systems, and robotics projects.
 - [Experience](https://panav.xyz/experience): Fellowships, open-source contributions, internships, and technical tutoring history.
 - [Achievements](https://panav.xyz/achievements): Verified hackathon placements (including 1x Winner, 2x Runner-up, 11x Finalist record) and competitive program selections.
 - [About](https://panav.xyz/about): Education at VIT-AP University, technical skills across ML/systems/hardware, and independent ventures.
@@ -321,7 +321,7 @@ const ardManifest = {
       displayName: 'Complete Technical Portfolio Reference (llms-full.txt)',
       type: 'text/markdown',
       url: 'https://panav.xyz/llms-full.txt',
-      description: 'Structured markdown catalog of all 12 projects, 10 experience entries, 9 achievements, education, and technical skills.',
+      description: `Structured markdown catalog of all ${portfolioData.projects.length} projects, ${portfolioData.experience.length} experience entries, ${portfolioData.achievements.length} achievements, education, and technical skills.`,
       representativeQueries: [
         'What projects has Panav Payappagoudar built?',
         'What experience and hackathons does Panav Payappagoudar have?'
@@ -336,3 +336,33 @@ const ardManifest = {
 
 fs.writeFileSync(path.join(wellKnownDir, 'ard.json'), JSON.stringify(ardManifest, null, 2) + '\n', 'utf8');
 console.log('[SUCCESS] .well-known/ard.json generated');
+
+// -------------------------------------------------------------
+// 6. Generate humans.txt from single-source portfolioData
+// -------------------------------------------------------------
+const humansTxt = `/* TEAM */
+Name: ${portfolioData.personalInfo.name}
+Role: ${portfolioData.personalInfo.title}
+Contact: ${portfolioData.personalInfo.email.replace('@', ' [at] ')}
+Location: ${portfolioData.personalInfo.location}
+Website: https://panav.xyz/
+
+/* ABOUT */
+${portfolioData.personalInfo.headline}
+${portfolioData.personalInfo.subline}
+
+/* EDUCATION */
+${portfolioData.education.map(e => `- ${e.institution} — ${e.degree} (${e.period}): ${e.detail}`).join('\n')}
+
+/* EXPERIENCE (${portfolioData.experience.length}) */
+${portfolioData.experience.map(e => `- ${e.role} @ ${e.organization} (${e.period}) [${e.type}]`).join('\n')}
+
+/* PROJECTS (${portfolioData.projects.length}) */
+${portfolioData.projects.map(p => `- ${p.title} (${p.year}): ${p.subtitle}${p.repoUrl ? `\n  URL: ${p.repoUrl}` : ''}`).join('\n')}
+
+/* PROFILES */
+${portfolioData.socials.map(s => `${s.name}: ${s.url}`).join('\n')}
+`;
+
+fs.writeFileSync(path.join(publicDir, 'humans.txt'), humansTxt, 'utf8');
+console.log('[SUCCESS] humans.txt generated');

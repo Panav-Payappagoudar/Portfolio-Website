@@ -66,6 +66,9 @@ const submissionSchema = z.object({
     ])
     .optional(),
 
+  consent: z
+    .literal(true, { message: 'Please confirm your communication consent before submitting.' }),
+
   altcha: z
     .string({ required_error: 'CAPTCHA verification token is required' })
     .trim()

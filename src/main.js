@@ -518,12 +518,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const emailInput = contactForm.querySelector('input[name="email"]');
       const topicSelect = contactForm.querySelector('select[name="topic"]');
       const messageInput = contactForm.querySelector('textarea[name="message"]');
+      const consentInput = contactForm.querySelector('input[name="consent"]');
       const honeypotVal = contactForm.querySelector('input[name="_honeypot"]')?.value || '';
 
       const nameVal = nameInput?.value?.trim() || '';
       const emailVal = emailInput?.value?.trim() || '';
       const topicVal = topicSelect?.value?.trim() || '';
       const messageVal = messageInput?.value?.trim() || '';
+      const hasConsent = Boolean(consentInput?.checked);
 
       // Client-side validation mirroring server checks (prevents consuming valid ALTCHA token on typos)
       if (nameVal.length < 2) {
@@ -542,6 +544,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (messageVal.length < 5) {
         showFormError('Please write a message containing at least 5 characters.');
         messageInput?.focus();
+        return;
+      }
+
+      if (!hasConsent) {
+        showFormError('Please confirm the communication consent checkbox before submitting.');
+        consentInput?.focus();
         return;
       }
 
@@ -570,6 +578,7 @@ document.addEventListener('DOMContentLoaded', () => {
         email: emailVal,
         ...(topicVal ? { topic: topicVal } : {}),
         message: messageVal,
+        consent: hasConsent,
         altcha: altchaPayload,
         _honeypot: honeypotVal
       };
