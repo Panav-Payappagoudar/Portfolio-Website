@@ -39,6 +39,7 @@
     <meta name="twitter:image" content="https://panav.xyz/og-image.png">
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://panav.xyz/#website","name":"Panav Payappagoudar","url":"https://panav.xyz/","author":{"@id":"https://panav.xyz/#person"},"publisher":{"@id":"https://panav.xyz/#person"}},{"@type":"Person","@id":"https://panav.xyz/#person","name":"Panav Payappagoudar","url":"https://panav.xyz/","email":"mailto:panav.p@proton.me","jobTitle":"Computer Science Undergraduate & Applied ML Engineer","description":"Building software across applied machine learning, distributed systems, and embedded robotics.","affiliation":{"@type":"CollegeOrUniversity","name":"VIT-AP University"},"knowsAbout":["Applied Machine Learning","Computer Vision","Distributed Systems","Remote Sensing & Geospatial Analysis","Embedded Robotics","Rust","Python"],"sameAs":["https://github.com/Panav-Payappagoudar","https://linkedin.com/in/panav-payappagoudar","https://panav-payappagoudar.medium.com/","https://cal.com/panav-payappagoudar/consulting"]},{"@type":"ContactPage","@id":"https://panav.xyz/contact#webpage","url":"https://panav.xyz/contact","name":"Contact Panav Payappagoudar","description":"Get in touch with Panav Payappagoudar via direct email, Cal.com, or the verified contact form for internships and engineering research.","isPartOf":{"@id":"https://panav.xyz/#website"},"mainEntity":{"@id":"https://panav.xyz/#person"}}]}</script>
+    <script>(()=>{try{var s=localStorage.getItem('panav-theme'),d=matchMedia('(prefers-color-scheme:dark)').matches,t=s?s==='dark':d;if(t){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}}catch{}})();</script>
     <link rel="stylesheet" href="/src/index.css">
   
 </head>
@@ -110,12 +111,24 @@
         <a href="/contact" class="nav-cta" id="nav-contact-cta" role="menuitem" aria-current="page">Contact</a>
       </div>
 
-      <!-- Mobile Hamburger Toggle -->
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Drawer Backdrop Overlay -->
@@ -266,24 +279,24 @@
         </div>
       </div>
     </div>
-  </main>
 
-  <!-- Global Success Notification Modal -->
-  <div id="success-modal" class="case-modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="modal-success-title">
-    <div class="case-modal-panel w-full max-w-md bg-[#FFFFFF] border border-neutral-300 rounded-[6px] p-6 sm:p-8 text-left space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <span class="text-sm font-sans font-medium text-neutral-500">Confirmation</span>
-        <button type="button" class="close-success-btn p-2 min-w-[44px] min-h-[44px] text-neutral-500 hover:text-[#111111] inline-flex items-center justify-center" aria-label="Close Notification">✕</button>
+    <!-- Global Success Notification Modal -->
+    <div id="success-modal" class="case-modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="modal-success-title">
+      <div class="case-modal-panel w-full max-w-md bg-[#FFFFFF] border border-neutral-300 rounded-[6px] p-6 sm:p-8 text-left space-y-5 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-sans font-medium text-neutral-500">Confirmation</span>
+          <button type="button" class="close-success-btn p-2 min-w-[44px] min-h-[44px] text-neutral-500 hover:text-[#111111] inline-flex items-center justify-center" aria-label="Close Notification">✕</button>
+        </div>
+        <h2 id="modal-success-title" class="font-heading text-2xl font-bold text-[#111111] tracking-tight">Message Sent</h2>
+        <p class="text-sm text-neutral-600 leading-relaxed font-sans">
+          Thank you for reaching out. Your message has been verified and sent. I will get back to you soon.
+        </p>
+        <button type="button" class="close-success-btn w-full py-3 min-h-[44px] bg-[#111111] text-white font-sans font-medium rounded-[6px] hover:bg-neutral-800 transition-colors text-sm">
+          Close
+        </button>
       </div>
-      <h2 id="modal-success-title" class="font-heading text-2xl font-bold text-[#111111] tracking-tight">Message Sent</h2>
-      <p class="text-sm text-neutral-600 leading-relaxed font-sans">
-        Thank you for reaching out. Your message has been verified and sent. I will get back to you soon.
-      </p>
-      <button type="button" class="close-success-btn w-full py-3 min-h-[44px] bg-[#111111] text-white font-sans font-medium rounded-[6px] hover:bg-neutral-800 transition-colors text-sm">
-        Close
-      </button>
     </div>
-  </div>
+  </main>
 
   
     <footer class="py-10 sm:py-12 border-t border-neutral-200 bg-[#FFFFFF] text-[13px] sm:text-sm font-sans text-neutral-500">

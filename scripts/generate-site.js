@@ -166,6 +166,7 @@ function renderHead(pageTitle, pageDescription, canonicalPath = '/', options = {
     <meta name="twitter:image" content="https://panav.xyz/og-image.png">
 
     ${includeJsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
+    <script>(()=>{try{var s=localStorage.getItem('panav-theme'),d=matchMedia('(prefers-color-scheme:dark)').matches,t=s?s==='dark':d;if(t){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}}catch{}})();</script>
     <link rel="stylesheet" href="/src/index.css">
   `;
 }
@@ -243,12 +244,24 @@ function renderNav(activePage = 'home') {
         <a href="/contact" class="nav-cta" id="nav-contact-cta" role="menuitem"${activePage === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
       </div>
 
-      <!-- Mobile Hamburger Toggle -->
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Drawer Backdrop Overlay -->
@@ -961,24 +974,24 @@ function generateContactPage() {
         </div>
       </div>
     </div>
-  </main>
 
-  <!-- Global Success Notification Modal -->
-  <div id="success-modal" class="case-modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="modal-success-title">
-    <div class="case-modal-panel w-full max-w-md bg-[#FFFFFF] border border-neutral-300 rounded-[6px] p-6 sm:p-8 text-left space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <span class="text-sm font-sans font-medium text-neutral-500">Confirmation</span>
-        <button type="button" class="close-success-btn p-2 min-w-[44px] min-h-[44px] text-neutral-500 hover:text-[#111111] inline-flex items-center justify-center" aria-label="Close Notification">✕</button>
+    <!-- Global Success Notification Modal -->
+    <div id="success-modal" class="case-modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="modal-success-title">
+      <div class="case-modal-panel w-full max-w-md bg-[#FFFFFF] border border-neutral-300 rounded-[6px] p-6 sm:p-8 text-left space-y-5 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-sans font-medium text-neutral-500">Confirmation</span>
+          <button type="button" class="close-success-btn p-2 min-w-[44px] min-h-[44px] text-neutral-500 hover:text-[#111111] inline-flex items-center justify-center" aria-label="Close Notification">✕</button>
+        </div>
+        <h2 id="modal-success-title" class="font-heading text-2xl font-bold text-[#111111] tracking-tight">Message Sent</h2>
+        <p class="text-sm text-neutral-600 leading-relaxed font-sans">
+          Thank you for reaching out. Your message has been verified and sent. I will get back to you soon.
+        </p>
+        <button type="button" class="close-success-btn w-full py-3 min-h-[44px] bg-[#111111] text-white font-sans font-medium rounded-[6px] hover:bg-neutral-800 transition-colors text-sm">
+          Close
+        </button>
       </div>
-      <h2 id="modal-success-title" class="font-heading text-2xl font-bold text-[#111111] tracking-tight">Message Sent</h2>
-      <p class="text-sm text-neutral-600 leading-relaxed font-sans">
-        Thank you for reaching out. Your message has been verified and sent. I will get back to you soon.
-      </p>
-      <button type="button" class="close-success-btn w-full py-3 min-h-[44px] bg-[#111111] text-white font-sans font-medium rounded-[6px] hover:bg-neutral-800 transition-colors text-sm">
-        Close
-      </button>
     </div>
-  </div>
+  </main>
 
   ${renderFooter()}
   <script type="module" src="/src/main.js"></script>
@@ -1019,13 +1032,13 @@ function generatePrivacyPage() {
         <h2>1. Information Collected &amp; Technical Logs</h2>
         <p>Information processed when you visit or use the website falls into three narrow categories:</p>
         <ul>
-          <li><strong>Contact Form Submissions:</strong> When you submit the contact form, you provide your <strong>Name</strong>, <strong>Email Address</strong>, optional <strong>Topic</strong>, and <strong>Message Content</strong> so I can identify and reply to your inquiry (an invisible honeypot field is also present strictly to filter automated spam).</li>
+          <li><strong>Contact Form Submissions:</strong> When you submit the contact form, you provide your <strong>Name</strong>, <strong>Email Address</strong>, optional <strong>Topic</strong>, <strong>Message Content</strong>, and affirmative communication consent so I can identify and reply to your inquiry (an invisible honeypot field is also present strictly to filter automated spam).</li>
           <li><strong>Security &amp; Abuse-Prevention Telemetry:</strong> When interacting with the contact verification or submission endpoints, the backend serverless functions read the request IP address for rate limiting, record redacted diagnostic logs on validation or delivery errors (storing only a partial IP prefix, timestamp, and error code — never message contents), and include the sender's IP address in the plain-text notification email sent to my inbox.</li>
           <li><strong>Infrastructure &amp; Self-Hosted Assets:</strong> Netlify (the hosting provider) may process standard HTTP request metadata (such as IP address, user-agent, and path) in edge and serverless access logs. All typography font files are self-hosted with the website, so browsing pages does not generate third-party font CDN requests.</li>
         </ul>
 
         <h2>2. Cookies, Local Storage &amp; Analytics</h2>
-        <p>Based on the current implementation, this website does not load third-party analytics services, advertising pixels, or cross-site tracking scripts, and its frontend code does not write cookies, <code>localStorage</code>, or <code>sessionStorage</code> entries. A minimal legacy service worker script (<code>/sw.js</code>) only clears obsolete caches and unregisters older registrations.</p>
+        <p>Based on the current implementation, this website does not load third-party analytics services, advertising pixels, or cross-site tracking scripts, and does not write tracking cookies or <code>sessionStorage</code> entries. If you toggle light or dark mode, the interface stores a single preference key (<code>panav-theme</code>) locally in your browser's <code>localStorage</code> purely to remember your display theme across visits. A minimal legacy service worker script (<code>/sw.js</code>) only clears obsolete caches and unregisters older registrations.</p>
 
         <h2>3. Proof-of-Work Verification (ALTCHA)</h2>
         <p>To prevent automated spam on the contact form without tracking cookies or image puzzles, the site uses <strong>ALTCHA</strong>, an open-source cryptographic proof-of-work mechanism. Verification spans both client and server:</p>

@@ -39,6 +39,7 @@
     <meta name="twitter:image" content="https://panav.xyz/og-image.png">
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://panav.xyz/#website","name":"Panav Payappagoudar","url":"https://panav.xyz/","author":{"@id":"https://panav.xyz/#person"},"publisher":{"@id":"https://panav.xyz/#person"}},{"@type":"Person","@id":"https://panav.xyz/#person","name":"Panav Payappagoudar","url":"https://panav.xyz/","email":"mailto:panav.p@proton.me","jobTitle":"Computer Science Undergraduate & Applied ML Engineer","description":"Building software across applied machine learning, distributed systems, and embedded robotics.","affiliation":{"@type":"CollegeOrUniversity","name":"VIT-AP University"},"knowsAbout":["Applied Machine Learning","Computer Vision","Distributed Systems","Remote Sensing & Geospatial Analysis","Embedded Robotics","Rust","Python"],"sameAs":["https://github.com/Panav-Payappagoudar","https://linkedin.com/in/panav-payappagoudar","https://panav-payappagoudar.medium.com/","https://cal.com/panav-payappagoudar/consulting"]},{"@type":"ProfilePage","@id":"https://panav.xyz/about#webpage","url":"https://panav.xyz/about","name":"About Panav Payappagoudar","description":"Education at VIT-AP University, technical capabilities across applied ML and systems programming, and background of Panav Payappagoudar.","isPartOf":{"@id":"https://panav.xyz/#website"},"mainEntity":{"@id":"https://panav.xyz/#person"}}]}</script>
+    <script>(()=>{try{var s=localStorage.getItem('panav-theme'),d=matchMedia('(prefers-color-scheme:dark)').matches,t=s?s==='dark':d;if(t){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}}catch{}})();</script>
     <link rel="stylesheet" href="/src/index.css">
   
 </head>
@@ -110,12 +111,24 @@
         <a href="/contact" class="nav-cta" id="nav-contact-cta" role="menuitem">Contact</a>
       </div>
 
-      <!-- Mobile Hamburger Toggle -->
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Drawer Backdrop Overlay -->

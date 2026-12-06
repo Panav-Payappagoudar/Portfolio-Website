@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { portfolioData } from '../src/data/portfolio.js';
 
@@ -69,6 +70,7 @@ corePages.forEach(file => {
   check(/href="\/achievements"[\s\S]*?Achievements/i.test(html), `${file}: Explore menu contains Achievements`);
   check(/href="\/about"[\s\S]*?About/i.test(html), `${file}: Explore menu contains About`);
   check(html.includes('id="page-progress-bar"'), `${file}: Contains non-blocking page-progress-bar element`);
+  check(html.includes('id="theme-toggle"') && html.includes('panav-theme'), `${file}: Includes dark mode toggle and synchronous theme initializer`);
 });
 
 // 3. Homepage content audit (INTRODUCTION ONLY + TWO ACTION LINKS)
@@ -207,6 +209,11 @@ if (fs.existsSync(ardPath)) {
 
 const humansTxt = fs.readFileSync(path.join(rootDir, 'dist/humans.txt'), 'utf8');
 check(humansTxt.includes('https://github.com/Panav-Payappagoudar/ISRO-Hackathon') && !humansTxt.includes('Geospatial-Change-Detection-and-Alert-System') && !humansTxt.includes('Twitter: @panav'), 'dist/humans.txt: Synced with verified portfolio data');
+
+const themeScriptMatch = fs.readFileSync(path.join(rootDir, 'dist/index.html'), 'utf8').match(/<script>(\(\(\)=>.*?panav-theme.*?)<\/script>/);
+const expectedCspHash = themeScriptMatch ? `'sha256-${crypto.createHash('sha256').update(themeScriptMatch[1]).digest('base64')}'` : '';
+const netlifyToml = fs.readFileSync(path.join(rootDir, 'netlify.toml'), 'utf8');
+check(Boolean(expectedCspHash) && netlifyToml.includes(expectedCspHash), 'netlify.toml CSP: Authorizes exact SHA-256 hash of inline theme initializer');
 
 console.log('\n==========================================');
 if (errors.length > 0) {
