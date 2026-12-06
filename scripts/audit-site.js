@@ -18,7 +18,7 @@ function check(condition, message) {
   }
 }
 
-// 1. Check all expected files exist
+// 1. Check all expected canonical files exist (zero duplicate flat route HTMLs)
 const requiredFiles = [
   'index.html',
   'work/index.html',
@@ -26,15 +26,14 @@ const requiredFiles = [
   'achievements/index.html',
   'about/index.html',
   'contact/index.html',
-  'work.html',
-  'experience.html',
-  'achievements.html',
-  'about.html',
-  'contact.html',
   'privacy.html',
   'terms.html',
   '404.html'
 ];
+
+['work.html', 'experience.html', 'achievements.html', 'about.html', 'contact.html'].forEach(dup => {
+  check(!fs.existsSync(path.join(rootDir, dup)), `No duplicate flat route file: ${dup}`);
+});
 
 requiredFiles.forEach(file => {
   const filePath = path.join(rootDir, file);
@@ -129,6 +128,7 @@ check(contactHtml.includes('name="_honeypot"'), 'Contact page: Contains honeypot
 check(contactHtml.includes('id="form-error-alert"'), 'Contact page: Contains form-error-alert');
 check(contactHtml.includes('id="success-modal"') && contactHtml.includes('opacity-0 pointer-events-none'), 'Contact page: Success modal starts hidden');
 check(!contactHtml.includes('Ada Lovelace') && !contactHtml.includes('12.9165° N'), 'Contact page: No Ada Lovelace placeholder or GPS coordinates');
+check(contactHtml.includes('id="form-topic"') && contactHtml.includes('<noscript>'), 'Contact page: Includes topic selector and noscript email fallback');
 
 // 9. Legal accuracy checks
 const privacyHtml = fs.readFileSync(path.join(rootDir, 'privacy.html'), 'utf8');
@@ -136,6 +136,7 @@ const termsHtml = fs.readFileSync(path.join(rootDir, 'terms.html'), 'utf8');
 check(privacyHtml.includes('Panav Payappagoudar operates this personal portfolio website'), 'Privacy Policy: Natural opening wording');
 check(!privacyHtml.includes('strictly through client-side SHA-256'), 'Privacy Policy: Accurate client+server ALTCHA disclosure');
 check(privacyHtml.includes('Netlify') && privacyHtml.includes('Gmail SMTP') && privacyHtml.includes('self-hosted'), 'Privacy Policy: Accurately discloses Netlify, Gmail SMTP, and self-hosted fonts');
+check(privacyHtml.includes('id="explore-btn"') && privacyHtml.includes('id="site-loader"'), 'Legal & 404 pages: Share unified navigation and loader template');
 check(termsHtml.includes('respective third-party or open-source licenses'), 'Terms: Distinguishes third-party open-source licenses cleanly');
 
 // 10. Site-wide typography & pill-clutter system checks

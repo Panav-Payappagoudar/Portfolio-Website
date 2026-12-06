@@ -124,8 +124,9 @@ function buildStructuredData(canonicalPath, pageTitle, pageDescription) {
 // -------------------------------------------------------------
 // GLOBAL HEAD TEMPLATE
 // -------------------------------------------------------------
-function renderHead(pageTitle, pageDescription, canonicalPath = '/') {
-  const jsonLd = buildStructuredData(canonicalPath, pageTitle, pageDescription);
+function renderHead(pageTitle, pageDescription, canonicalPath = '/', options = {}) {
+  const { robots = 'index, follow', includeJsonLd = true, includeCanonical = true } = options;
+  const jsonLd = includeJsonLd ? buildStructuredData(canonicalPath, pageTitle, pageDescription) : '';
 
   return `
     <meta charset="UTF-8">
@@ -135,8 +136,8 @@ function renderHead(pageTitle, pageDescription, canonicalPath = '/') {
     <title>${esc(pageTitle)}</title>
     <meta name="description" content="${esc(pageDescription)}">
     <meta name="author" content="${esc(portfolioData.personalInfo.name)}">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://panav.xyz${canonicalPath}">
+    <meta name="robots" content="${esc(robots)}">
+    ${includeCanonical ? `<link rel="canonical" href="https://panav.xyz${canonicalPath}">` : ''}
     
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -164,7 +165,7 @@ function renderHead(pageTitle, pageDescription, canonicalPath = '/') {
     <meta name="twitter:description" content="${esc(pageDescription)}">
     <meta name="twitter:image" content="https://panav.xyz/og-image.png">
 
-    <script type="application/ld+json">${jsonLd}</script>
+    ${includeJsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
     <link rel="stylesheet" href="/src/index.css">
   `;
 }
@@ -900,6 +901,16 @@ function generateContactPage() {
             </div>
 
             <div>
+              <label for="form-topic" class="block text-sm font-sans font-medium text-[#111111] mb-2">Topic</label>
+              <select id="form-topic" name="topic" class="w-full px-3.5 py-2.5 min-h-[44px] bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors">
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Internship / Engineering Role">Internship / Engineering Role</option>
+                <option value="Research Collaboration">Research Collaboration</option>
+                <option value="Project / Technical Question">Project / Technical Question</option>
+              </select>
+            </div>
+
+            <div>
               <label for="form-message" class="block text-sm font-sans font-medium text-[#111111] mb-2">Message <span class="text-neutral-400" aria-hidden="true">*</span></label>
               <textarea id="form-message" name="message" rows="5" required aria-required="true" class="w-full px-3.5 py-3 bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] placeholder:text-neutral-400 font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors resize-y" placeholder="Share details regarding your inquiry, project, or question..."></textarea>
             </div>
@@ -913,6 +924,9 @@ function generateContactPage() {
                 hidelogo="false"
                 strings='{"label":"Verify you are human","verifying":"Verifying...","verified":"Verified"}'
               ></altcha-widget>
+              <noscript>
+                <p class="mt-2 text-sm text-neutral-600 font-sans">JavaScript is required for proof-of-work verification. You can email directly at <a href="mailto:panav.p@proton.me" class="underline font-medium text-[#111111]">panav.p@proton.me</a>.</p>
+              </noscript>
             </div>
 
             <!-- Error Banner -->
@@ -955,33 +969,209 @@ function generateContactPage() {
 </html>`;
 }
 
+// =============================================================
+// 7. LEGAL & ERROR PAGES (UNIFIED TEMPLATE)
+// =============================================================
+function generatePrivacyPage() {
+  return `<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#F9F9F9] text-[#111111]">
+<head>
+  ${renderHead(
+    'Privacy Policy | Panav Payappagoudar',
+    'Privacy Policy for panav.xyz describing contact form handling, ALTCHA proof-of-work verification, third-party hosting, and user rights.',
+    '/privacy.html',
+    { includeJsonLd: false }
+  )}
+</head>
+<body class="antialiased selection:bg-[#111111] selection:text-white bg-[#F9F9F9] text-[#111111] min-h-screen flex flex-col justify-between">
+  ${renderNav('privacy')}
+
+  <main id="main-content" class="pt-24 sm:pt-32 pb-16 sm:pb-20 px-5 sm:px-6 flex-1">
+    <div class="max-w-3xl mx-auto text-left">
+      <header class="mb-10 border-b border-neutral-200 pb-6">
+        <p class="font-sans text-sm text-neutral-500 mb-2 font-medium">Legal &amp; Governance</p>
+        <h1 class="font-heading page-title font-bold tracking-tight mb-2 text-[#111111]">Privacy Policy</h1>
+        <p class="font-sans text-sm text-neutral-500">Last updated: November 2026</p>
+      </header>
+
+      <article class="prose-custom max-w-none">
+        <p>Panav Payappagoudar operates this personal portfolio website (the "Service"). This Privacy Policy explains what information is collected when you use the website, how it is handled, and the choices available to you.</p>
+        
+        <p>It is written with reference to general data-handling transparency principles under applicable frameworks — including India’s Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 and Digital Personal Data Protection Act, 2023, as well as GDPR and CCPA principles where relevant — while reflecting that this is a personal, non-commercial portfolio website.</p>
+
+        <h2>1. Information Collected &amp; Technical Logs</h2>
+        <p>Information processed when you visit or use the website falls into three narrow categories:</p>
+        <ul>
+          <li><strong>Contact Form Submissions:</strong> When you submit the contact form, you provide your <strong>Name</strong>, <strong>Email Address</strong>, optional <strong>Topic</strong>, and <strong>Message Content</strong> so I can identify and reply to your inquiry (an invisible honeypot field is also present strictly to filter automated spam).</li>
+          <li><strong>Security &amp; Abuse-Prevention Telemetry:</strong> When interacting with the contact verification or submission endpoints, the backend serverless functions read the request IP address for rate limiting, record redacted diagnostic logs on validation or delivery errors (storing only a partial IP prefix, timestamp, and error code — never message contents), and include the sender's IP address in the plain-text notification email sent to my inbox.</li>
+          <li><strong>Infrastructure &amp; Self-Hosted Assets:</strong> Netlify (the hosting provider) may process standard HTTP request metadata (such as IP address, user-agent, and path) in edge and serverless access logs. All typography font files are self-hosted with the website, so browsing pages does not generate third-party font CDN requests.</li>
+        </ul>
+
+        <h2>2. Cookies, Local Storage &amp; Analytics</h2>
+        <p>Based on the current implementation, this website does not load third-party analytics services, advertising pixels, or cross-site tracking scripts, and its frontend code does not write cookies, <code>localStorage</code>, or <code>sessionStorage</code> entries. A minimal legacy service worker script (<code>/sw.js</code>) only clears obsolete caches and unregisters older registrations.</p>
+
+        <h2>3. Proof-of-Work Verification (ALTCHA)</h2>
+        <p>To prevent automated spam on the contact form without tracking cookies or image puzzles, the site uses <strong>ALTCHA</strong>, an open-source cryptographic proof-of-work mechanism. Verification spans both client and server:</p>
+        <ul>
+          <li><strong>Client-Side Computation:</strong> Your browser requests a short-lived challenge token from <code>/.netlify/functions/altcha</code> and computes a SHA-256 proof-of-work solution locally in memory.</li>
+          <li><strong>Server-Side Validation:</strong> When the form is submitted, <code>/.netlify/functions/submit</code> checks the challenge signature with a server-side HMAC key, verifies expiration (10-minute validity window), and persists a cryptographic hash of used challenge tokens across ephemeral function memory and Netlify Blobs anti-replay storage so solutions cannot be reused.</li>
+        </ul>
+
+        <h2>4. Hosting &amp; Email Transmission</h2>
+        <p>Contact submissions are processed by third-party infrastructure providers strictly to deliver your message: <strong>Netlify</strong> executes the serverless validation function, <strong>Gmail SMTP</strong> (via Nodemailer over TLS) dispatches the notification email, and <strong>Proton Mail</strong> receives the delivered correspondence at <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>. Each provider handles data under its respective security and retention practices. Personal information is never sold, rented, or distributed for marketing or brokerage.</p>
+
+        <h2>5. Data Retention &amp; Deletion Requests</h2>
+        <p>This website maintains no application database. Rate-limit counters and hashed anti-replay keys expire automatically after short validity windows. Messages delivered to my email inbox are retained only as long as reasonably necessary to maintain correspondence. Automated deletion is not implemented; however, you may request manual deletion of prior messages at any time by emailing <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>.</p>
+
+        <h2>6. Contact Information</h2>
+        <p>For questions about this policy or to request removal of a previous email inquiry, contact:</p>
+        <p class="font-sans text-sm text-neutral-700 leading-relaxed">
+          Panav Payappagoudar<br>
+          VIT-AP University, Andhra Pradesh, India<br>
+          Email: <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  ${renderFooter()}
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>`;
+}
+
+function generateTermsPage() {
+  return `<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#F9F9F9] text-[#111111]">
+<head>
+  ${renderHead(
+    'Terms and Conditions | Panav Payappagoudar',
+    'Terms and Conditions governing use of panav.xyz, personal portfolio website of Panav Payappagoudar.',
+    '/terms.html',
+    { includeJsonLd: false }
+  )}
+</head>
+<body class="antialiased selection:bg-[#111111] selection:text-white bg-[#F9F9F9] text-[#111111] min-h-screen flex flex-col justify-between">
+  ${renderNav('terms')}
+
+  <main id="main-content" class="pt-24 sm:pt-32 pb-16 sm:pb-20 px-5 sm:px-6 flex-1">
+    <div class="max-w-3xl mx-auto text-left">
+      <header class="mb-10 border-b border-neutral-200 pb-6">
+        <p class="font-sans text-sm text-neutral-500 mb-2 font-medium">Legal &amp; Governance</p>
+        <h1 class="font-heading page-title font-bold tracking-tight mb-2 text-[#111111]">Terms and Conditions</h1>
+        <p class="font-sans text-sm text-neutral-500">Last updated: November 2026</p>
+      </header>
+
+      <article class="prose-custom max-w-none">
+        <p>Welcome to <strong>panav.xyz</strong>. By accessing or using this website, you agree to the following basic Terms and Conditions.</p>
+
+        <h2>1. Purpose of the Website</h2>
+        <p>This website presents the personal software portfolio, academic coursework and research notes, background, and contact details of Panav Payappagoudar for informational and professional communication purposes.</p>
+
+        <h2>2. Intellectual Property &amp; Open-Source Licenses</h2>
+        <p>Original site copy, project write-ups, and custom layout code authored for this site remain the property of Panav Payappagoudar unless noted otherwise. Third-party open-source packages and tools used in building or powering the site (such as Vite, Tailwind CSS, ALTCHA, Nodemailer, and Zod), as well as any external repositories linked from this portfolio, remain governed by their respective third-party or open-source licenses (such as MIT, Apache 2.0, or GPL).</p>
+
+        <h2>3. Acceptable Use</h2>
+        <p>Ordinary lawful browsing, academic or recruiter review, and reasonable automated indexing permitted by <code>/robots.txt</code> are welcome. When using the website or its serverless endpoints, you agree not to:</p>
+        <ul>
+          <li>Attempt to disrupt availability, exhaust server quotas, or conduct denial-of-service attacks against the site or its Netlify Functions.</li>
+          <li>Attempt to bypass, replay, or exploit the ALTCHA proof-of-work verification workflow.</li>
+          <li>Submit automated spam, malicious payloads, or abusive content through the contact form.</li>
+        </ul>
+
+        <h2>4. Disclaimer of Warranties</h2>
+        <p>This website and all linked demos or project descriptions are provided on an "as is" and "as available" basis without warranties of any kind. Continuous availability or error-free operation is not guaranteed.</p>
+
+        <h2>5. Governing Law</h2>
+        <p>These terms are governed by and construed in accordance with the laws of India, without regard to conflict-of-law principles.</p>
+
+        <h2>6. Contact</h2>
+        <p>For questions regarding these terms, contact:</p>
+        <p class="font-sans text-sm text-neutral-700 leading-relaxed">
+          Panav Payappagoudar<br>
+          VIT-AP University, Andhra Pradesh, India<br>
+          Email: <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  ${renderFooter()}
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>`;
+}
+
+function generate404Page() {
+  return `<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#F9F9F9] text-[#111111]">
+<head>
+  ${renderHead(
+    '404 — Page Not Found | Panav Payappagoudar',
+    'The requested page could not be found. Return to Panav Payappagoudar’s portfolio.',
+    '/404.html',
+    { robots: 'noindex, nofollow', includeJsonLd: false, includeCanonical: false }
+  )}
+</head>
+<body class="antialiased selection:bg-[#111111] selection:text-white bg-[#F9F9F9] text-[#111111] min-h-screen flex flex-col justify-between">
+  ${renderNav('404')}
+
+  <main id="main-content" class="flex-1 flex items-center justify-center pt-28 pb-20 px-5 sm:px-6">
+    <div class="max-w-2xl w-full text-left">
+      <div class="pb-4 mb-6 border-b border-neutral-200 flex items-center gap-2 font-sans text-sm text-neutral-500">
+        <span class="text-[#111111] font-semibold">404</span>
+        <span class="text-neutral-300" aria-hidden="true">·</span>
+        <span>Page Not Found</span>
+      </div>
+
+      <h1 class="font-heading page-title font-bold text-[#111111] tracking-tight mb-4">
+        This page could not be located.
+      </h1>
+
+      <p class="body-copy text-neutral-600 font-normal mb-8 max-w-xl">
+        The page you requested may have moved, been renamed, or does not exist.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-6 border-t border-neutral-200">
+        <a href="/" class="px-5 py-3 min-h-[44px] bg-[#111111] hover:bg-neutral-800 text-white font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center gap-2 group">
+          <span>Return Home</span>
+          <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+        </a>
+        <a href="/work" class="px-5 py-3 min-h-[44px] bg-white hover:bg-neutral-50 text-[#111111] border border-neutral-300 font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center">
+          Explore Work
+        </a>
+        <a href="/contact" class="px-5 py-3 min-h-[44px] bg-transparent hover:bg-neutral-100 text-neutral-700 hover:text-[#111111] font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center">
+          Contact
+        </a>
+      </div>
+    </div>
+  </main>
+
+  ${renderFooter()}
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>`;
+}
+
 // -------------------------------------------------------------
 // EXECUTE GENERATION
 // -------------------------------------------------------------
 fs.writeFileSync(path.join(rootDir, 'index.html'), generateHomePage(), 'utf8');
 console.log('[SUCCESS] index.html generated');
 
-const workContent = generateWorkPage();
-fs.writeFileSync(path.join(rootDir, 'work/index.html'), workContent, 'utf8');
-fs.writeFileSync(path.join(rootDir, 'work.html'), workContent, 'utf8');
-console.log('[SUCCESS] work/index.html & work.html generated');
+for (const [dir, html] of [
+  ['work', generateWorkPage()],
+  ['experience', generateExperiencePage()],
+  ['achievements', generateAchievementsPage()],
+  ['about', generateAboutPage()],
+  ['contact', generateContactPage()]
+]) {
+  fs.mkdirSync(path.join(rootDir, dir), { recursive: true });
+  fs.writeFileSync(path.join(rootDir, dir, 'index.html'), html, 'utf8');
+  console.log(`[SUCCESS] ${dir}/index.html generated`);
+}
 
-const expContent = generateExperiencePage();
-fs.writeFileSync(path.join(rootDir, 'experience/index.html'), expContent, 'utf8');
-fs.writeFileSync(path.join(rootDir, 'experience.html'), expContent, 'utf8');
-console.log('[SUCCESS] experience/index.html & experience.html generated');
-
-const achContent = generateAchievementsPage();
-fs.writeFileSync(path.join(rootDir, 'achievements/index.html'), achContent, 'utf8');
-fs.writeFileSync(path.join(rootDir, 'achievements.html'), achContent, 'utf8');
-console.log('[SUCCESS] achievements/index.html & achievements.html generated');
-
-const aboutContent = generateAboutPage();
-fs.writeFileSync(path.join(rootDir, 'about/index.html'), aboutContent, 'utf8');
-fs.writeFileSync(path.join(rootDir, 'about.html'), aboutContent, 'utf8');
-console.log('[SUCCESS] about/index.html & about.html generated');
-
-const contactContent = generateContactPage();
-fs.writeFileSync(path.join(rootDir, 'contact/index.html'), contactContent, 'utf8');
-fs.writeFileSync(path.join(rootDir, 'contact.html'), contactContent, 'utf8');
-console.log('[SUCCESS] contact/index.html & contact.html generated');
+fs.writeFileSync(path.join(rootDir, 'privacy.html'), generatePrivacyPage(), 'utf8');
+fs.writeFileSync(path.join(rootDir, 'terms.html'), generateTermsPage(), 'utf8');
+fs.writeFileSync(path.join(rootDir, '404.html'), generate404Page(), 'utf8');
+console.log('[SUCCESS] privacy.html, terms.html, & 404.html generated');

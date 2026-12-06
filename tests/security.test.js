@@ -7,6 +7,7 @@ import { isAllowedOrigin, getValidatedHmacKey, getCorsHeaders, checkRateLimit, g
 import { handler as altchaHandler } from '../netlify/functions/altcha.js';
 import { handler as submitHandler } from '../netlify/functions/submit.js';
 import { handler as apiHandler } from '../netlify/functions/api.js';
+import { checkAndIncrementDailyQuota, hashReplayToken } from '../netlify/functions/persistence.js';
 
 test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t) => {
   const originalEnv = { ...process.env };
@@ -536,5 +537,68 @@ test('Targeted ALTCHA Reliability & Security Investigation Test Suite', async (t
     });
     assert.equal(oversizedRes.statusCode, 413);
     assert.equal(JSON.parse(oversizedRes.body).code, 'PAYLOAD_TOO_LARGE');
+  });
+
+  // --------------------------------------------------------------------------
+  // TEST 12: Topic validation, SHA-256 token hashing, and daily outbound quota cap
+  // --------------------------------------------------------------------------
+  await t.test('12. Topic validation, token hashing, and daily outbound quota guard', async () => {
+    const key = 'test-suite-hmac-key-sufficiently-long-32-chars';
+    process.env.ALTCHA_HMAC_KEY = key;
+    delete process.env.EMAIL_USER;
+
+    // Invalid arbitrary/injected topic rejected by Zod enum
+    const badTopicRes = await submitHandler({
+      httpMethod: 'POST',
+      headers: { 'client-ip': '198.51.100.40' },
+      body: JSON.stringify({
+        name: 'Topic Tester',
+        email: 'topic@example.com',
+        topic: 'Injected\r\nHeader',
+        message: 'Testing invalid topic value',
+        altcha: 'token'
+      })
+    });
+    assert.equal(badTopicRes.statusCode, 400);
+    assert.equal(JSON.parse(badTopicRes.body).code, 'INVALID_PAYLOAD');
+
+    // Valid topic passes schema and ALTCHA down to SMTP check
+    const topicCh = await createChallenge({ hmacKey: key, maxNumber: 1000, expires: new Date(Date.now() + 300000) });
+    const topicSol = await solveChallenge(topicCh.challenge, topicCh.salt, 'SHA-256', 1000).promise;
+    const topicToken = Buffer.from(JSON.stringify({
+      algorithm: topicCh.algorithm,
+      challenge: topicCh.challenge,
+      number: topicSol.number,
+      salt: topicCh.salt,
+      signature: topicCh.signature
+    })).toString('base64');
+
+    const goodTopicRes = await submitHandler({
+      httpMethod: 'POST',
+      headers: { 'client-ip': '198.51.100.40' },
+      body: JSON.stringify({
+        name: 'Topic Tester',
+        email: 'topic@example.com',
+        topic: 'Research Collaboration',
+        message: 'Valid topic submission test.',
+        altcha: topicToken
+      })
+    });
+    assert.equal(goodTopicRes.statusCode, 503);
+    assert.equal(JSON.parse(goodTopicRes.body).code, 'SMTP_UNAVAILABLE');
+
+    // Hash helper produces 64-char SHA-256 hex digest (does not store raw token)
+    const hashed = hashReplayToken(topicToken);
+    assert.match(hashed, /^[a-f0-9]{64}$/);
+    assert.notEqual(hashed, topicToken);
+
+    // Daily quota enforcement (using isolated test day key)
+    const testDay = '2099-01-01';
+    const q1 = await checkAndIncrementDailyQuota(null, 2, testDay);
+    const q2 = await checkAndIncrementDailyQuota(null, 2, testDay);
+    const q3 = await checkAndIncrementDailyQuota(null, 2, testDay);
+    assert.equal(q1.allowed, true);
+    assert.equal(q2.allowed, true);
+    assert.equal(q3.allowed, false);
   });
 });

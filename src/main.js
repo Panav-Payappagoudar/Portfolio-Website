@@ -162,6 +162,32 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScrollState, { passive: true });
   requestAnimationFrame(handleScrollState);
 
+  let modalReturnFocus = null;
+
+  const getFocusableElements = (container) => {
+    if (!container) return [];
+    const selector = 'a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(container.querySelectorAll(selector)).filter((el) => {
+      const style = window.getComputedStyle(el);
+      return style.display !== 'none' && style.visibility !== 'hidden';
+    });
+  };
+
+  const trapFocusIn = (e, elements) => {
+    if (e.key !== 'Tab' || elements.length === 0) return;
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !elements.includes(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !elements.includes(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
   const toggleMobileNav = (forceState) => {
     if (!navLinks || !navToggle) return;
     const willOpen = forceState !== undefined ? forceState : !navLinks.classList.contains('open');
@@ -171,14 +197,40 @@ document.addEventListener('DOMContentLoaded', () => {
       navToggle.setAttribute('aria-expanded', 'true');
       navBackdrop?.classList.remove('opacity-0', 'pointer-events-none');
       body.style.overflow = 'hidden';
+      const firstNavItem = getFocusableElements(navLinks)[0];
+      firstNavItem?.focus();
     } else {
+      const wasOpen = navLinks.classList.contains('open');
       navLinks.classList.remove('open');
       navToggle.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
       navBackdrop?.classList.add('opacity-0', 'pointer-events-none');
       body.style.overflow = '';
+      if (wasOpen && document.activeElement && navLinks.contains(document.activeElement)) {
+        navToggle.focus();
+      }
     }
   };
+
+  // Lightweight hover/focus prefetching for instant multi-page transitions
+  const prefetchedRoutes = new Set();
+  const handlePrefetchHint = (e) => {
+    const conn = navigator.connection;
+    if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') return;
+    const anchor = e.target?.closest?.('a[href^="/"]');
+    if (!anchor) return;
+    const href = anchor.getAttribute('href');
+    if (!href || href.startsWith('/#') || prefetchedRoutes.has(href)) return;
+    if (href === window.location.pathname) return;
+    prefetchedRoutes.add(href);
+    const linkEl = document.createElement('link');
+    linkEl.rel = 'prefetch';
+    linkEl.as = 'document';
+    linkEl.href = href;
+    document.head.appendChild(linkEl);
+  };
+  document.addEventListener('pointerover', handlePrefetchHint, { passive: true });
+  document.addEventListener('focusin', handlePrefetchHint, { passive: true });
 
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', (e) => {
@@ -464,11 +516,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const nameInput = contactForm.querySelector('input[name="name"]');
       const emailInput = contactForm.querySelector('input[name="email"]');
+      const topicSelect = contactForm.querySelector('select[name="topic"]');
       const messageInput = contactForm.querySelector('textarea[name="message"]');
       const honeypotVal = contactForm.querySelector('input[name="_honeypot"]')?.value || '';
 
       const nameVal = nameInput?.value?.trim() || '';
       const emailVal = emailInput?.value?.trim() || '';
+      const topicVal = topicSelect?.value?.trim() || '';
       const messageVal = messageInput?.value?.trim() || '';
 
       // Client-side validation mirroring server checks (prevents consuming valid ALTCHA token on typos)
@@ -514,6 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const payload = {
         name: nameVal,
         email: emailVal,
+        ...(topicVal ? { topic: topicVal } : {}),
         message: messageVal,
         altcha: altchaPayload,
         _honeypot: honeypotVal
@@ -549,6 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (successModal) {
+          modalReturnFocus = document.activeElement;
           successModal.classList.remove('opacity-0', 'pointer-events-none');
           const closeBtn = successModal.querySelector('.close-success-btn');
           closeBtn?.focus();
@@ -575,12 +631,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const closeSuccessModal = () => {
+    if (successModal) {
+      successModal.classList.add('opacity-0', 'pointer-events-none');
+      modalReturnFocus?.focus?.();
+      modalReturnFocus = null;
+    }
+  };
+
   closeSuccessBtns.forEach((btn) => {
-    btn?.addEventListener('click', () => {
-      if (successModal) {
-        successModal.classList.add('opacity-0', 'pointer-events-none');
-      }
-    });
+    btn?.addEventListener('click', closeSuccessModal);
   });
 
   // Accessibility for ALTCHA widget logo link via scoped MutationObserver
@@ -605,11 +665,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Global Escape key
+  // Focus trapping for active modal/drawer & Global Escape key
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      if (successModal && !successModal.classList.contains('opacity-0')) {
+        trapFocusIn(e, getFocusableElements(successModal));
+        return;
+      }
+      if (window.innerWidth <= 768 && navLinks && navLinks.classList.contains('open')) {
+        const drawerFocusables = [...getFocusableElements(navLinks), ...(navToggle ? [navToggle] : [])];
+        trapFocusIn(e, drawerFocusables);
+        return;
+      }
+    }
+
     if (e.key === 'Escape') {
       if (successModal && !successModal.classList.contains('opacity-0')) {
-        successModal.classList.add('opacity-0', 'pointer-events-none');
+        closeSuccessModal();
       }
       if (exploreDropdown && exploreDropdown.classList.contains('open')) {
         exploreDropdown.classList.remove('open');
@@ -617,6 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (navLinks && navLinks.classList.contains('open')) {
         toggleMobileNav(false);
+        navToggle?.focus();
       }
     }
   });

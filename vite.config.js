@@ -5,6 +5,34 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+const ROUTE_REWRITES = new Map([
+  ['/work', '/work/index.html'],
+  ['/work.html', '/work/index.html'],
+  ['/experience', '/experience/index.html'],
+  ['/experience.html', '/experience/index.html'],
+  ['/achievements', '/achievements/index.html'],
+  ['/achievements.html', '/achievements/index.html'],
+  ['/about', '/about/index.html'],
+  ['/about.html', '/about/index.html'],
+  ['/contact', '/contact/index.html'],
+  ['/contact.html', '/contact/index.html'],
+  ['/privacy', '/privacy.html'],
+  ['/terms', '/terms.html'],
+  ['/404', '/404.html']
+]);
+
+function multiPageRouteMiddleware(req, _res, next) {
+  let url = req.url ? req.url.split('?')[0] : '';
+  if (url.length > 1 && url.endsWith('/')) {
+    url = url.slice(0, -1);
+  }
+  const target = ROUTE_REWRITES.get(url);
+  if (target) {
+    req.url = target;
+  }
+  next();
+}
+
 export default defineConfig({
   plugins: [
     {
@@ -31,40 +59,10 @@ export default defineConfig({
     {
       name: 'multi-page-dev-router',
       configureServer(server) {
-        server.middlewares.use((req, res, next) => {
-          let url = req.url ? req.url.split('?')[0] : '';
-          if (url.length > 1 && url.endsWith('/')) {
-            url = url.slice(0, -1);
-          }
-          const routes = ['/work', '/experience', '/achievements', '/about', '/contact'];
-          if (routes.includes(url)) {
-            req.url = `${url}/index.html`;
-          } else if (url === '/privacy') {
-            req.url = '/privacy.html';
-          } else if (url === '/terms') {
-            req.url = '/terms.html';
-          } else if (url === '/404') {
-            req.url = '/404.html';
-          }
-          next();
-        });
+        server.middlewares.use(multiPageRouteMiddleware);
       },
       configurePreviewServer(server) {
-        server.middlewares.use((req, res, next) => {
-          let url = req.url ? req.url.split('?')[0] : '';
-          if (url.length > 1 && url.endsWith('/')) {
-            url = url.slice(0, -1);
-          }
-          const routes = ['/work', '/experience', '/achievements', '/about', '/contact'];
-          if (routes.includes(url)) {
-            req.url = `${url}/index.html`;
-          } else if (url === '/privacy') {
-            req.url = '/privacy.html';
-          } else if (url === '/terms') {
-            req.url = '/terms.html';
-          }
-          next();
-        });
+        server.middlewares.use(multiPageRouteMiddleware);
       }
     },
     {
@@ -128,11 +126,6 @@ export default defineConfig({
         achievements: resolve(__dirname, 'achievements/index.html'),
         about: resolve(__dirname, 'about/index.html'),
         contact: resolve(__dirname, 'contact/index.html'),
-        workFlat: resolve(__dirname, 'work.html'),
-        experienceFlat: resolve(__dirname, 'experience.html'),
-        achievementsFlat: resolve(__dirname, 'achievements.html'),
-        aboutFlat: resolve(__dirname, 'about.html'),
-        contactFlat: resolve(__dirname, 'contact.html'),
         privacy: resolve(__dirname, 'privacy.html'),
         terms: resolve(__dirname, 'terms.html'),
         notFound: resolve(__dirname, '404.html')

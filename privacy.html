@@ -1,14 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth bg-[#F9F9F9] text-[#111111]">
 <head>
+  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="#F9F9F9">
     
     <title>Privacy Policy | Panav Payappagoudar</title>
     <meta name="description" content="Privacy Policy for panav.xyz describing contact form handling, ALTCHA proof-of-work verification, third-party hosting, and user rights.">
+    <meta name="author" content="Panav Payappagoudar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://panav.xyz/privacy.html">
+    
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="AI & LLM Context">
+    <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Complete AI Context Reference">
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Panav Payappagoudar">
@@ -17,7 +27,10 @@
     <meta property="og:title" content="Privacy Policy | Panav Payappagoudar">
     <meta property="og:description" content="Privacy Policy for panav.xyz describing contact form handling, ALTCHA proof-of-work verification, third-party hosting, and user rights.">
     <meta property="og:image" content="https://panav.xyz/og-image.png">
-
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Panav Payappagoudar — Portfolio Preview">
+    
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://panav.xyz/privacy.html">
@@ -25,89 +38,154 @@
     <meta name="twitter:description" content="Privacy Policy for panav.xyz describing contact form handling, ALTCHA proof-of-work verification, third-party hosting, and user rights.">
     <meta name="twitter:image" content="https://panav.xyz/og-image.png">
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
+    
     <link rel="stylesheet" href="/src/index.css">
+  
 </head>
 <body class="antialiased selection:bg-[#111111] selection:text-white bg-[#F9F9F9] text-[#111111] min-h-screen flex flex-col justify-between">
-    <!-- Skip to main content link -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-sans focus:font-medium focus:rounded-[6px] focus:outline-none">Skip to main content</a>
+  
+    <!-- Conditional non-blocking loader (displayed only if loading exceeds ~300ms) -->
+    <div id="site-loader" class="site-loader" aria-hidden="true" role="status" aria-live="polite">
+      <div class="site-loader-inner">
+        <span class="site-loader-label">Panav Payappagoudar</span>
+        <div class="site-loader-track" aria-hidden="true">
+          <div class="site-loader-bar"></div>
+        </div>
+      </div>
+    </div>
 
-    <!-- Navigation Header -->
-    <nav class="nav border-b border-black/[0.06]" id="main-nav" aria-label="Legal Page Navigation">
-        <a href="/" class="nav-brand">
-            <span class="w-2 h-2 rounded-full bg-[#111111] inline-block shrink-0" aria-hidden="true"></span>
-            <span>Panav Payappagoudar</span>
+    <!-- Non-blocking top progress bar -->
+    <div id="page-progress-bar" class="page-progress-bar" aria-hidden="true"></div>
+
+    <!-- Skip to main content -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-sans focus:font-medium focus:rounded-[6px] focus:outline-none shadow-lg">
+      Skip to content
+    </a>
+
+    <!-- Top Navigation Bar (Home | Explore | Contact) -->
+    <nav class="nav" id="main-nav" aria-label="Main Navigation">
+      <a href="/" class="nav-brand" aria-label="Panav Payappagoudar Homepage">
+        <span class="w-2 h-2 rounded-full bg-[#111111] inline-block shrink-0" aria-hidden="true"></span>
+        <span>Panav Payappagoudar</span>
+      </a>
+
+      <!-- Three Top-Level Navigation Items: Home | Explore ▾ | Contact -->
+      <div class="nav-links" id="nav-links" role="menubar">
+        <!-- 1. Home -->
+        <a href="/" class="nav-link " role="menuitem">
+          <span>Home</span>
         </a>
-        <a href="/" class="nav-link text-sm font-sans whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center">
-            <span aria-hidden="true">←</span>
-            <span class="hidden sm:inline">Return to portfolio</span>
-            <span class="sm:hidden">Home</span>
-        </a>
+
+        <!-- 2. Explore (Dropdown) -->
+        <div class="nav-item has-dropdown" id="nav-explore-dropdown">
+          <button type="button" class="nav-link nav-dropdown-trigger " id="explore-btn" aria-haspopup="true" aria-expanded="false" aria-controls="explore-menu" role="menuitem">
+            <span>Explore</span>
+            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown" id="explore-menu" role="menu" aria-labelledby="explore-btn">
+            <div class="nav-dropdown-content">
+              <a href="/work" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Work</span>
+                <span class="dropdown-desc">Projects and engineering</span>
+              </a>
+              <a href="/experience" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Experience</span>
+                <span class="dropdown-desc">Research, internships and roles</span>
+              </a>
+              <a href="/achievements" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Achievements</span>
+                <span class="dropdown-desc">Competitions and programs</span>
+              </a>
+              <a href="/about" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">About</span>
+                <span class="dropdown-desc">Education and background</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Contact (Black CTA Button) -->
+        <a href="/contact" class="nav-cta" id="nav-contact-cta" role="menuitem">Contact</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </nav>
 
-    <!-- Main Content -->
-    <main id="main-content" class="pt-24 sm:pt-28 pb-16 sm:pb-20 px-5 sm:px-6 flex-1">
-        <div class="max-w-3xl mx-auto text-left">
-            <header class="mb-10 border-b border-neutral-200 pb-6">
-                <p class="font-sans text-sm text-neutral-500 mb-2 font-medium">Legal &amp; Governance</p>
-                <h1 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight mb-2 text-[#111111]">Privacy Policy</h1>
-                <p class="font-sans text-sm text-neutral-500">Last updated: November 2026</p>
-            </header>
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div id="nav-backdrop" class="fixed inset-0 bg-black/20 z-[98] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+  
 
-            <article class="prose-custom max-w-none">
-                <p>Panav Payappagoudar operates this personal portfolio website (the "Service"). This Privacy Policy explains what information is collected when you use the website, how it is handled, and the choices available to you.</p>
-                
-                <p>It is written with reference to general data-handling transparency principles under applicable frameworks — including India’s Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 and Digital Personal Data Protection Act, 2023, as well as GDPR and CCPA principles where relevant — while reflecting that this is a personal, non-commercial portfolio website.</p>
+  <main id="main-content" class="pt-24 sm:pt-32 pb-16 sm:pb-20 px-5 sm:px-6 flex-1">
+    <div class="max-w-3xl mx-auto text-left">
+      <header class="mb-10 border-b border-neutral-200 pb-6">
+        <p class="font-sans text-sm text-neutral-500 mb-2 font-medium">Legal &amp; Governance</p>
+        <h1 class="font-heading page-title font-bold tracking-tight mb-2 text-[#111111]">Privacy Policy</h1>
+        <p class="font-sans text-sm text-neutral-500">Last updated: November 2026</p>
+      </header>
 
-                <h2>1. Information Collected &amp; Technical Logs</h2>
-                <p>Information processed when you visit or use the website falls into three narrow categories:</p>
-                <ul>
-                    <li><strong>Contact Form Submissions:</strong> When you submit the contact form, you provide your <strong>Name</strong>, <strong>Email Address</strong>, and <strong>Message Content</strong> so I can identify and reply to your inquiry (an invisible honeypot field is also present strictly to filter automated spam).</li>
-                    <li><strong>Security &amp; Abuse-Prevention Telemetry:</strong> When interacting with the contact verification or submission endpoints, the backend serverless functions read the request IP address for temporary in-memory rate limiting, record redacted diagnostic logs on validation or delivery errors (storing only a partial IP prefix, timestamp, and error code — never message contents), and include the sender's IP address in the plain-text notification email sent to my inbox.</li>
-                    <li><strong>Infrastructure &amp; Self-Hosted Assets:</strong> Netlify (the hosting provider) may process standard HTTP request metadata (such as IP address, user-agent, and path) in edge and serverless access logs. All typography font files are self-hosted with the website, so browsing pages does not generate third-party font CDN requests.</li>
-                </ul>
+      <article class="prose-custom max-w-none">
+        <p>Panav Payappagoudar operates this personal portfolio website (the "Service"). This Privacy Policy explains what information is collected when you use the website, how it is handled, and the choices available to you.</p>
+        
+        <p>It is written with reference to general data-handling transparency principles under applicable frameworks — including India’s Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 and Digital Personal Data Protection Act, 2023, as well as GDPR and CCPA principles where relevant — while reflecting that this is a personal, non-commercial portfolio website.</p>
 
-                <h2>2. Cookies, Local Storage &amp; Analytics</h2>
-                <p>Based on the current implementation, this website does not load third-party analytics services, advertising pixels, or cross-site tracking scripts, and its frontend code does not write cookies, <code>localStorage</code>, or <code>sessionStorage</code> entries. A minimal legacy service worker script (<code>/sw.js</code>) only clears obsolete caches and unregisters older registrations.</p>
+        <h2>1. Information Collected &amp; Technical Logs</h2>
+        <p>Information processed when you visit or use the website falls into three narrow categories:</p>
+        <ul>
+          <li><strong>Contact Form Submissions:</strong> When you submit the contact form, you provide your <strong>Name</strong>, <strong>Email Address</strong>, optional <strong>Topic</strong>, and <strong>Message Content</strong> so I can identify and reply to your inquiry (an invisible honeypot field is also present strictly to filter automated spam).</li>
+          <li><strong>Security &amp; Abuse-Prevention Telemetry:</strong> When interacting with the contact verification or submission endpoints, the backend serverless functions read the request IP address for rate limiting, record redacted diagnostic logs on validation or delivery errors (storing only a partial IP prefix, timestamp, and error code — never message contents), and include the sender's IP address in the plain-text notification email sent to my inbox.</li>
+          <li><strong>Infrastructure &amp; Self-Hosted Assets:</strong> Netlify (the hosting provider) may process standard HTTP request metadata (such as IP address, user-agent, and path) in edge and serverless access logs. All typography font files are self-hosted with the website, so browsing pages does not generate third-party font CDN requests.</li>
+        </ul>
 
-                <h2>3. Proof-of-Work Verification (ALTCHA)</h2>
-                <p>To prevent automated spam on the contact form without tracking cookies or image puzzles, the site uses <strong>ALTCHA</strong>, an open-source cryptographic proof-of-work mechanism. Verification spans both client and server:</p>
-                <ul>
-                    <li><strong>Client-Side Computation:</strong> Your browser requests a short-lived challenge token from <code>/.netlify/functions/altcha</code> and computes a SHA-256 proof-of-work solution locally in memory.</li>
-                    <li><strong>Server-Side Validation:</strong> When the form is submitted, <code>/.netlify/functions/submit</code> checks the challenge signature with a server-side HMAC key, verifies expiration (10-minute validity window), and temporarily holds used challenge tokens in an ephemeral in-memory anti-replay map so solutions cannot be reused.</li>
-                </ul>
+        <h2>2. Cookies, Local Storage &amp; Analytics</h2>
+        <p>Based on the current implementation, this website does not load third-party analytics services, advertising pixels, or cross-site tracking scripts, and its frontend code does not write cookies, <code>localStorage</code>, or <code>sessionStorage</code> entries. A minimal legacy service worker script (<code>/sw.js</code>) only clears obsolete caches and unregisters older registrations.</p>
 
-                <h2>4. Hosting &amp; Email Transmission</h2>
-                <p>Contact submissions are processed by third-party infrastructure providers strictly to deliver your message: <strong>Netlify</strong> executes the serverless validation function, <strong>Gmail SMTP</strong> (via Nodemailer over TLS) dispatches the notification email, and <strong>Proton Mail</strong> receives the delivered correspondence at <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>. Each provider handles data under its respective security and retention practices. Personal information is never sold, rented, or distributed for marketing or brokerage.</p>
+        <h2>3. Proof-of-Work Verification (ALTCHA)</h2>
+        <p>To prevent automated spam on the contact form without tracking cookies or image puzzles, the site uses <strong>ALTCHA</strong>, an open-source cryptographic proof-of-work mechanism. Verification spans both client and server:</p>
+        <ul>
+          <li><strong>Client-Side Computation:</strong> Your browser requests a short-lived challenge token from <code>/.netlify/functions/altcha</code> and computes a SHA-256 proof-of-work solution locally in memory.</li>
+          <li><strong>Server-Side Validation:</strong> When the form is submitted, <code>/.netlify/functions/submit</code> checks the challenge signature with a server-side HMAC key, verifies expiration (10-minute validity window), and persists a cryptographic hash of used challenge tokens across ephemeral function memory and Netlify Blobs anti-replay storage so solutions cannot be reused.</li>
+        </ul>
 
-                <h2>5. Data Retention &amp; Deletion Requests</h2>
-                <p>This website maintains no application database. In-memory rate-limit counters and anti-replay tokens inside serverless functions are ephemeral and expire within minutes to an hour. Messages delivered to my email inbox are retained only as long as reasonably necessary to maintain correspondence. Automated deletion is not implemented; however, you may request manual deletion of prior messages at any time by emailing <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>.</p>
+        <h2>4. Hosting &amp; Email Transmission</h2>
+        <p>Contact submissions are processed by third-party infrastructure providers strictly to deliver your message: <strong>Netlify</strong> executes the serverless validation function, <strong>Gmail SMTP</strong> (via Nodemailer over TLS) dispatches the notification email, and <strong>Proton Mail</strong> receives the delivered correspondence at <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>. Each provider handles data under its respective security and retention practices. Personal information is never sold, rented, or distributed for marketing or brokerage.</p>
 
-                <h2>6. Contact Information</h2>
-                <p>For questions about this policy or to request removal of a previous email inquiry, contact:</p>
-                <p class="font-sans text-sm text-neutral-700 leading-relaxed">
-                    Panav Payappagoudar<br>
-                    VIT-AP University, Andhra Pradesh, India<br>
-                    Email: <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>
-                </p>
-            </article>
+        <h2>5. Data Retention &amp; Deletion Requests</h2>
+        <p>This website maintains no application database. Rate-limit counters and hashed anti-replay keys expire automatically after short validity windows. Messages delivered to my email inbox are retained only as long as reasonably necessary to maintain correspondence. Automated deletion is not implemented; however, you may request manual deletion of prior messages at any time by emailing <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>.</p>
+
+        <h2>6. Contact Information</h2>
+        <p>For questions about this policy or to request removal of a previous email inquiry, contact:</p>
+        <p class="font-sans text-sm text-neutral-700 leading-relaxed">
+          Panav Payappagoudar<br>
+          VIT-AP University, Andhra Pradesh, India<br>
+          Email: <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  
+    <footer class="py-10 sm:py-12 border-t border-neutral-200 bg-[#FFFFFF] text-[13px] sm:text-sm font-sans text-neutral-500">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 text-left">
+        <div>
+          <span>© 2024–2026 Panav Payappagoudar</span>
         </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-10 border-t border-neutral-200 bg-[#FFFFFF] text-[13px] sm:text-sm font-sans text-neutral-500">
-        <div class="max-w-4xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left">
-            <div>© 2024–2026 Panav Payappagoudar</div>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-                <a href="/terms.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Terms of Service</a>
-                <a href="/contact" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Contact</a>
-                <a href="/" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Portfolio Home ↑</a>
-            </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <a href="/privacy.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Privacy</a>
+          <a href="/terms.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Terms</a>
+          <a href="https://github.com/Panav-Payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">GitHub ↗</a>
+          <a href="https://linkedin.com/in/panav-payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">LinkedIn ↗</a>
+          <a href="https://panav-payappagoudar.medium.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Medium ↗</a>
         </div>
+      </div>
     </footer>
+  
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

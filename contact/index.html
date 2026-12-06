@@ -206,6 +206,16 @@
             </div>
 
             <div>
+              <label for="form-topic" class="block text-sm font-sans font-medium text-[#111111] mb-2">Topic</label>
+              <select id="form-topic" name="topic" class="w-full px-3.5 py-2.5 min-h-[44px] bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors">
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Internship / Engineering Role">Internship / Engineering Role</option>
+                <option value="Research Collaboration">Research Collaboration</option>
+                <option value="Project / Technical Question">Project / Technical Question</option>
+              </select>
+            </div>
+
+            <div>
               <label for="form-message" class="block text-sm font-sans font-medium text-[#111111] mb-2">Message <span class="text-neutral-400" aria-hidden="true">*</span></label>
               <textarea id="form-message" name="message" rows="5" required aria-required="true" class="w-full px-3.5 py-3 bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] placeholder:text-neutral-400 font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors resize-y" placeholder="Share details regarding your inquiry, project, or question..."></textarea>
             </div>
@@ -219,6 +229,9 @@
                 hidelogo="false"
                 strings='{"label":"Verify you are human","verifying":"Verifying...","verified":"Verified"}'
               ></altcha-widget>
+              <noscript>
+                <p class="mt-2 text-sm text-neutral-600 font-sans">JavaScript is required for proof-of-work verification. You can email directly at <a href="mailto:panav.p@proton.me" class="underline font-medium text-[#111111]">panav.p@proton.me</a>.</p>
+              </noscript>
             </div>
 
             <!-- Error Banner -->

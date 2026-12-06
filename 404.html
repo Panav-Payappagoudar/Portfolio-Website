@@ -1,82 +1,174 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth bg-[#F9F9F9] text-[#111111]">
 <head>
+  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="#F9F9F9">
     
     <title>404 — Page Not Found | Panav Payappagoudar</title>
-    <meta name="description" content="The requested page could not be found. Return to Panav Payappagoudar's portfolio.">
+    <meta name="description" content="The requested page could not be found. Return to Panav Payappagoudar’s portfolio.">
+    <meta name="author" content="Panav Payappagoudar">
     <meta name="robots" content="noindex, nofollow">
+    
     
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="AI & LLM Context">
+    <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Complete AI Context Reference">
 
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Panav Payappagoudar">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://panav.xyz/404.html">
+    <meta property="og:title" content="404 — Page Not Found | Panav Payappagoudar">
+    <meta property="og:description" content="The requested page could not be found. Return to Panav Payappagoudar’s portfolio.">
+    <meta property="og:image" content="https://panav.xyz/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Panav Payappagoudar — Portfolio Preview">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://panav.xyz/404.html">
+    <meta name="twitter:title" content="404 — Page Not Found | Panav Payappagoudar">
+    <meta name="twitter:description" content="The requested page could not be found. Return to Panav Payappagoudar’s portfolio.">
+    <meta name="twitter:image" content="https://panav.xyz/og-image.png">
+
+    
     <link rel="stylesheet" href="/src/index.css">
+  
 </head>
 <body class="antialiased selection:bg-[#111111] selection:text-white bg-[#F9F9F9] text-[#111111] min-h-screen flex flex-col justify-between">
-    <!-- Skip Link for Accessibility -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-sans focus:font-medium focus:rounded-[6px] focus:outline-none">Skip to main content</a>
+  
+    <!-- Conditional non-blocking loader (displayed only if loading exceeds ~300ms) -->
+    <div id="site-loader" class="site-loader" aria-hidden="true" role="status" aria-live="polite">
+      <div class="site-loader-inner">
+        <span class="site-loader-label">Panav Payappagoudar</span>
+        <div class="site-loader-track" aria-hidden="true">
+          <div class="site-loader-bar"></div>
+        </div>
+      </div>
+    </div>
 
-    <!-- Navigation Header -->
-    <nav class="nav border-b border-black/[0.06]" id="main-nav" aria-label="404 Page Navigation">
-        <a href="/" class="nav-brand">
-            <span class="w-2 h-2 rounded-full bg-[#111111] inline-block shrink-0" aria-hidden="true"></span>
-            <span>Panav Payappagoudar</span>
+    <!-- Non-blocking top progress bar -->
+    <div id="page-progress-bar" class="page-progress-bar" aria-hidden="true"></div>
+
+    <!-- Skip to main content -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-sans focus:font-medium focus:rounded-[6px] focus:outline-none shadow-lg">
+      Skip to content
+    </a>
+
+    <!-- Top Navigation Bar (Home | Explore | Contact) -->
+    <nav class="nav" id="main-nav" aria-label="Main Navigation">
+      <a href="/" class="nav-brand" aria-label="Panav Payappagoudar Homepage">
+        <span class="w-2 h-2 rounded-full bg-[#111111] inline-block shrink-0" aria-hidden="true"></span>
+        <span>Panav Payappagoudar</span>
+      </a>
+
+      <!-- Three Top-Level Navigation Items: Home | Explore ▾ | Contact -->
+      <div class="nav-links" id="nav-links" role="menubar">
+        <!-- 1. Home -->
+        <a href="/" class="nav-link " role="menuitem">
+          <span>Home</span>
         </a>
-        <a href="/" class="nav-link text-sm font-sans whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center">
-            <span aria-hidden="true">←</span>
-            <span class="hidden sm:inline">Return to portfolio</span>
-            <span class="sm:hidden">Home</span>
-        </a>
+
+        <!-- 2. Explore (Dropdown) -->
+        <div class="nav-item has-dropdown" id="nav-explore-dropdown">
+          <button type="button" class="nav-link nav-dropdown-trigger " id="explore-btn" aria-haspopup="true" aria-expanded="false" aria-controls="explore-menu" role="menuitem">
+            <span>Explore</span>
+            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown" id="explore-menu" role="menu" aria-labelledby="explore-btn">
+            <div class="nav-dropdown-content">
+              <a href="/work" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Work</span>
+                <span class="dropdown-desc">Projects and engineering</span>
+              </a>
+              <a href="/experience" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Experience</span>
+                <span class="dropdown-desc">Research, internships and roles</span>
+              </a>
+              <a href="/achievements" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Achievements</span>
+                <span class="dropdown-desc">Competitions and programs</span>
+              </a>
+              <a href="/about" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">About</span>
+                <span class="dropdown-desc">Education and background</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Contact (Black CTA Button) -->
+        <a href="/contact" class="nav-cta" id="nav-contact-cta" role="menuitem">Contact</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </nav>
 
-    <!-- 404 Main Content -->
-    <main id="main-content" class="flex-1 flex items-center justify-center pt-28 pb-20 px-5 sm:px-6">
-        <div class="max-w-2xl w-full text-left">
-            <div class="pb-4 mb-6 border-b border-neutral-200 flex items-center gap-2 font-sans text-sm text-neutral-500">
-                <span class="text-[#111111] font-semibold">404</span>
-                <span class="text-neutral-300" aria-hidden="true">·</span>
-                <span>Page Not Found</span>
-            </div>
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div id="nav-backdrop" class="fixed inset-0 bg-black/20 z-[98] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+  
 
-            <h1 class="font-heading page-title font-bold text-[#111111] tracking-tight mb-4">
-                This page could not be located.
-            </h1>
+  <main id="main-content" class="flex-1 flex items-center justify-center pt-28 pb-20 px-5 sm:px-6">
+    <div class="max-w-2xl w-full text-left">
+      <div class="pb-4 mb-6 border-b border-neutral-200 flex items-center gap-2 font-sans text-sm text-neutral-500">
+        <span class="text-[#111111] font-semibold">404</span>
+        <span class="text-neutral-300" aria-hidden="true">·</span>
+        <span>Page Not Found</span>
+      </div>
 
-            <p class="body-copy text-neutral-600 font-normal mb-8 max-w-xl">
-                The page you requested may have moved, been renamed, or does not exist.
-            </p>
+      <h1 class="font-heading page-title font-bold text-[#111111] tracking-tight mb-4">
+        This page could not be located.
+      </h1>
 
-            <div class="flex flex-wrap items-center gap-3 pt-6 border-t border-neutral-200">
-                <a href="/" class="px-5 py-3 min-h-[44px] bg-[#111111] hover:bg-neutral-800 text-white font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center gap-2 group">
-                    <span>Return Home</span>
-                    <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
-                </a>
-                <a href="/work" class="px-5 py-3 min-h-[44px] bg-white hover:bg-neutral-50 text-[#111111] border border-neutral-300 font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center">
-                    Explore Work
-                </a>
-                <a href="/contact" class="px-5 py-3 min-h-[44px] bg-transparent hover:bg-neutral-100 text-neutral-700 hover:text-[#111111] font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center">
-                    Contact
-                </a>
-            </div>
+      <p class="body-copy text-neutral-600 font-normal mb-8 max-w-xl">
+        The page you requested may have moved, been renamed, or does not exist.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-6 border-t border-neutral-200">
+        <a href="/" class="px-5 py-3 min-h-[44px] bg-[#111111] hover:bg-neutral-800 text-white font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center gap-2 group">
+          <span>Return Home</span>
+          <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+        </a>
+        <a href="/work" class="px-5 py-3 min-h-[44px] bg-white hover:bg-neutral-50 text-[#111111] border border-neutral-300 font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center">
+          Explore Work
+        </a>
+        <a href="/contact" class="px-5 py-3 min-h-[44px] bg-transparent hover:bg-neutral-100 text-neutral-700 hover:text-[#111111] font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center">
+          Contact
+        </a>
+      </div>
+    </div>
+  </main>
+
+  
+    <footer class="py-10 sm:py-12 border-t border-neutral-200 bg-[#FFFFFF] text-[13px] sm:text-sm font-sans text-neutral-500">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 text-left">
+        <div>
+          <span>© 2024–2026 Panav Payappagoudar</span>
         </div>
-    </main>
-
-    <!-- Shared Footer -->
-    <footer class="py-10 border-t border-neutral-200 bg-[#FFFFFF]">
-        <div class="max-w-4xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[13px] sm:text-sm font-sans text-neutral-500">
-            <div>© 2024–2026 Panav Payappagoudar</div>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-                <a href="/privacy.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Privacy Policy</a>
-                <a href="/terms.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Terms</a>
-                <a href="https://github.com/Panav-Payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">GitHub ↗</a>
-                <a href="https://linkedin.com/in/panav-payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">LinkedIn ↗</a>
-            </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <a href="/privacy.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Privacy</a>
+          <a href="/terms.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Terms</a>
+          <a href="https://github.com/Panav-Payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">GitHub ↗</a>
+          <a href="https://linkedin.com/in/panav-payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">LinkedIn ↗</a>
+          <a href="https://panav-payappagoudar.medium.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Medium ↗</a>
         </div>
+      </div>
     </footer>
-    <script type="module" src="/src/main.js"></script>
+  
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

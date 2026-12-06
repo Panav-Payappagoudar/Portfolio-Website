@@ -1,5 +1,6 @@
 import { createChallenge } from 'altcha-lib';
-import { getValidatedHmacKey, getCorsHeaders, checkRateLimit, getClientIp, logDiagnostic } from './security.js';
+import { getValidatedHmacKey, getCorsHeaders, getClientIp, logDiagnostic } from './security.js';
+import { checkPersistentRateLimit } from './persistence.js';
 
 export async function handler(event) {
   const origin = event.headers?.origin || event.headers?.Origin || '';
@@ -27,7 +28,7 @@ export async function handler(event) {
   const clientIp = getClientIp(event);
 
   // Rate limit: max 120 challenges per 15 minutes per client IP
-  const rateLimitResult = checkRateLimit(`altcha_${clientIp}`, 120, 15 * 60 * 1000);
+  const rateLimitResult = await checkPersistentRateLimit(event, `altcha_${clientIp}`, 120, 15 * 60 * 1000);
   if (!rateLimitResult.allowed) {
     const correlationId = logDiagnostic('RATE_LIMITED', { endpoint: 'altcha', clientIp });
     return {

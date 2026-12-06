@@ -1,14 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth bg-[#F9F9F9] text-[#111111]">
 <head>
+  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="#F9F9F9">
     
     <title>Terms and Conditions | Panav Payappagoudar</title>
     <meta name="description" content="Terms and Conditions governing use of panav.xyz, personal portfolio website of Panav Payappagoudar.">
+    <meta name="author" content="Panav Payappagoudar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://panav.xyz/terms.html">
+    
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="AI & LLM Context">
+    <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Complete AI Context Reference">
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Panav Payappagoudar">
@@ -17,7 +27,10 @@
     <meta property="og:title" content="Terms and Conditions | Panav Payappagoudar">
     <meta property="og:description" content="Terms and Conditions governing use of panav.xyz, personal portfolio website of Panav Payappagoudar.">
     <meta property="og:image" content="https://panav.xyz/og-image.png">
-
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Panav Payappagoudar — Portfolio Preview">
+    
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://panav.xyz/terms.html">
@@ -25,83 +38,148 @@
     <meta name="twitter:description" content="Terms and Conditions governing use of panav.xyz, personal portfolio website of Panav Payappagoudar.">
     <meta name="twitter:image" content="https://panav.xyz/og-image.png">
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
+    
     <link rel="stylesheet" href="/src/index.css">
+  
 </head>
 <body class="antialiased selection:bg-[#111111] selection:text-white bg-[#F9F9F9] text-[#111111] min-h-screen flex flex-col justify-between">
-    <!-- Skip to main content link -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-sans focus:font-medium focus:rounded-[6px] focus:outline-none">Skip to main content</a>
+  
+    <!-- Conditional non-blocking loader (displayed only if loading exceeds ~300ms) -->
+    <div id="site-loader" class="site-loader" aria-hidden="true" role="status" aria-live="polite">
+      <div class="site-loader-inner">
+        <span class="site-loader-label">Panav Payappagoudar</span>
+        <div class="site-loader-track" aria-hidden="true">
+          <div class="site-loader-bar"></div>
+        </div>
+      </div>
+    </div>
 
-    <!-- Navigation Header -->
-    <nav class="nav border-b border-black/[0.06]" id="main-nav" aria-label="Legal Page Navigation">
-        <a href="/" class="nav-brand">
-            <span class="w-2 h-2 rounded-full bg-[#111111] inline-block shrink-0" aria-hidden="true"></span>
-            <span>Panav Payappagoudar</span>
+    <!-- Non-blocking top progress bar -->
+    <div id="page-progress-bar" class="page-progress-bar" aria-hidden="true"></div>
+
+    <!-- Skip to main content -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-sans focus:font-medium focus:rounded-[6px] focus:outline-none shadow-lg">
+      Skip to content
+    </a>
+
+    <!-- Top Navigation Bar (Home | Explore | Contact) -->
+    <nav class="nav" id="main-nav" aria-label="Main Navigation">
+      <a href="/" class="nav-brand" aria-label="Panav Payappagoudar Homepage">
+        <span class="w-2 h-2 rounded-full bg-[#111111] inline-block shrink-0" aria-hidden="true"></span>
+        <span>Panav Payappagoudar</span>
+      </a>
+
+      <!-- Three Top-Level Navigation Items: Home | Explore ▾ | Contact -->
+      <div class="nav-links" id="nav-links" role="menubar">
+        <!-- 1. Home -->
+        <a href="/" class="nav-link " role="menuitem">
+          <span>Home</span>
         </a>
-        <a href="/" class="nav-link text-sm font-sans whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center">
-            <span aria-hidden="true">←</span>
-            <span class="hidden sm:inline">Return to portfolio</span>
-            <span class="sm:hidden">Home</span>
-        </a>
+
+        <!-- 2. Explore (Dropdown) -->
+        <div class="nav-item has-dropdown" id="nav-explore-dropdown">
+          <button type="button" class="nav-link nav-dropdown-trigger " id="explore-btn" aria-haspopup="true" aria-expanded="false" aria-controls="explore-menu" role="menuitem">
+            <span>Explore</span>
+            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown" id="explore-menu" role="menu" aria-labelledby="explore-btn">
+            <div class="nav-dropdown-content">
+              <a href="/work" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Work</span>
+                <span class="dropdown-desc">Projects and engineering</span>
+              </a>
+              <a href="/experience" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Experience</span>
+                <span class="dropdown-desc">Research, internships and roles</span>
+              </a>
+              <a href="/achievements" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">Achievements</span>
+                <span class="dropdown-desc">Competitions and programs</span>
+              </a>
+              <a href="/about" class="dropdown-item " role="menuitem">
+                <span class="dropdown-title">About</span>
+                <span class="dropdown-desc">Education and background</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Contact (Black CTA Button) -->
+        <a href="/contact" class="nav-cta" id="nav-contact-cta" role="menuitem">Contact</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </nav>
 
-    <!-- Main Content -->
-    <main id="main-content" class="pt-24 sm:pt-28 pb-16 sm:pb-20 px-5 sm:px-6 flex-1">
-        <div class="max-w-3xl mx-auto text-left">
-            <header class="mb-10 border-b border-neutral-200 pb-6">
-                <p class="font-sans text-sm text-neutral-500 mb-2 font-medium">Legal &amp; Governance</p>
-                <h1 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight mb-2 text-[#111111]">Terms and Conditions</h1>
-                <p class="font-sans text-sm text-neutral-500">Last updated: November 2026</p>
-            </header>
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div id="nav-backdrop" class="fixed inset-0 bg-black/20 z-[98] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+  
 
-            <article class="prose-custom max-w-none">
-                <p>Welcome to <strong>panav.xyz</strong>. By accessing or using this website, you agree to the following basic Terms and Conditions.</p>
+  <main id="main-content" class="pt-24 sm:pt-32 pb-16 sm:pb-20 px-5 sm:px-6 flex-1">
+    <div class="max-w-3xl mx-auto text-left">
+      <header class="mb-10 border-b border-neutral-200 pb-6">
+        <p class="font-sans text-sm text-neutral-500 mb-2 font-medium">Legal &amp; Governance</p>
+        <h1 class="font-heading page-title font-bold tracking-tight mb-2 text-[#111111]">Terms and Conditions</h1>
+        <p class="font-sans text-sm text-neutral-500">Last updated: November 2026</p>
+      </header>
 
-                <h2>1. Purpose of the Website</h2>
-                <p>This website presents the personal software portfolio, academic coursework and research notes, background, and contact details of Panav Payappagoudar for informational and professional communication purposes.</p>
+      <article class="prose-custom max-w-none">
+        <p>Welcome to <strong>panav.xyz</strong>. By accessing or using this website, you agree to the following basic Terms and Conditions.</p>
 
-                <h2>2. Intellectual Property &amp; Open-Source Licenses</h2>
-                <p>Original site copy, project write-ups, and custom layout code authored for this site remain the property of Panav Payappagoudar unless noted otherwise. Third-party open-source packages and tools used in building or powering the site (such as Vite, Tailwind CSS, ALTCHA, Nodemailer, and Zod), as well as any external repositories linked from this portfolio, remain governed by their respective third-party or open-source licenses (such as MIT, Apache 2.0, or GPL).</p>
+        <h2>1. Purpose of the Website</h2>
+        <p>This website presents the personal software portfolio, academic coursework and research notes, background, and contact details of Panav Payappagoudar for informational and professional communication purposes.</p>
 
-                <h2>3. Acceptable Use</h2>
-                <p>Ordinary lawful browsing, academic or recruiter review, and reasonable automated indexing permitted by <code>/robots.txt</code> are welcome. When using the website or its serverless endpoints, you agree not to:</p>
-                <ul>
-                    <li>Attempt to disrupt availability, exhaust server quotas, or conduct denial-of-service attacks against the site or its Netlify Functions.</li>
-                    <li>Attempt to bypass, replay, or exploit the ALTCHA proof-of-work verification workflow.</li>
-                    <li>Submit automated spam, malicious payloads, or abusive content through the contact form.</li>
-                </ul>
+        <h2>2. Intellectual Property &amp; Open-Source Licenses</h2>
+        <p>Original site copy, project write-ups, and custom layout code authored for this site remain the property of Panav Payappagoudar unless noted otherwise. Third-party open-source packages and tools used in building or powering the site (such as Vite, Tailwind CSS, ALTCHA, Nodemailer, and Zod), as well as any external repositories linked from this portfolio, remain governed by their respective third-party or open-source licenses (such as MIT, Apache 2.0, or GPL).</p>
 
-                <h2>4. Disclaimer of Warranties</h2>
-                <p>This website and all linked demos or project descriptions are provided on an "as is" and "as available" basis without warranties of any kind. Continuous availability or error-free operation is not guaranteed.</p>
+        <h2>3. Acceptable Use</h2>
+        <p>Ordinary lawful browsing, academic or recruiter review, and reasonable automated indexing permitted by <code>/robots.txt</code> are welcome. When using the website or its serverless endpoints, you agree not to:</p>
+        <ul>
+          <li>Attempt to disrupt availability, exhaust server quotas, or conduct denial-of-service attacks against the site or its Netlify Functions.</li>
+          <li>Attempt to bypass, replay, or exploit the ALTCHA proof-of-work verification workflow.</li>
+          <li>Submit automated spam, malicious payloads, or abusive content through the contact form.</li>
+        </ul>
 
-                <h2>5. Governing Law</h2>
-                <p>These terms are governed by and construed in accordance with the laws of India, without regard to conflict-of-law principles.</p>
+        <h2>4. Disclaimer of Warranties</h2>
+        <p>This website and all linked demos or project descriptions are provided on an "as is" and "as available" basis without warranties of any kind. Continuous availability or error-free operation is not guaranteed.</p>
 
-                <h2>6. Contact</h2>
-                <p>For questions regarding these terms, contact:</p>
-                <p class="font-sans text-sm text-neutral-700 leading-relaxed">
-                    Panav Payappagoudar<br>
-                    VIT-AP University, Andhra Pradesh, India<br>
-                    Email: <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>
-                </p>
-            </article>
+        <h2>5. Governing Law</h2>
+        <p>These terms are governed by and construed in accordance with the laws of India, without regard to conflict-of-law principles.</p>
+
+        <h2>6. Contact</h2>
+        <p>For questions regarding these terms, contact:</p>
+        <p class="font-sans text-sm text-neutral-700 leading-relaxed">
+          Panav Payappagoudar<br>
+          VIT-AP University, Andhra Pradesh, India<br>
+          Email: <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  
+    <footer class="py-10 sm:py-12 border-t border-neutral-200 bg-[#FFFFFF] text-[13px] sm:text-sm font-sans text-neutral-500">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 text-left">
+        <div>
+          <span>© 2024–2026 Panav Payappagoudar</span>
         </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-10 border-t border-neutral-200 bg-[#FFFFFF] text-[13px] sm:text-sm font-sans text-neutral-500">
-        <div class="max-w-4xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left">
-            <div>© 2024–2026 Panav Payappagoudar</div>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-                <a href="/privacy.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Privacy Policy</a>
-                <a href="/contact" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Contact</a>
-                <a href="/" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Portfolio Home ↑</a>
-            </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <a href="/privacy.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Privacy</a>
+          <a href="/terms.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Terms</a>
+          <a href="https://github.com/Panav-Payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">GitHub ↗</a>
+          <a href="https://linkedin.com/in/panav-payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">LinkedIn ↗</a>
+          <a href="https://panav-payappagoudar.medium.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Medium ↗</a>
         </div>
+      </div>
     </footer>
+  
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

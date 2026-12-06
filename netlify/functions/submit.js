@@ -4,7 +4,13 @@ import validator from 'validator';
 import { z } from 'zod';
 import { verifySolution, extractParams } from 'altcha-lib';
 import { isDisposableDomain, isProfaneText } from './blocklists.js';
-import { getValidatedHmacKey, getCorsHeaders, checkRateLimit, getClientIp, logDiagnostic } from './security.js';
+import { getValidatedHmacKey, getCorsHeaders, getClientIp, logDiagnostic } from './security.js';
+import {
+  isReplayPersisted,
+  persistReplayClaim,
+  checkPersistentRateLimit,
+  checkAndIncrementDailyQuota
+} from './persistence.js';
 
 dotenv.config();
 
@@ -50,6 +56,15 @@ const submissionSchema = z.object({
     .trim()
     .min(5, { message: 'Message must contain at least 5 characters' })
     .max(2000, { message: 'Message must not exceed 2000 characters' }),
+
+  topic: z
+    .enum([
+      'General Inquiry',
+      'Internship / Engineering Role',
+      'Research Collaboration',
+      'Project / Technical Question'
+    ])
+    .optional(),
 
   altcha: z
     .string({ required_error: 'CAPTCHA verification token is required' })
@@ -101,7 +116,7 @@ export async function handler(event) {
   }
 
   // 2. Client IP Rate Limiting (Separate attempt throttling from successful send quota)
-  const attemptLimit = checkRateLimit(`submit_attempt_${clientIp}`, 30, 60 * 60 * 1000);
+  const attemptLimit = await checkPersistentRateLimit(event, `submit_attempt_${clientIp}`, 30, 60 * 60 * 1000);
   if (!attemptLimit.allowed) {
     const correlationId = logDiagnostic('RATE_LIMITED', { endpoint: 'submit', clientIp, type: 'attempts' });
     return {
@@ -153,7 +168,7 @@ export async function handler(event) {
       };
     }
 
-    const { name, email, message, altcha, _honeypot } = parseResult.data;
+    const { name, email, message, topic, altcha, _honeypot } = parseResult.data;
 
     // 3. Honeypot check (Silent 200 OK drop)
     if (_honeypot && _honeypot.trim().length > 0) {
@@ -217,9 +232,7 @@ export async function handler(event) {
       }
     }
 
-    // 6. Atomic Anti-Replay Check (prevents concurrent async race)
-    purgeExpiredCaptchas();
-    if (usedCaptchas.has(altcha) || inFlightCaptchas.has(altcha)) {
+    const replayRejectedResponse = () => {
       const correlationId = logDiagnostic('REPLAY_REJECTED', { endpoint: 'submit', clientIp });
       return {
         statusCode: 400,
@@ -231,11 +244,20 @@ export async function handler(event) {
           correlationId
         })
       };
+    };
+
+    // 6. Atomic Anti-Replay Check: claim the synchronous in-flight lock BEFORE any await
+    purgeExpiredCaptchas();
+    if (usedCaptchas.has(altcha) || inFlightCaptchas.has(altcha)) {
+      return replayRejectedResponse();
     }
 
     inFlightCaptchas.add(altcha);
     let isSignatureValid = false;
     try {
+      if (await isReplayPersisted(event, altcha)) {
+        return replayRejectedResponse();
+      }
       try {
         isSignatureValid = await verifySolution(altcha, hmacKey);
       } catch (cryptoErr) {
@@ -261,6 +283,21 @@ export async function handler(event) {
             success: false,
             code: 'SIGNATURE_FAILED',
             message: 'Invalid CAPTCHA solution. Please try again.',
+            correlationId
+          })
+        };
+      }
+
+      const blobClaimed = await persistReplayClaim(event, altcha, REPLAY_TTL_MS);
+      if (!blobClaimed) {
+        const correlationId = logDiagnostic('REPLAY_REJECTED', { endpoint: 'submit', clientIp });
+        return {
+          statusCode: 400,
+          headers: corsHeaders,
+          body: JSON.stringify({
+            success: false,
+            code: 'REPLAY_REJECTED',
+            message: 'Verification token has already been used. Please re-verify.',
             correlationId
           })
         };
@@ -301,8 +338,28 @@ export async function handler(event) {
       };
     }
 
-    // 9. Send Email via Transporter (with bounded network timeouts)
+    // 9. Global UTC Daily Outbound Quota Guard
+    const quotaResult = await checkAndIncrementDailyQuota(event);
+    if (!quotaResult.allowed) {
+      const correlationId = logDiagnostic('DAILY_QUOTA_EXCEEDED', { endpoint: 'submit', clientIp });
+      return {
+        statusCode: 429,
+        headers: {
+          ...corsHeaders,
+          'Retry-After': '3600'
+        },
+        body: JSON.stringify({
+          success: false,
+          code: 'DAILY_QUOTA_EXCEEDED',
+          message: 'Daily message quota reached. Please email directly at panav.p@proton.me.',
+          correlationId
+        })
+      };
+    }
+
+    // 10. Send Email via Transporter (with bounded network timeouts)
     const sanitizedHeaderName = name.replace(/[\r\n\t"<>\\]/g, ' ').replace(/\s+/g, ' ').trim();
+    const safeTopic = topic || 'General Inquiry';
     const rawRecipient = (process.env.NOTIFICATION_EMAIL || process.env.EMAIL_USER || 'panav.p@proton.me').trim();
     const recipientEmail = validator.isEmail(rawRecipient) ? rawRecipient : process.env.EMAIL_USER.trim();
 
@@ -321,13 +378,14 @@ export async function handler(event) {
       from: `"${sanitizedHeaderName} (Portfolio)" <${process.env.EMAIL_USER}>`,
       to: recipientEmail,
       replyTo: email,
-      subject: `New Portfolio Message from ${sanitizedHeaderName}`,
-      text: `Sender: ${name}\nEmail: ${email}\nClient IP: ${clientIp}\n\nMessage:\n${message}`,
+      subject: `[${safeTopic}] New Portfolio Message from ${sanitizedHeaderName}`,
+      text: `Sender: ${name}\nEmail: ${email}\nTopic: ${safeTopic}\nClient IP: ${clientIp}\n\nMessage:\n${message}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; line-height: 1.6; color: #111;">
           <h2 style="border-bottom: 2px solid #3b82f6; padding-bottom: 8px;">New Portfolio Contact</h2>
           <p><strong>Name:</strong> ${validator.escape(name)}</p>
           <p><strong>Email:</strong> <a href="mailto:${validator.escape(email)}">${validator.escape(email)}</a></p>
+          <p><strong>Topic:</strong> ${validator.escape(safeTopic)}</p>
           <p><strong>Message:</strong></p>
           <div style="background-color: #f7f7f7; border-left: 4px solid #3b82f6; padding: 12px; white-space: pre-wrap; font-family: monospace;">${validator.escape(message)}</div>
         </div>
