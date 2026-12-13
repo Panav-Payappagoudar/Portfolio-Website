@@ -291,15 +291,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const targets = toOpen
       ? [
-          { transform: 'translateY(6.5px) rotate(45deg)', opacity: 1 },
-          { transform: 'scaleX(0)', opacity: 0 },
-          { transform: 'translateY(-6.5px) rotate(-45deg)', opacity: 1 }
-        ]
+        { transform: 'translateY(6.5px) rotate(45deg)', opacity: 1 },
+        { transform: 'scaleX(0)', opacity: 0 },
+        { transform: 'translateY(-6.5px) rotate(-45deg)', opacity: 1 }
+      ]
       : [
-          { transform: 'translateY(0px) rotate(0deg)', opacity: 1 },
-          { transform: 'scaleX(1)', opacity: 1 },
-          { transform: 'translateY(0px) rotate(0deg)', opacity: 1 }
-        ];
+        { transform: 'translateY(0px) rotate(0deg)', opacity: 1 },
+        { transform: 'scaleX(1)', opacity: 1 },
+        { transform: 'translateY(0px) rotate(0deg)', opacity: 1 }
+      ];
 
     const liveFrom = bars.map((bar, i) => {
       const cs = getComputedStyle(bar);
@@ -318,12 +318,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const isMiddle = i === 1;
       const duration = toOpen
         ? (isMiddle ? 460 : 820)
-        : (isMiddle ? 520 : 760);
-      const delay = !toOpen && isMiddle ? 140 : 0;
+        : (isMiddle ? 560 : 820);
+      const delay = !toOpen && isMiddle ? 180 : 0;
+      const easing = toOpen ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'cubic-bezier(0.65, 0, 0.35, 1)';
       bar.animate([liveFrom[i], targets[i]], {
         duration,
         delay,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        easing,
         fill: isMiddle && !toOpen ? 'backwards' : 'none'
       });
     });
@@ -392,6 +393,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const activeOverlayLink = navOverlay.querySelector('.nav-overlay-link.active') || getFocusableElements(navOverlay)[0];
         activeOverlayLink?.focus({ preventScroll: true });
       });
+
+      // Warm remaining overlay routes in the background so mobile taps (without hover) also transition immediately
+      setTimeout(() => {
+        if (!isOverlayOpen || token !== overlayAnimToken) return;
+        navOverlay.querySelectorAll('.nav-overlay-link[href]').forEach((link) => {
+          try {
+            const u = new URL(link.href, window.location.origin);
+            const routeKey = normalizePath(u.pathname) + u.search;
+            const currentKey = normalizePath(window.location.pathname) + window.location.search;
+            if (routeKey !== currentKey) warmRoute(routeKey, true);
+          } catch {
+            // Ignore malformed URL
+          }
+        });
+      }, 180);
     } else {
       isOverlayOpen = false;
       const startOpacity = navOverlay.classList.contains('open')
@@ -399,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : 0;
       const focusWasInNavUI =
         document.activeElement &&
-        (navOverlay.contains(document.activeElement) || document.activeElement === navToggle);
+        (navOverlay.contains(document.activeElement) || mainNav?.contains(document.activeElement));
 
       navOverlay.getAnimations().forEach((a) => a.cancel());
       overlayItems.forEach((item) => item.getAnimations().forEach((a) => a.cancel()));
@@ -407,7 +423,6 @@ document.addEventListener('DOMContentLoaded', () => {
       navOverlay.setAttribute('aria-hidden', 'true');
       navOverlay.inert = true;
       navOverlay.classList.add('is-closing');
-      mainNav?.classList.remove('overlay-open');
 
       morphToggleIcon(false);
       navToggle.setAttribute('aria-expanded', 'false');
@@ -429,35 +444,46 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (immediate || typeof navOverlay.animate !== 'function') {
+        mainNav?.classList.remove('overlay-open');
         navOverlay.classList.remove('open', 'is-closing');
         return;
       }
 
-      overlayItems.forEach((item) => {
+      // Gentle reverse-stagger exit (Contact -> Home) with balanced S-curve easing
+      const totalItems = overlayItems.length;
+      overlayItems.forEach((item, idx) => {
         const cs = getComputedStyle(item);
+        const reverseDelay = (totalItems - 1 - idx) * 45;
         item.animate(
           [
             {
               opacity: Number(cs.opacity ?? 1),
               transform: cs.transform === 'none' ? 'translate3d(0, 0, 0)' : cs.transform
             },
-            { opacity: 0, transform: 'translate3d(0, 12px, 0)' }
+            { opacity: 0, transform: 'translate3d(0, 16px, 0)' }
           ],
           {
-            duration: 280,
-            easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
-            fill: 'forwards'
+            duration: 420,
+            delay: reverseDelay,
+            easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)',
+            fill: 'both'
           }
         );
       });
 
       const closeAnim = navOverlay.animate(
         [{ opacity: startOpacity }, { opacity: 0 }],
-        { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        {
+          duration: 560,
+          delay: 140,
+          easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+          fill: 'both'
+        }
       );
 
-      closeAnim.finished.catch(() => {}).finally(() => {
+      closeAnim.finished.catch(() => { }).finally(() => {
         if (token !== overlayAnimToken || isOverlayOpen) return;
+        mainNav?.classList.remove('overlay-open');
         navOverlay.classList.remove('open', 'is-closing');
         navOverlay.getAnimations().forEach((a) => a.cancel());
         overlayItems.forEach((item) => item.getAnimations().forEach((a) => a.cancel()));
@@ -703,7 +729,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (withHtml && !prefetchedHtml.has(href)) {
-      if (prefetchedHtml.size >= 12) {
+      if (prefetchedHtml.size >= 24) {
         const oldestKey = prefetchedHtml.keys().next().value;
         if (oldestKey) prefetchedHtml.delete(oldestKey);
       }
@@ -867,7 +893,7 @@ document.addEventListener('DOMContentLoaded', () => {
               const el = entry.target;
               if (!initializedTargets.has(el)) {
                 initializedTargets.add(el);
-                if (entry.isIntersecting || entry.boundingClientRect.top < viewportH * 0.94) {
+                if (entry.isIntersecting || entry.boundingClientRect.top < viewportH + 24) {
                   observer.unobserve(el);
                   return;
                 }
@@ -1253,28 +1279,49 @@ document.addEventListener('DOMContentLoaded', () => {
     clearAllLoaders();
 
     const currentMain = document.getElementById('main-content');
+    const footerEl = document.querySelector('footer');
     const htmlPromise = fetchRouteHtml(routeKey);
 
-    // When navigating directly from a page link, glide old page out smoothly first;
-    // when navigating from the open overlay, keep the frosted veil up until swapped so there is zero abrupt cut.
-    const exitAnim = !cameFromOverlay && currentMain && typeof currentMain.animate === 'function'
-      ? currentMain.animate(
+    let exitMainAnim = null;
+    if (!cameFromOverlay && currentMain && typeof currentMain.animate === 'function') {
+      const startMainOpacity = parseFloat(getComputedStyle(currentMain).opacity);
+      const safeMainOp = Number.isNaN(startMainOpacity) ? 1 : startMainOpacity;
+      currentMain.getAnimations().forEach((a) => a.cancel());
+      exitMainAnim = currentMain.animate(
         [
-          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-          { opacity: 0, transform: 'translate3d(0, -10px, 0) scale(0.994)' }
+          { opacity: safeMainOp, transform: 'translate3d(0, 0, 0)' },
+          { opacity: 0, transform: 'translate3d(0, -10px, 0)' }
         ],
-        { duration: 220, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' }
-      )
-      : null;
+        { duration: 360, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' }
+      );
+    }
+
+    let exitFooterAnim = null;
+    if (!cameFromOverlay && footerEl && typeof footerEl.animate === 'function') {
+      const startFooterOpacity = parseFloat(getComputedStyle(footerEl).opacity);
+      const safeFooterOp = Number.isNaN(startFooterOpacity) ? 1 : startFooterOpacity;
+      footerEl.getAnimations().forEach((a) => a.cancel());
+      exitFooterAnim = footerEl.animate(
+        [{ opacity: safeFooterOp }, { opacity: 0 }],
+        { duration: 300, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' }
+      );
+    }
 
     const [htmlString] = await Promise.all([
       htmlPromise,
-      exitAnim ? exitAnim.finished.catch(() => { }) : Promise.resolve()
+      exitMainAnim ? exitMainAnim.finished.catch(() => {}) : Promise.resolve(),
+      exitFooterAnim ? exitFooterAnim.finished.catch(() => {}) : Promise.resolve()
     ]);
 
     if (navToken !== activeNavToken) return;
 
+    const restoreFooterOnAbort = () => {
+      footerEl?.getAnimations().forEach((a) => a.cancel());
+      currentMain?.getAnimations().forEach((a) => a.cancel());
+    };
+
     if (!htmlString) {
+      restoreFooterOnAbort();
       if (cameFromOverlay) toggleNavOverlay(false, { restoreFocus: false, immediate: true });
       window.location.assign(targetUrl.href);
       return;
@@ -1284,6 +1331,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       parsedDoc = new DOMParser().parseFromString(htmlString, 'text/html');
     } catch {
+      restoreFooterOnAbort();
       if (cameFromOverlay) toggleNavOverlay(false, { restoreFocus: false, immediate: true });
       window.location.assign(targetUrl.href);
       return;
@@ -1291,6 +1339,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const nextMain = parsedDoc.getElementById('main-content');
     if (!nextMain || !currentMain) {
+      restoreFooterOnAbort();
       if (cameFromOverlay) toggleNavOverlay(false, { restoreFocus: false, immediate: true });
       window.location.assign(targetUrl.href);
       return;
@@ -1312,6 +1361,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const importedMain = document.importNode(nextMain, true);
     currentMain.replaceWith(importedMain);
 
+    footerEl?.getAnimations().forEach((a) => a.cancel());
+
     syncScrollPos(0);
     handleScrollState();
     mountPageFeatures();
@@ -1325,14 +1376,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof importedMain.animate === 'function') {
       importedMain.animate(
         [
-          { opacity: 0, transform: 'translate3d(0, 18px, 0) scale(0.995)' },
-          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+          { opacity: 0, transform: 'translate3d(0, 18px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
         ],
         {
-          duration: cameFromOverlay ? 640 : 540,
+          duration: cameFromOverlay ? 640 : 680,
           delay: cameFromOverlay ? 70 : 0,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           fill: cameFromOverlay ? 'backwards' : 'none'
+        }
+      );
+    }
+
+    if (footerEl && typeof footerEl.animate === 'function') {
+      footerEl.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        {
+          duration: 540,
+          delay: cameFromOverlay ? 90 : 80,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'backwards'
         }
       );
     }

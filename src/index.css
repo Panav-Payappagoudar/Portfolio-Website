@@ -507,7 +507,7 @@ html.theme-fallback-transition textarea {
   height: 1.5px;
   border-radius: 1px;
   transform-origin: center center;
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease;
+  transition: background-color 0.2s ease;
   display: block;
 }
 
@@ -543,7 +543,7 @@ html.theme-fallback-transition textarea {
   pointer-events: none;
   overscroll-behavior: contain;
   overflow-y: auto;
-  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.26s, background-color 0.25s ease;
+  transition: none;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -556,7 +556,10 @@ html.theme-fallback-transition textarea {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s, background-color 0.25s ease;
+}
+
+.nav-overlay.is-closing {
+  pointer-events: none;
 }
 
 .nav-overlay-nav {
@@ -564,6 +567,7 @@ html.theme-fallback-transition textarea {
   max-width: 100%;
   margin: auto 0;
   pointer-events: none;
+  transition: none;
 }
 
 .nav-overlay-list {
@@ -575,43 +579,18 @@ html.theme-fallback-transition textarea {
   align-items: center;
   gap: clamp(0.2rem, 1.35vh, 0.75rem);
   pointer-events: auto;
+  transition: none;
 }
 
 .nav-overlay-item {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: 0ms;
+  transform: translate3d(0, 22px, 0);
+  transition: none;
 }
 
 .nav-overlay.open .nav-overlay-item {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-overlay.open .nav-overlay-item:nth-child(1) {
-  transition-delay: 45ms;
-}
-
-.nav-overlay.open .nav-overlay-item:nth-child(2) {
-  transition-delay: 85ms;
-}
-
-.nav-overlay.open .nav-overlay-item:nth-child(3) {
-  transition-delay: 125ms;
-}
-
-.nav-overlay.open .nav-overlay-item:nth-child(4) {
-  transition-delay: 165ms;
-}
-
-.nav-overlay.open .nav-overlay-item:nth-child(5) {
-  transition-delay: 205ms;
-}
-
-.nav-overlay.open .nav-overlay-item:nth-child(6) {
-  transition-delay: 245ms;
 }
 
 .nav-overlay-link {
@@ -628,7 +607,7 @@ html.theme-fallback-transition textarea {
   letter-spacing: -0.025em;
   text-decoration: none;
   color: var(--nav-overlay-link);
-  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-overlay-link span {
@@ -647,7 +626,7 @@ html.theme-fallback-transition textarea {
   background-color: var(--nav-overlay-link-active);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
 .nav-overlay-link:hover,
@@ -696,23 +675,6 @@ html.theme-fallback-transition textarea {
   .nav-overlay-link {
     font-size: clamp(1.25rem, 3.6vh, 1.625rem);
     padding-block: 0.32rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .nav-overlay,
-  .nav-overlay-item,
-  .nav-overlay.open .nav-overlay-item,
-  .nav-overlay-link,
-  .nav-overlay-link span::after,
-  .nav-toggle span {
-    transition: none !important;
-    transition-delay: 0ms !important;
-  }
-
-  .nav-overlay-item {
-    transform: none !important;
   }
 }
 
