@@ -141,7 +141,7 @@
         <p class="text-sm font-sans font-medium text-neutral-500">Get in Touch</p>
         <h1 class="font-heading page-title font-bold tracking-tight text-[#111111]">Contact</h1>
         <p class="font-sans body-copy text-neutral-600 max-w-2xl font-normal">
-          Reach out regarding software engineering internships, machine learning research, or collaborative builds.
+          For professional enquiries, research collaborations, technical discussions and interesting opportunities, feel free to get in touch.
         </p>
       </header>
 
@@ -199,26 +199,26 @@
         </div>
 
         <!-- Contact Form Card -->
-        <div class="lg:col-span-7 p-5 sm:p-10 rounded-[6px] bg-[#FFFFFF] border border-neutral-200 min-w-0">
-          <form id="contact-form" class="space-y-6" novalidate>
+        <div class="lg:col-span-7 p-6 sm:p-10 rounded-[6px] bg-[#FFFFFF] border border-neutral-200 min-w-0">
+          <form id="contact-form" class="flex flex-col gap-7" novalidate>
             <!-- Honeypot -->
             <div class="hidden" aria-hidden="true">
               <label>Leave blank: <input type="text" name="_honeypot" tabindex="-1" autocomplete="off" /></label>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label for="form-name" class="block text-sm font-sans font-medium text-[#111111] mb-2">Name <span class="text-neutral-400" aria-hidden="true">*</span></label>
+                <label for="form-name" class="block text-sm font-sans font-medium text-[#111111] mb-2.5">Name <span class="text-neutral-400" aria-hidden="true">*</span></label>
                 <input type="text" id="form-name" name="name" required aria-required="true" autocomplete="name" class="w-full px-3.5 py-2.5 min-h-[44px] bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] placeholder:text-neutral-400 font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors" placeholder="Your name" />
               </div>
               <div>
-                <label for="form-email" class="block text-sm font-sans font-medium text-[#111111] mb-2">Email <span class="text-neutral-400" aria-hidden="true">*</span></label>
+                <label for="form-email" class="block text-sm font-sans font-medium text-[#111111] mb-2.5">Email <span class="text-neutral-400" aria-hidden="true">*</span></label>
                 <input type="email" id="form-email" name="email" required aria-required="true" autocomplete="email" class="w-full px-3.5 py-2.5 min-h-[44px] bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] placeholder:text-neutral-400 font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors" placeholder="you@example.com" />
               </div>
             </div>
 
             <div>
-              <label for="form-topic" class="block text-sm font-sans font-medium text-[#111111] mb-2">Topic</label>
+              <label for="form-topic" class="block text-sm font-sans font-medium text-[#111111] mb-2.5">Topic</label>
               <select id="form-topic" name="topic" class="w-full px-3.5 py-2.5 min-h-[44px] bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors">
                 <option value="General Inquiry">General Inquiry</option>
                 <option value="Internship / Engineering Role">Internship / Engineering Role</option>
@@ -228,29 +228,27 @@
             </div>
 
             <div>
-              <label for="form-message" class="block text-sm font-sans font-medium text-[#111111] mb-2">Message <span class="text-neutral-400" aria-hidden="true">*</span></label>
-              <textarea id="form-message" name="message" rows="5" required aria-required="true" class="w-full px-3.5 py-3 bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] placeholder:text-neutral-400 font-sans text-sm sm:text-[15px] focus:outline-none focus:border-[#111111] transition-colors resize-y" placeholder="Share details regarding your inquiry, project, or question..."></textarea>
+              <label for="form-message" class="block text-sm font-sans font-medium text-[#111111] mb-2.5">Message <span class="text-neutral-400" aria-hidden="true">*</span></label>
+              <textarea id="form-message" name="message" rows="6" required aria-required="true" class="block w-full px-3.5 py-3.5 bg-[#F9F9F9] focus:bg-[#FFFFFF] border border-neutral-300 rounded-[6px] text-[#111111] placeholder:text-neutral-400 font-sans text-sm sm:text-[15px] leading-relaxed focus:outline-none focus:border-[#111111] transition-colors resize-y" placeholder="Share details regarding your inquiry, project, or question..."></textarea>
             </div>
 
             <!-- Voluntary Communication Consent -->
-            <div class="pt-1">
-              <div class="flex items-start gap-3 p-3.5 rounded-[6px] bg-[#F9F9F9] border border-neutral-300 focus-within:border-[#111111] transition-colors">
-                <input
-                  type="checkbox"
-                  id="form-consent"
-                  name="consent"
-                  required
-                  aria-required="true"
-                  class="mt-0.5 h-4 w-4 shrink-0 rounded border-neutral-300 accent-[#111111] cursor-pointer"
-                />
-                <label for="form-consent" class="text-xs sm:text-[13px] font-sans text-neutral-600 leading-relaxed cursor-pointer">
-                  I voluntarily submit this information and acknowledge that it will be used solely to respond to my inquiry, in accordance with the <a href="/privacy.html" class="underline text-[#111111] hover:text-neutral-600 transition-colors">Privacy Policy</a>. <span class="text-neutral-400" aria-hidden="true">*</span>
-                </label>
-              </div>
+            <div class="flex items-start gap-3 py-4 pl-3 pr-4 rounded-[6px] bg-[#F9F9F9] border border-neutral-300 focus-within:border-[#111111] transition-colors">
+              <input
+                type="checkbox"
+                id="form-consent"
+                name="consent"
+                required
+                aria-required="true"
+                class="mt-[3px] h-4 w-4 shrink-0 rounded border-neutral-300 accent-[#111111] cursor-pointer"
+              />
+              <label for="form-consent" class="text-xs sm:text-[13px] font-sans text-neutral-600 leading-relaxed cursor-pointer">
+                I voluntarily submit this information and acknowledge that it will be used solely to respond to my inquiry, in accordance with the <a href="/privacy.html" class="underline text-[#111111] hover:text-neutral-600 transition-colors">Privacy Policy</a>. <span class="text-neutral-400" aria-hidden="true">*</span>
+              </label>
             </div>
 
             <!-- ALTCHA Verification -->
-            <div class="pt-1">
+            <div>
               <altcha-widget
                 id="altcha-widget"
                 challengeurl="/.netlify/functions/altcha"
@@ -259,7 +257,7 @@
                 strings='{"label":"Verify you are human","verifying":"Verifying...","verified":"Verified"}'
               ></altcha-widget>
               <noscript>
-                <p class="mt-2 text-sm text-neutral-600 font-sans">JavaScript is required for proof-of-work verification. You can email directly at <a href="mailto:panav.p@proton.me" class="underline font-medium text-[#111111]">panav.p@proton.me</a>.</p>
+                <p class="mt-2.5 text-sm text-neutral-600 font-sans">JavaScript is required for proof-of-work verification. You can email directly at <a href="mailto:panav.p@proton.me" class="underline font-medium text-[#111111]">panav.p@proton.me</a>.</p>
               </noscript>
             </div>
 
@@ -267,7 +265,7 @@
             <div id="form-error-alert" class="hidden p-3.5 rounded-[6px] bg-red-50 border border-red-200 text-red-700 text-sm font-sans" role="alert" aria-live="assertive"></div>
 
             <!-- Action Strip -->
-            <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
               <button type="submit" id="submit-btn" class="px-6 py-3 min-h-[44px] bg-[#111111] text-white font-sans font-medium rounded-[6px] hover:bg-neutral-800 transition-colors text-sm inline-flex items-center gap-2 disabled:opacity-60">
                 <span>Send Message</span>
                 <span aria-hidden="true">→</span>
