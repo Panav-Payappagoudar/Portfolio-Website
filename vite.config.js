@@ -39,14 +39,18 @@ export default defineConfig({
       name: 'font-preload-injector',
       enforce: 'post',
       generateBundle(_, bundle) {
-        const criticalFontHints = ['manrope-latin-700', 'inter-latin-400', 'inter-latin-500'];
+        const criticalFontHints = ['manrope-latin-700', 'inter-latin-400', 'inter-latin-500', 'Priestacy'];
         const preloadFiles = Object.keys(bundle).filter((fileName) =>
-          fileName.endsWith('.woff2') && criticalFontHints.some((hint) => fileName.includes(hint))
+          (fileName.endsWith('.woff2') || fileName.endsWith('.otf')) &&
+          criticalFontHints.some((hint) => fileName.includes(hint))
         );
         if (preloadFiles.length === 0) return;
 
         const preloadTags = preloadFiles
-          .map((f) => `    <link rel="preload" as="font" type="font/woff2" href="/${f}" crossorigin>`)
+          .map((f) => {
+            const mime = f.endsWith('.otf') ? 'font/otf' : 'font/woff2';
+            return `    <link rel="preload" as="font" type="${mime}" href="/${f}" crossorigin>`;
+          })
           .join('\n');
 
         for (const asset of Object.values(bundle)) {

@@ -35,6 +35,13 @@
   font-display: swap;
   src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
 }
+@font-face {
+  font-family: 'Priestacy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/Priestacy.otf') format('opentype');
+}
 
 @tailwind base;
 @tailwind components;
@@ -45,6 +52,7 @@
    ===================================================== */
 :root {
   color-scheme: light;
+  --font-wordmark: 'Priestacy', cursive;
   --bg-main: #F9F9F9;
   --bg-surface: #FFFFFF;
   --bg-elevated: #F4F4F5;
@@ -282,18 +290,23 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-brand {
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
   color: #111111;
-  letter-spacing: -0.02em;
-  font-size: 0.9375rem;
-  font-weight: 700;
   text-decoration: none;
   transition: opacity 0.2s cubic-bezier(0.19, 1, 0.22, 1);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.nav-wordmark {
+  font-family: var(--font-wordmark);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  display: inline-block;
 }
 
 .nav-brand:hover {
@@ -631,7 +644,10 @@ html.theme-fallback-transition textarea {
     padding: 0.85rem 1rem;
   }
   .nav-brand {
-    font-size: clamp(0.875rem, 3.6vw, 0.9375rem);
+    max-width: calc(100% - 6.75rem);
+  }
+  .nav-wordmark {
+    font-size: clamp(1.25rem, 1.5vw + 0.98rem, 1.5rem);
   }
   .nav-toggle {
     display: flex;
