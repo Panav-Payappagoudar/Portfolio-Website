@@ -46,29 +46,26 @@ const corePages = ['index.html', 'work/index.html', 'experience/index.html', 'ac
 
 corePages.forEach(file => {
   const html = fs.readFileSync(path.join(rootDir, file), 'utf8');
-  
-  const hasHomeLink = /<a[^>]*href="\/"[^>]*>[\s\S]*?Home/i.test(html);
-  const hasExploreBtn = /id="explore-btn"/i.test(html);
-  const hasContactCta = /class="[^"]*nav-cta[^"]*"[^>]*href="\/contact"|href="\/contact"[^>]*class="[^"]*nav-cta[^"]*"/i.test(html);
-  
-  check(hasHomeLink, `${file}: Top nav has Home link to "/"`);
-  check(hasExploreBtn, `${file}: Top nav has Explore dropdown button`);
-  check(hasContactCta, `${file}: Top nav has Contact CTA button`);
 
-  const navLinksMatch = html.match(/<div class="nav-links"[^>]*>([\s\S]*?)<\/div>/);
-  if (navLinksMatch) {
-    const navLinksHtml = navLinksMatch[1];
-    const stripped = navLinksHtml.replace(/<div class="nav-dropdown"[\s\S]*?<\/div>\s*<\/div>/, '');
-    const hasDirectWork = /href="\/work"[^>]*>[\s\S]*?Work<\/span><\/a>/i.test(stripped);
-    const hasDirectExp = /href="\/experience"[^>]*>[\s\S]*?Experience<\/span><\/a>/i.test(stripped);
-    check(!hasDirectWork, `${file}: Top nav does NOT contain top-level Work link outside dropdown`);
-    check(!hasDirectExp, `${file}: Top nav does NOT contain top-level Experience link outside dropdown`);
-  }
+  const hasBrandWordmark = /class="[^"]*nav-wordmark[^"]*"[\s\S]*?Panav Payappagoudar/i.test(html);
+  const hasOverlayTrigger = /id="nav-toggle"[^>]*aria-controls="nav-overlay"/i.test(html);
+  const hasOverlayDialog = /id="nav-overlay"[^>]*role="dialog"[^>]*aria-modal="true"/i.test(html);
+  const hasLegacyDropdown = /id="explore-btn"|class="nav-links"/i.test(html);
 
-  check(/href="\/work"[\s\S]*?Work/i.test(html), `${file}: Explore menu contains Work`);
-  check(/href="\/experience"[\s\S]*?Experience/i.test(html), `${file}: Explore menu contains Experience`);
-  check(/href="\/achievements"[\s\S]*?Achievements/i.test(html), `${file}: Explore menu contains Achievements`);
-  check(/href="\/about"[\s\S]*?About/i.test(html), `${file}: Explore menu contains About`);
+  check(hasBrandWordmark, `${file}: Top nav displays Panav Payappagoudar wordmark`);
+  check(hasOverlayTrigger, `${file}: Top nav has #nav-toggle trigger controlling #nav-overlay`);
+  check(hasOverlayDialog, `${file}: Includes #nav-overlay modal dialog`);
+  check(!hasLegacyDropdown, `${file}: Legacy dropdown nav removed cleanly`);
+
+  const overlayMatch = html.match(/<div id="nav-overlay"[\s\S]*?<\/nav>\s*<\/div>/);
+  const overlayHtml = overlayMatch ? overlayMatch[0] : '';
+
+  check(/href="\/"[\s\S]*?Home/i.test(overlayHtml), `${file}: Overlay contains Home (/)`);
+  check(/href="\/work"[\s\S]*?Work/i.test(overlayHtml), `${file}: Overlay contains Work (/work)`);
+  check(/href="\/experience"[\s\S]*?Experience/i.test(overlayHtml), `${file}: Overlay contains Experience (/experience)`);
+  check(/href="\/achievements"[\s\S]*?Achievements/i.test(overlayHtml), `${file}: Overlay contains Achievements (/achievements)`);
+  check(/href="\/about"[\s\S]*?About/i.test(overlayHtml), `${file}: Overlay contains About (/about)`);
+  check(/href="\/contact"[\s\S]*?Contact/i.test(overlayHtml), `${file}: Overlay contains Contact (/contact)`);
   check(html.includes('id="page-progress-bar"'), `${file}: Contains non-blocking page-progress-bar element`);
   check(html.includes('id="theme-toggle"') && html.includes('panav-theme'), `${file}: Includes dark mode toggle and synchronous theme initializer`);
 });
@@ -138,7 +135,7 @@ const termsHtml = fs.readFileSync(path.join(rootDir, 'terms.html'), 'utf8');
 check(privacyHtml.includes('Panav Payappagoudar operates this personal portfolio website'), 'Privacy Policy: Natural opening wording');
 check(!privacyHtml.includes('strictly through client-side SHA-256'), 'Privacy Policy: Accurate client+server ALTCHA disclosure');
 check(privacyHtml.includes('Netlify') && privacyHtml.includes('Gmail SMTP') && privacyHtml.includes('self-hosted'), 'Privacy Policy: Accurately discloses Netlify, Gmail SMTP, and self-hosted fonts');
-check(privacyHtml.includes('id="explore-btn"') && privacyHtml.includes('id="site-loader"'), 'Legal & 404 pages: Share unified navigation and loader template');
+check(privacyHtml.includes('id="nav-toggle"') && privacyHtml.includes('id="nav-overlay"') && privacyHtml.includes('id="site-loader"'), 'Legal & 404 pages: Share unified navigation and loader template');
 check(termsHtml.includes('respective third-party or open-source licenses'), 'Terms: Distinguishes third-party open-source licenses cleanly');
 
 // 10. Site-wide typography & pill-clutter system checks

@@ -61,7 +61,7 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
       for (const registration of registrations) {
         registration.unregister();
       }
-    }).catch(() => {});
+    }).catch(() => { });
   });
 }
 
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Clear initial loader as soon as interactive DOM + critical fonts finish
   Promise.resolve(document.fonts ? document.fonts.ready : undefined)
-    .catch(() => {})
+    .catch(() => { })
     .finally(clearAllLoaders);
 
   // -------------------------------------------------------------
@@ -113,21 +113,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // 5. PERSISTENT SHELL: NAVIGATION, THEME TOGGLE & FOCUS TRAPS
+  // 5. PERSISTENT SHELL: OVERLAY NAVIGATION, THEME TOGGLE & FOCUS TRAPS
   // -------------------------------------------------------------
   const mainNav = document.getElementById('main-nav');
   const navToggle = document.getElementById('nav-toggle');
-  const navLinks = document.getElementById('nav-links');
-  const navBackdrop = document.getElementById('nav-backdrop');
-  const exploreDropdown = document.getElementById('nav-explore-dropdown');
-  const exploreBtn = document.getElementById('explore-btn');
-  const exploreMenu = document.getElementById('explore-menu');
+  const navOverlay = document.getElementById('nav-overlay');
+  const navBrand = mainNav?.querySelector('.nav-brand');
   const themeToggleBtn = document.getElementById('theme-toggle');
 
   let modalReturnFocus = null;
   let activeSuccessModal = null;
   let activeCloseModalFn = null;
   let pageController = null;
+  let lockedScrollY = 0;
+  let lastOverlayTrigger = null;
+  let isOverlayOpen = false;
+  let overlayAnimToken = 0;
 
   const syncThemeToggleUI = (isDark) => {
     if (!themeToggleBtn) return;
@@ -270,41 +271,208 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const toggleMobileNav = (forceState) => {
-    if (!navLinks || !navToggle) return;
-    const willOpen = forceState !== undefined ? forceState : !navLinks.classList.contains('open');
+  const setBackgroundInert = (isInert) => {
+    const mainEl = document.getElementById('main-content');
+    const footerEl = document.querySelector('footer');
+    [mainEl, footerEl].forEach((el) => {
+      if (!el) return;
+      el.inert = isInert;
+      if (isInert) el.setAttribute('aria-hidden', 'true');
+      else el.removeAttribute('aria-hidden');
+    });
+  };
+
+  const morphToggleIcon = (toOpen) => {
+    const bars = Array.from(navToggle?.querySelectorAll('span') || []);
+    if (bars.length !== 3 || typeof bars[0].animate !== 'function') {
+      navToggle?.classList.toggle('open', toOpen);
+      return;
+    }
+
+    const targets = toOpen
+      ? [
+          { transform: 'translateY(6.5px) rotate(45deg)', opacity: 1 },
+          { transform: 'scaleX(0)', opacity: 0 },
+          { transform: 'translateY(-6.5px) rotate(-45deg)', opacity: 1 }
+        ]
+      : [
+          { transform: 'translateY(0px) rotate(0deg)', opacity: 1 },
+          { transform: 'scaleX(1)', opacity: 1 },
+          { transform: 'translateY(0px) rotate(0deg)', opacity: 1 }
+        ];
+
+    const liveFrom = bars.map((bar, i) => {
+      const cs = getComputedStyle(bar);
+      return {
+        transform: cs.transform === 'none'
+          ? (i === 1 ? 'scaleX(1)' : 'translateY(0px) rotate(0deg)')
+          : cs.transform,
+        opacity: Number(cs.opacity ?? 1)
+      };
+    });
+
+    bars.forEach((bar) => bar.getAnimations().forEach((a) => a.cancel()));
+    navToggle.classList.toggle('open', toOpen);
+
+    bars.forEach((bar, i) => {
+      const isMiddle = i === 1;
+      const duration = toOpen
+        ? (isMiddle ? 460 : 820)
+        : (isMiddle ? 520 : 760);
+      const delay = !toOpen && isMiddle ? 140 : 0;
+      bar.animate([liveFrom[i], targets[i]], {
+        duration,
+        delay,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: isMiddle && !toOpen ? 'backwards' : 'none'
+      });
+    });
+  };
+
+  const toggleNavOverlay = (forceState, { restoreFocus = true, preserveScroll = false, immediate = false } = {}) => {
+    if (!navOverlay || !navToggle) return;
+    const willOpen = forceState !== undefined ? forceState : !isOverlayOpen;
+    if (willOpen === isOverlayOpen && (willOpen || !navOverlay.classList.contains('open'))) return;
+
+    const token = ++overlayAnimToken;
+    const overlayItems = Array.from(navOverlay.querySelectorAll('.nav-overlay-item'));
+
     if (willOpen) {
-      navLinks.classList.add('open');
-      navToggle.classList.add('open');
-      navToggle.setAttribute('aria-expanded', 'true');
-      navBackdrop?.classList.remove('opacity-0', 'pointer-events-none');
+      isOverlayOpen = true;
+      const startOpacity = navOverlay.classList.contains('open')
+        ? (parseFloat(getComputedStyle(navOverlay).opacity) || 0)
+        : 0;
+
+      navOverlay.getAnimations().forEach((a) => a.cancel());
+      overlayItems.forEach((item) => item.getAnimations().forEach((a) => a.cancel()));
+
+      lockedScrollY = window.scrollY;
+      syncScrollPos(lockedScrollY);
+      lastOverlayTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : navToggle;
+
+      document.documentElement.style.overflow = 'hidden';
       body.style.overflow = 'hidden';
-      const firstNavItem = getFocusableElements(navLinks)[0];
-      firstNavItem?.focus();
-    } else {
-      const wasOpen = navLinks.classList.contains('open');
-      navLinks.classList.remove('open');
-      navToggle.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navBackdrop?.classList.add('opacity-0', 'pointer-events-none');
-      body.style.overflow = '';
-      if (wasOpen && document.activeElement && navLinks.contains(document.activeElement)) {
-        navToggle.focus();
+      setBackgroundInert(true);
+
+      navOverlay.inert = false;
+      navOverlay.setAttribute('aria-hidden', 'false');
+      navOverlay.scrollTop = 0;
+      navOverlay.classList.remove('is-closing');
+      navOverlay.classList.add('open');
+      mainNav?.classList.add('overlay-open');
+
+      morphToggleIcon(true);
+      navToggle.setAttribute('aria-expanded', 'true');
+      navToggle.setAttribute('aria-label', 'Close navigation menu');
+
+      if (!immediate && typeof navOverlay.animate === 'function') {
+        navOverlay.animate(
+          [{ opacity: startOpacity }, { opacity: 1 }],
+          { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+        overlayItems.forEach((item, idx) => {
+          item.animate(
+            [
+              { opacity: 0, transform: 'translate3d(0, 22px, 0)' },
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            {
+              duration: 640,
+              delay: 80 + idx * 65,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'backwards'
+            }
+          );
+        });
       }
+
+      requestAnimationFrame(() => {
+        if (!isOverlayOpen || token !== overlayAnimToken) return;
+        void navOverlay.offsetHeight;
+        const activeOverlayLink = navOverlay.querySelector('.nav-overlay-link.active') || getFocusableElements(navOverlay)[0];
+        activeOverlayLink?.focus({ preventScroll: true });
+      });
+    } else {
+      isOverlayOpen = false;
+      const startOpacity = navOverlay.classList.contains('open')
+        ? (parseFloat(getComputedStyle(navOverlay).opacity) || 1)
+        : 0;
+      const focusWasInNavUI =
+        document.activeElement &&
+        (navOverlay.contains(document.activeElement) || document.activeElement === navToggle);
+
+      navOverlay.getAnimations().forEach((a) => a.cancel());
+      overlayItems.forEach((item) => item.getAnimations().forEach((a) => a.cancel()));
+
+      navOverlay.setAttribute('aria-hidden', 'true');
+      navOverlay.inert = true;
+      navOverlay.classList.add('is-closing');
+      mainNav?.classList.remove('overlay-open');
+
+      morphToggleIcon(false);
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open navigation menu');
+
+      setBackgroundInert(false);
+      document.documentElement.style.overflow = '';
+      body.style.overflow = '';
+
+      if (!preserveScroll) {
+        syncScrollPos(lockedScrollY);
+      }
+
+      if (restoreFocus && focusWasInNavUI) {
+        const returnTarget = (lastOverlayTrigger && document.contains(lastOverlayTrigger))
+          ? lastOverlayTrigger
+          : navToggle;
+        returnTarget.focus({ preventScroll: true });
+      }
+
+      if (immediate || typeof navOverlay.animate !== 'function') {
+        navOverlay.classList.remove('open', 'is-closing');
+        return;
+      }
+
+      overlayItems.forEach((item) => {
+        const cs = getComputedStyle(item);
+        item.animate(
+          [
+            {
+              opacity: Number(cs.opacity ?? 1),
+              transform: cs.transform === 'none' ? 'translate3d(0, 0, 0)' : cs.transform
+            },
+            { opacity: 0, transform: 'translate3d(0, 12px, 0)' }
+          ],
+          {
+            duration: 280,
+            easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
+            fill: 'forwards'
+          }
+        );
+      });
+
+      const closeAnim = navOverlay.animate(
+        [{ opacity: startOpacity }, { opacity: 0 }],
+        { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      );
+
+      closeAnim.finished.catch(() => {}).finally(() => {
+        if (token !== overlayAnimToken || isOverlayOpen) return;
+        navOverlay.classList.remove('open', 'is-closing');
+        navOverlay.getAnimations().forEach((a) => a.cancel());
+        overlayItems.forEach((item) => item.getAnimations().forEach((a) => a.cancel()));
+      });
     }
   };
 
   const syncNavActiveState = (pathname) => {
     const currentPath = normalizePath(pathname);
-    const explorePaths = new Set(['/work', '/experience', '/achievements', '/about']);
 
-    document.querySelectorAll('#nav-links a[href]').forEach((link) => {
+    document.querySelectorAll('#nav-overlay a.nav-overlay-link[href]').forEach((link) => {
       try {
         const linkPath = normalizePath(new URL(link.href, window.location.origin).pathname);
         const isCurrent = linkPath === currentPath;
-        if (!link.classList.contains('nav-cta')) {
-          link.classList.toggle('active', isCurrent);
-        }
+        link.classList.toggle('active', isCurrent);
         if (isCurrent) {
           link.setAttribute('aria-current', 'page');
         } else {
@@ -314,82 +482,43 @@ document.addEventListener('DOMContentLoaded', () => {
         // Ignore malformed URL
       }
     });
-
-    if (exploreBtn) {
-      exploreBtn.classList.toggle('active', explorePaths.has(currentPath));
-    }
   };
 
-  if (navToggle && navLinks) {
+  if (navToggle && navOverlay) {
     navToggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      toggleMobileNav();
+      toggleNavOverlay();
     });
 
-    navBackdrop?.addEventListener('click', () => toggleMobileNav(false));
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && navLinks.classList.contains('open')) {
-        toggleMobileNav(false);
-      }
-    }, { passive: true });
-  }
-
-  // Explore Dropdown Toggle & Full Keyboard Accessibility
-  if (exploreDropdown && exploreBtn) {
-    const setDropdownState = (open) => {
-      exploreDropdown.classList.toggle('open', open);
-      exploreBtn.setAttribute('aria-expanded', String(open));
-    };
-
-    exploreBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setDropdownState(!exploreDropdown.classList.contains('open'));
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!exploreDropdown.contains(e.target)) {
-        setDropdownState(false);
+    navOverlay.addEventListener('click', (e) => {
+      if (!e.target?.closest?.('.nav-overlay-list')) {
+        toggleNavOverlay(false);
       }
     });
 
-    exploreDropdown.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        setDropdownState(false);
-        exploreBtn.focus();
-      }
-    });
-
-    exploreBtn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        const wasOpen = exploreDropdown.classList.contains('open');
-        setDropdownState(!wasOpen);
-        e.preventDefault();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setDropdownState(true);
-        exploreMenu?.querySelector('.dropdown-item')?.focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setDropdownState(false);
-      }
-    });
-
-    const dropdownItems = Array.from(exploreMenu?.querySelectorAll('.dropdown-item') || []);
-    dropdownItems.forEach((item, index) => {
-      item.addEventListener('keydown', (e) => {
+    const overlayLinks = Array.from(navOverlay.querySelectorAll('.nav-overlay-link'));
+    overlayLinks.forEach((link, idx) => {
+      link.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown') {
           e.preventDefault();
-          dropdownItems[(index + 1) % dropdownItems.length]?.focus();
+          overlayLinks[(idx + 1) % overlayLinks.length]?.focus();
         } else if (e.key === 'ArrowUp') {
           e.preventDefault();
-          dropdownItems[(index - 1 + dropdownItems.length) % dropdownItems.length]?.focus();
-        } else if (e.key === 'Escape') {
-          setDropdownState(false);
-          exploreBtn.focus();
+          overlayLinks[(idx - 1 + overlayLinks.length) % overlayLinks.length]?.focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          overlayLinks[0]?.focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          overlayLinks[overlayLinks.length - 1]?.focus();
         }
       });
+    });
+
+    navBrand?.addEventListener('click', () => {
+      if (isOverlayOpen && normalizePath(window.location.pathname) === '/') {
+        toggleNavOverlay(false, { restoreFocus: false });
+      }
     });
   }
 
@@ -400,9 +529,12 @@ document.addEventListener('DOMContentLoaded', () => {
         trapFocusIn(e, getFocusableElements(activeSuccessModal));
         return;
       }
-      if (window.innerWidth <= 768 && navLinks && navLinks.classList.contains('open')) {
-        const drawerFocusables = [...getFocusableElements(navLinks), ...(navToggle ? [navToggle] : [])];
-        trapFocusIn(e, drawerFocusables);
+      if (isOverlayOpen) {
+        const modalFocusables = [
+          ...(mainNav ? getFocusableElements(mainNav) : []),
+          ...getFocusableElements(navOverlay)
+        ];
+        trapFocusIn(e, modalFocusables);
       }
     }
 
@@ -410,13 +542,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeSuccessModal && !activeSuccessModal.classList.contains('opacity-0') && activeCloseModalFn) {
         activeCloseModalFn();
       }
-      if (exploreDropdown && exploreDropdown.classList.contains('open')) {
-        exploreDropdown.classList.remove('open');
-        exploreBtn?.setAttribute('aria-expanded', 'false');
-      }
-      if (navLinks && navLinks.classList.contains('open')) {
-        toggleMobileNav(false);
-        navToggle?.focus();
+      if (isOverlayOpen) {
+        toggleNavOverlay(false);
       }
     }
   });
@@ -1121,39 +1248,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const softNavigate = async (targetUrl, { pushHistory = true } = {}) => {
     const navToken = ++activeNavToken;
     const routeKey = normalizePath(targetUrl.pathname) + targetUrl.search;
-
-    if (exploreDropdown?.classList.contains('open')) {
-      exploreDropdown.classList.remove('open');
-      exploreBtn?.setAttribute('aria-expanded', 'false');
-    }
-    if (navLinks?.classList.contains('open')) {
-      toggleMobileNav(false);
-    }
+    const cameFromOverlay = isOverlayOpen;
 
     clearAllLoaders();
 
     const currentMain = document.getElementById('main-content');
     const htmlPromise = fetchRouteHtml(routeKey);
 
-    // Gently glide outgoing content out only while waiting or transitioning cleanly
-    const exitAnim = currentMain && typeof currentMain.animate === 'function'
+    // When navigating directly from a page link, glide old page out smoothly first;
+    // when navigating from the open overlay, keep the frosted veil up until swapped so there is zero abrupt cut.
+    const exitAnim = !cameFromOverlay && currentMain && typeof currentMain.animate === 'function'
       ? currentMain.animate(
         [
           { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
           { opacity: 0, transform: 'translate3d(0, -10px, 0) scale(0.994)' }
         ],
-        { duration: 190, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' }
+        { duration: 220, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' }
       )
       : null;
 
     const [htmlString] = await Promise.all([
       htmlPromise,
-      exitAnim ? exitAnim.finished.catch(() => {}) : Promise.resolve()
+      exitAnim ? exitAnim.finished.catch(() => { }) : Promise.resolve()
     ]);
 
     if (navToken !== activeNavToken) return;
 
     if (!htmlString) {
+      if (cameFromOverlay) toggleNavOverlay(false, { restoreFocus: false, immediate: true });
       window.location.assign(targetUrl.href);
       return;
     }
@@ -1162,12 +1284,14 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       parsedDoc = new DOMParser().parseFromString(htmlString, 'text/html');
     } catch {
+      if (cameFromOverlay) toggleNavOverlay(false, { restoreFocus: false, immediate: true });
       window.location.assign(targetUrl.href);
       return;
     }
 
     const nextMain = parsedDoc.getElementById('main-content');
     if (!nextMain || !currentMain) {
+      if (cameFromOverlay) toggleNavOverlay(false, { restoreFocus: false, immediate: true });
       window.location.assign(targetUrl.href);
       return;
     }
@@ -1192,13 +1316,24 @@ document.addEventListener('DOMContentLoaded', () => {
     handleScrollState();
     mountPageFeatures();
 
+    if (cameFromOverlay) {
+      toggleNavOverlay(false, { restoreFocus: false, preserveScroll: true });
+      importedMain.setAttribute('tabindex', '-1');
+      importedMain.focus({ preventScroll: true });
+    }
+
     if (typeof importedMain.animate === 'function') {
       importedMain.animate(
         [
-          { opacity: 0, transform: 'translate3d(0, 16px, 0) scale(0.996)' },
+          { opacity: 0, transform: 'translate3d(0, 18px, 0) scale(0.995)' },
           { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
         ],
-        { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        {
+          duration: cameFromOverlay ? 640 : 540,
+          delay: cameFromOverlay ? 70 : 0,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: cameFromOverlay ? 'backwards' : 'none'
+        }
       );
     }
   };
@@ -1224,8 +1359,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetPath = normalizePath(targetUrl.pathname);
     const currentPath = normalizePath(window.location.pathname);
 
-    // Smooth in-page hash scrolling
+    // Smooth in-page hash scrolling & close overlay if already on target page
     if (targetPath === currentPath && targetUrl.search === window.location.search) {
+      if (isOverlayOpen) {
+        e.preventDefault();
+        toggleNavOverlay(false, { restoreFocus: !targetUrl.hash });
+      }
       if (targetUrl.hash) {
         const targetEl = document.getElementById(targetUrl.hash.slice(1));
         if (targetEl) {

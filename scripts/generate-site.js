@@ -172,10 +172,17 @@ function renderHead(pageTitle, pageDescription, canonicalPath = '/', options = {
 }
 
 // -------------------------------------------------------------
-// GLOBAL NAVIGATION TEMPLATE (EXACT THREE ITEMS: Home | Explore ▾ | Contact)
+// GLOBAL NAVIGATION TEMPLATE (MINIMAL HEADER + FULL-SCREEN OVERLAY)
 // -------------------------------------------------------------
 function renderNav(activePage = 'home') {
-  const isExploreActive = ['work', 'experience', 'achievements', 'about'].includes(activePage);
+  const navItems = [
+    { id: 'home', label: 'Home', href: '/' },
+    { id: 'work', label: 'Work', href: '/work' },
+    { id: 'experience', label: 'Experience', href: '/experience' },
+    { id: 'achievements', label: 'Achievements', href: '/achievements' },
+    { id: 'about', label: 'About', href: '/about' },
+    { id: 'contact', label: 'Contact', href: '/contact' }
+  ];
 
   return `
     <!-- Conditional non-blocking loader (displayed only if loading exceeds ~300ms) -->
@@ -196,52 +203,11 @@ function renderNav(activePage = 'home') {
       Skip to content
     </a>
 
-    <!-- Top Navigation Bar (Home | Explore | Contact) -->
+    <!-- Top Navigation Bar (Wordmark + Theme Toggle + Minimal Overlay Trigger) -->
     <nav class="nav" id="main-nav" aria-label="Main Navigation">
       <a href="/" class="nav-brand" aria-label="Panav Payappagoudar Homepage">
         <span class="nav-wordmark">Panav Payappagoudar</span>
       </a>
-
-      <!-- Three Top-Level Navigation Items: Home | Explore ▾ | Contact -->
-      <div class="nav-links" id="nav-links" role="menubar">
-        <!-- 1. Home -->
-        <a href="/" class="nav-link ${activePage === 'home' ? 'active' : ''}" role="menuitem"${activePage === 'home' ? ' aria-current="page"' : ''}>
-          <span>Home</span>
-        </a>
-
-        <!-- 2. Explore (Dropdown) -->
-        <div class="nav-item has-dropdown" id="nav-explore-dropdown">
-          <button type="button" class="nav-link nav-dropdown-trigger ${isExploreActive ? 'active' : ''}" id="explore-btn" aria-haspopup="true" aria-expanded="false" aria-controls="explore-menu" role="menuitem">
-            <span>Explore</span>
-            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="nav-dropdown" id="explore-menu" role="menu" aria-labelledby="explore-btn">
-            <div class="nav-dropdown-content">
-              <a href="/work" class="dropdown-item ${activePage === 'work' ? 'active' : ''}" role="menuitem"${activePage === 'work' ? ' aria-current="page"' : ''}>
-                <span class="dropdown-title">Work</span>
-                <span class="dropdown-desc">Projects and engineering</span>
-              </a>
-              <a href="/experience" class="dropdown-item ${activePage === 'experience' ? 'active' : ''}" role="menuitem"${activePage === 'experience' ? ' aria-current="page"' : ''}>
-                <span class="dropdown-title">Experience</span>
-                <span class="dropdown-desc">Research, internships and roles</span>
-              </a>
-              <a href="/achievements" class="dropdown-item ${activePage === 'achievements' ? 'active' : ''}" role="menuitem"${activePage === 'achievements' ? ' aria-current="page"' : ''}>
-                <span class="dropdown-title">Achievements</span>
-                <span class="dropdown-desc">Competitions and programs</span>
-              </a>
-              <a href="/about" class="dropdown-item ${activePage === 'about' ? 'active' : ''}" role="menuitem"${activePage === 'about' ? ' aria-current="page"' : ''}>
-                <span class="dropdown-title">About</span>
-                <span class="dropdown-desc">Education and background</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Contact (Black CTA Button) -->
-        <a href="/contact" class="nav-cta" id="nav-contact-cta" role="menuitem"${activePage === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
-      </div>
 
       <div class="nav-controls">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
@@ -254,8 +220,8 @@ function renderNav(activePage = 'home') {
           </svg>
         </button>
 
-        <!-- Mobile Hamburger Toggle -->
-        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <!-- Minimal Overlay Trigger (Morphs cleanly to X when active) -->
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-overlay">
           <span></span>
           <span></span>
           <span></span>
@@ -263,8 +229,20 @@ function renderNav(activePage = 'home') {
       </div>
     </nav>
 
-    <!-- Mobile Drawer Backdrop Overlay -->
-    <div id="nav-backdrop" class="fixed inset-0 bg-black/20 z-[98] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+    <!-- Full-Screen Minimalist Navigation Overlay -->
+    <div id="nav-overlay" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+      <nav class="nav-overlay-nav" aria-label="Primary pages">
+        <ul class="nav-overlay-list">
+          ${navItems.map(item => `
+            <li class="nav-overlay-item">
+              <a href="${item.href}" class="nav-overlay-link ${activePage === item.id ? 'active' : ''}"${activePage === item.id ? ' aria-current="page"' : ''}>
+                <span>${item.label}</span>
+              </a>
+            </li>
+          `).join('')}
+        </ul>
+      </nav>
+    </div>
   `;
 }
 
