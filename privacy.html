@@ -3,8 +3,12 @@
 <head>
   
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="theme-color" content="#F9F9F9">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F6F6F5">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+    <meta name="apple-mobile-web-app-title" content="Panav">
+    <meta name="mobile-web-app-capable" content="yes">
     
     <title>Privacy Policy | Panav Payappagoudar</title>
     <meta name="description" content="Privacy Policy for panav.xyz describing contact form handling, ALTCHA proof-of-work verification, third-party hosting, and user rights.">
@@ -152,7 +156,7 @@
         <p>Information processed when you visit or use the website falls into three narrow categories:</p>
         <ul>
           <li><strong>Contact Form Submissions:</strong> When you submit the contact form, you provide your <strong>Name</strong>, <strong>Email Address</strong>, optional <strong>Topic</strong>, <strong>Message Content</strong>, and affirmative communication consent so I can identify and reply to your inquiry (an invisible honeypot field is also present strictly to filter automated spam).</li>
-          <li><strong>Security &amp; Abuse-Prevention Telemetry:</strong> When interacting with the contact verification or submission endpoints, the backend serverless functions read the request IP address for rate limiting, record redacted diagnostic logs on validation or delivery errors (storing only a partial IP prefix, timestamp, and error code — never message contents), and include the sender's IP address in the plain-text notification email sent to my inbox.</li>
+          <li><strong>Security &amp; Abuse-Prevention Telemetry:</strong> When interacting with the contact verification or submission endpoints, the backend serverless functions read the request IP address for rate limiting, record redacted diagnostic logs on validation or delivery errors (storing only a partial IP prefix, timestamp, and error code — never message contents), and include the sender's IP address in the notification email sent to my inbox.</li>
           <li><strong>Infrastructure &amp; Self-Hosted Assets:</strong> Netlify (the hosting provider) may process standard HTTP request metadata (such as IP address, user-agent, and path) in edge and serverless access logs. All typography font files are self-hosted with the website, so browsing pages does not generate third-party font CDN requests.</li>
         </ul>
 
@@ -167,7 +171,7 @@
         </ul>
 
         <h2>4. Hosting &amp; Email Transmission</h2>
-        <p>Contact submissions are processed by third-party infrastructure providers strictly to deliver your message: <strong>Netlify</strong> executes the serverless validation function, <strong>Gmail SMTP</strong> (via Nodemailer over TLS) dispatches the notification email, and <strong>Proton Mail</strong> receives the delivered correspondence at <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>. Each provider handles data under its respective security and retention practices. Personal information is never sold, rented, or distributed for marketing or brokerage.</p>
+        <p>Contact submissions are processed by third-party infrastructure providers strictly to deliver your message: <strong>Netlify</strong> executes the serverless validation function, <strong>Gmail SMTP</strong> (via Nodemailer over TLS) dispatches the notification email to my inbox and an automated confirmation copy to your submitted email address, and <strong>Proton Mail</strong> receives the delivered correspondence at <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>. Each provider handles data under its respective security and retention practices. Personal information is never sold, rented, or distributed for marketing or brokerage.</p>
 
         <h2>5. Data Retention &amp; Deletion Requests</h2>
         <p>This website maintains no application database. Rate-limit counters and hashed anti-replay keys expire automatically after short validity windows. Messages delivered to my email inbox are retained only as long as reasonably necessary to maintain correspondence. Automated deletion is not implemented; however, you may request manual deletion of prior messages at any time by emailing <a href="mailto:panav.p@proton.me">panav.p@proton.me</a>.</p>

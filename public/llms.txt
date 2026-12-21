@@ -1,25 +1,45 @@
 # Panav Payappagoudar
 
-> Personal portfolio of Panav Payappagoudar — Computer Science and Engineering undergraduate at VIT-AP University (2024–2028) working on applied machine learning, computer vision, distributed systems, and embedded robotics.
+> Official portfolio of Panav Payappagoudar (panav.xyz) — Computer Science and Engineering undergraduate at VIT-AP University (2024–2028) building applied AI pipelines, distributed systems, computer vision workflows, and embedded robotics.
 
-- **Website**: https://panav.xyz/
+- **Canonical URL**: https://panav.xyz/
 - **Location**: India
-- **Institution**: VIT-AP University
-- **Contact Email**: panav.p@proton.me
-- **Detailed Markdown Index**: https://panav.xyz/llms-full.txt
+- **Institution**: VIT-AP University (B.Tech CSE, 2024–2028)
+- **Email**: panav.p@proton.me
+- **Last Updated**: 2026-12-21
+- **Complete Markdown Reference**: https://panav.xyz/llms-full.txt
+- **Discovery Manifest**: https://panav.xyz/.well-known/ard.json
 
-## Portfolio Sections
+## Key Verified Facts
 
-- [Home](https://panav.xyz/): Personal introduction and research/engineering overview.
-- [Work](https://panav.xyz/work): Complete index of 12 software, ML, remote sensing, decentralized systems, and robotics projects.
-- [Experience](https://panav.xyz/experience): Fellowships, open-source contributions, internships, and technical tutoring history.
-- [Achievements](https://panav.xyz/achievements): Verified hackathon placements (including 1x Winner, 2x Runner-up, 11x Finalist record) and competitive program selections.
-- [About](https://panav.xyz/about): Education at VIT-AP University, technical skills across ML/systems/hardware, and independent ventures.
-- [Contact](https://panav.xyz/contact): Direct email, Cal.com link, and ALTCHA-protected inquiry form.
+- Selected Fellow, Aspire Leaders Program — Cohort 4 (Aspire Institute, founded at Harvard University, Oct 2026).
+- Summer Scholar, Amazon ML Summer School ’26 (selected from 135,000+ applicants, ~2.2% acceptance rate).
+- Hackathon record: 1× Winner (SimVerse ’25 — Gravity Sandbox), 2× Runner-up, 11× Finalist; Top 2% (23/1,290) at Microsoft Triwizardathon (SecureX); Top 5 at Radiothon ’26 (ClaimAgent); IIT Bombay Techfest Double Finalist.
+- Open-source contributor for GirlScript Summer of Code (GSSoC ’25 & ’26).
+- Publishes technical writing on Medium and mirrors articles on GitHub Pages (https://panav-payappagoudar.github.io/).
+
+## Site Sections
+
+- [Home](https://panav.xyz/): Positioning across applied AI, distributed systems, and product software.
+- [Work](https://panav.xyz/work): All 12 software, ML, GIS, security, and robotics projects.
+- [Experience](https://panav.xyz/experience): 11 fellowships, research roles, internships, and mentorship entries.
+- [Achievements](https://panav.xyz/achievements): 10 verified recognitions and program selections.
+- [About](https://panav.xyz/about): Education, technical capabilities, The Essentialist, and technical writing.
+- [Contact](https://panav.xyz/contact): Direct email, Cal.com consultation link, profiles, and verified inquiry form.
+
+## Flagship Projects
+
+- [Gravity Sandbox](https://panav.xyz/work#gravity-sandbox): Real-time collaborative N-body astrophysics simulation (SimVerse ’25 — 1st Place Winner).
+- [ClaimAgent](https://panav.xyz/work#claim-agent): Automated prior-authorization workflow prototype for clinical records (Radiothon ’26 — Top 5 Finalist).
+- [Geospatial Change Detection](https://panav.xyz/work#geospatial-change): Multi-temporal satellite imagery & cloud-masking pipeline (ISRO Hackathon Prototype).
+- [SecureX](https://panav.xyz/work#securex): Decentralized document storage, smart contracts, and AI Q&A (Microsoft Triwizardathon — Top 2% (23/1,290)).
+- [Autonomous Human-Following Robot](https://panav.xyz/work#human-following-robot): Microcontroller mobile robotics prototype with sensor fusion (Undergraduate Research · VIT-AP ECS).
 
 ## Verified Profiles
 
 - [GitHub](https://github.com/Panav-Payappagoudar): Panav-Payappagoudar
 - [LinkedIn](https://linkedin.com/in/panav-payappagoudar): panav-payappagoudar
+- [LeetCode](https://leetcode.com/u/Panav-Payappagoudar/): Panav-Payappagoudar
 - [Medium](https://panav-payappagoudar.medium.com/): @panav-payappagoudar
 - [Cal.com](https://cal.com/panav-payappagoudar/consulting): panav-payappagoudar
+- [Technical Writing (GitHub Pages)](https://panav-payappagoudar.github.io/): panav-payappagoudar.github.io

@@ -31,11 +31,11 @@ async function generateOGImage() {
                     alignItems: 'flex-start',
                     width: '100%',
                     height: '100%',
-                    backgroundColor: '#F9F9F9',
+                    backgroundColor: '#F6F6F5',
                     fontFamily: 'Inter',
-                    color: '#111111',
-                    padding: '80px 90px',
-                    border: '1px solid #E4E4E7',
+                    color: '#0B0B0C',
+                    padding: '80px 92px',
+                    border: '1px solid rgba(11, 11, 12, 0.09)',
                 },
                 children: [
                     {
@@ -43,8 +43,8 @@ async function generateOGImage() {
                         props: {
                             style: {
                                 display: 'flex',
-                                flexDirection: 'column',
-                                gap: '4px',
+                                alignItems: 'center',
+                                gap: '18px',
                             },
                             children: [
                                 {
@@ -52,11 +52,11 @@ async function generateOGImage() {
                                     props: {
                                         style: {
                                             display: 'flex',
-                                            fontSize: 22,
-                                            fontWeight: 500,
-                                            color: '#111111',
+                                            width: '28px',
+                                            height: '1px',
+                                            backgroundColor: 'rgba(10, 10, 10, 0.3)',
                                         },
-                                        children: 'Computer Science Undergraduate'
+                                        children: ''
                                     }
                                 },
                                 {
@@ -64,11 +64,13 @@ async function generateOGImage() {
                                     props: {
                                         style: {
                                             display: 'flex',
-                                            fontSize: 20,
-                                            fontWeight: 400,
-                                            color: '#71717A',
+                                            fontSize: 15,
+                                            fontWeight: 500,
+                                            letterSpacing: '0.14em',
+                                            textTransform: 'uppercase',
+                                            color: '#6E6E74',
                                         },
-                                        children: 'VIT-AP University'
+                                        children: 'Panav Payappagoudar · India'
                                     }
                                 }
                             ]
@@ -80,7 +82,7 @@ async function generateOGImage() {
                             style: {
                                 display: 'flex',
                                 flexDirection: 'column',
-                                gap: '18px',
+                                gap: '20px',
                             },
                             children: [
                                 {
@@ -89,13 +91,13 @@ async function generateOGImage() {
                                         style: {
                                             display: 'flex',
                                             fontFamily: 'Manrope',
-                                            fontSize: 74,
+                                            fontSize: 68,
                                             fontWeight: 700,
-                                            letterSpacing: '-0.03em',
-                                            color: '#111111',
+                                            letterSpacing: '-0.038em',
+                                            color: '#0B0B0C',
                                             lineHeight: 1.05,
                                         },
-                                        children: 'Panav Payappagoudar'
+                                        children: 'Applied AI, distributed systems, and product engineering.'
                                     }
                                 },
                                 {
@@ -103,12 +105,12 @@ async function generateOGImage() {
                                     props: {
                                         style: {
                                             display: 'flex',
-                                            fontSize: 30,
+                                            fontSize: 24,
                                             fontWeight: 400,
-                                            color: '#52525B',
+                                            color: '#4A4A4F',
                                             letterSpacing: '-0.01em',
                                         },
-                                        children: 'Applied Machine Learning · Distributed Systems · Embedded Robotics'
+                                        children: 'Partnering with founders and engineering teams to ship reliable software.'
                                     }
                                 }
                             ]
@@ -123,7 +125,7 @@ async function generateOGImage() {
                                 alignItems: 'center',
                                 width: '100%',
                                 paddingTop: '28px',
-                                borderTop: '1px solid #E4E4E7',
+                                borderTop: '1px solid rgba(10, 10, 10, 0.11)',
                             },
                             children: [
                                 {
@@ -131,7 +133,7 @@ async function generateOGImage() {
                                     props: {
                                         style: {
                                             display: 'flex',
-                                            gap: '14px',
+                                            gap: '24px',
                                         },
                                         children: [
                                             'Work',
@@ -143,9 +145,11 @@ async function generateOGImage() {
                                             props: {
                                                 style: {
                                                     display: 'flex',
-                                                    fontSize: 18,
+                                                    fontSize: 13,
                                                     fontWeight: 500,
-                                                    color: '#52525B',
+                                                    letterSpacing: '0.12em',
+                                                    textTransform: 'uppercase',
+                                                    color: '#6E6E74',
                                                     marginRight: '18px',
                                                 },
                                                 children: label
@@ -159,10 +163,10 @@ async function generateOGImage() {
                                         style: {
                                             display: 'flex',
                                             fontFamily: 'Manrope',
-                                            fontSize: 22,
+                                            fontSize: 20,
                                             fontWeight: 700,
-                                            color: '#111111',
-                                            letterSpacing: '-0.02em',
+                                            color: '#0B0B0C',
+                                            letterSpacing: '-0.025em',
                                         },
                                         children: 'panav.xyz'
                                     }
@@ -200,7 +204,7 @@ async function generateOGImage() {
     );
 
     const resvg = new Resvg(svg, {
-        background: '#F9F9F9',
+        background: '#F6F6F5',
         fitTo: {
             mode: 'width',
             value: 1200,
@@ -212,7 +216,7 @@ async function generateOGImage() {
 
     const outPath = path.join(__dirname, '..', 'public', 'og-image.png');
     await fs.writeFile(outPath, pngBuffer);
-    
+
     console.log(`[SUCCESS] OG Image generated at ${outPath}`);
 }
 

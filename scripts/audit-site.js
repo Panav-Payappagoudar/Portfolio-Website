@@ -101,7 +101,7 @@ portfolioData.experience.forEach(exp => {
   const roleEsc = exp.role.replace(/&/g, '&amp;');
   check(expHtml.includes(exp.role) || expHtml.includes(roleEsc), `Experience page: Contains role "${exp.role}"`);
 });
-check(portfolioData.experience.length === 10, 'Verified 10 experience roles in portfolio data');
+check(portfolioData.experience.length === 11, 'Verified 11 experience roles in portfolio data');
 
 // 6. Achievements page content & authenticity audit
 const achHtml = fs.readFileSync(path.join(rootDir, 'achievements/index.html'), 'utf8');
@@ -109,7 +109,7 @@ portfolioData.achievements.forEach(ach => {
   const orgEsc = ach.org.replace(/&/g, '&amp;');
   check(achHtml.includes(ach.org) || achHtml.includes(orgEsc), `Achievements page: Contains achievement org "${ach.org}"`);
 });
-check(portfolioData.achievements.length === 9, 'Verified 9 verified achievements/recognitions');
+check(portfolioData.achievements.length === 10, 'Verified 10 verified achievements/recognitions');
 check(!achHtml.includes('2× Hackathon Winner'), 'Achievements page: Removed inflated 2x Winner claim (uses verified 1x Winner)');
 check(achHtml.includes('1× Winner'), 'Achievements page: Preserves verified 1x Winner record');
 

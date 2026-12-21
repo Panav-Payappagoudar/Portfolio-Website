@@ -14,7 +14,7 @@ export const portfolioData = {
             "paragraphs": [
                 "My interests center on systems programming, computer vision, geospatial data processing, and microcontroller robotics — particularly where mathematical modeling meets hands-on software engineering.",
                 "Through campus research groups and hackathons, I have built projects ranging from collaborative multi-body physics simulations and satellite imagery change-detection pipelines to decentralized document storage and sensor-driven mobile robots.",
-                "Beyond coursework and research, I run The Essentialist (a minimalist print-on-demand apparel project) and write technical notes on Medium and Hashnode documenting builds and system architectures.",
+                "Beyond coursework and research, I run The Essentialist (a minimalist print-on-demand apparel project) and write technical notes on Medium and GitHub Pages documenting builds and system architectures.",
                 "Currently, I am focused on deepening my systems programming skills in Rust and Python, refining computer vision workflows, and collaborating on challenging engineering internships and research."
             ]
         }
@@ -22,6 +22,7 @@ export const portfolioData = {
     "socials": [
         { "name": "GitHub", "url": "https://github.com/Panav-Payappagoudar", "handle": "Panav-Payappagoudar" },
         { "name": "LinkedIn", "url": "https://linkedin.com/in/panav-payappagoudar", "handle": "panav-payappagoudar" },
+        { "name": "LeetCode", "url": "https://leetcode.com/u/Panav-Payappagoudar/", "handle": "Panav-Payappagoudar" },
         { "name": "Medium", "url": "https://panav-payappagoudar.medium.com/", "handle": "@panav-payappagoudar" },
         { "name": "Cal.com", "url": "https://cal.com/panav-payappagoudar/consulting", "handle": "panav-payappagoudar" }
     ],
@@ -252,6 +253,15 @@ export const portfolioData = {
     },
     "experience": [
         {
+            "role": "Selected Fellow",
+            "organization": "Aspire Leaders Program — Cohort 4 (Aspire Institute)",
+            "period": "Oct 2026",
+            "type": "Fellowship · Selected",
+            "highlights": [
+                "Selected for the six-week global leadership program founded at Harvard University."
+            ]
+        },
+        {
             "role": "Summer Scholar",
             "organization": "Amazon ML Summer School ’26",
             "period": "Jul 2026 – Aug 2026",
@@ -283,7 +293,7 @@ export const portfolioData = {
         },
         {
             "role": "Technical Writer",
-            "organization": "Medium & Hashnode",
+            "organization": "Medium & GitHub Pages",
             "period": "Oct 2025 – Present",
             "type": "Writing · Active",
             "highlights": [
@@ -362,6 +372,13 @@ export const portfolioData = {
         }
     ],
     "achievements": [
+        {
+            "title": "Aspire Leaders Program — Cohort 4",
+            "org": "Aspire Institute",
+            "date": "Oct 2026",
+            "status": "Selected Fellow",
+            "detail": "Selected for the six-week global leadership program founded at Harvard University."
+        },
         {
             "title": "Amazon ML Summer School ’26",
             "org": "Amazon",

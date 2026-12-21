@@ -10,11 +10,12 @@
       "displayName": "Panav Payappagoudar — Portfolio",
       "type": "text/html",
       "url": "https://panav.xyz/",
-      "description": "Personal portfolio of Panav Payappagoudar covering computer science education at VIT-AP University, software engineering, applied machine learning, distributed systems, and embedded robotics.",
+      "description": "Personal portfolio of Panav Payappagoudar covering applied AI, distributed systems, product software, computer science education at VIT-AP University, and embedded robotics.",
       "representativeQueries": [
         "Who is Panav Payappagoudar?",
         "What is Panav Payappagoudar studying and building?",
-        "Where can I contact Panav Payappagoudar?"
+        "Where can I contact or hire Panav Payappagoudar?",
+        "Where are Panav Payappagoudar’s GitHub, LinkedIn, LeetCode, and writing?"
       ],
       "trustManifest": {
         "identity": "panav.xyz",
@@ -26,10 +27,11 @@
       "displayName": "AI Portfolio Navigation Guide (llms.txt)",
       "type": "text/markdown",
       "url": "https://panav.xyz/llms.txt",
-      "description": "Concise machine-readable summary and canonical URL directory for panav.xyz.",
+      "description": "Concise machine-readable summary, verified facts, flagship project anchors, and canonical URL directory for panav.xyz.",
       "representativeQueries": [
-        "Overview of sections on panav.xyz",
-        "Verified public profiles for Panav Payappagoudar"
+        "Overview of sections and verified facts on panav.xyz",
+        "Verified public profiles for Panav Payappagoudar",
+        "Panav Payappagoudar Aspire Leaders Program and Amazon ML Summer School"
       ],
       "trustManifest": {
         "identity": "panav.xyz",
@@ -41,10 +43,11 @@
       "displayName": "Complete Technical Portfolio Reference (llms-full.txt)",
       "type": "text/markdown",
       "url": "https://panav.xyz/llms-full.txt",
-      "description": "Structured markdown catalog of all 12 projects, 10 experience entries, 9 achievements, education, and technical skills.",
+      "description": "Structured markdown catalog of all 12 projects, 11 experience entries, 10 achievements, education, technical skills, and quick-reference Q&A.",
       "representativeQueries": [
         "What projects has Panav Payappagoudar built?",
-        "What experience and hackathons does Panav Payappagoudar have?"
+        "What fellowships, experience, and hackathons does Panav Payappagoudar have?",
+        "What technologies does Panav Payappagoudar work with?"
       ],
       "trustManifest": {
         "identity": "panav.xyz",

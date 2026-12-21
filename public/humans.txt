@@ -13,11 +13,12 @@ I am a Computer Science undergraduate at VIT-AP University working on applied ML
 - VIT-AP University — B.Tech in Computer Science and Engineering (2024 – 2028): School of Electronics & Computer Science (ECS Department). Member of the Machine Learning Club and ECS Robotics Research Group.
 - Sri Chaitanya Techno School — Intermediate (MPC & Computer Science) (2022 – 2024): Mathematics, Physics, Chemistry, and Python foundations.
 
-/* EXPERIENCE (10) */
+/* EXPERIENCE (11) */
+- Selected Fellow @ Aspire Leaders Program — Cohort 4 (Aspire Institute) (Oct 2026) [Fellowship · Selected]
 - Summer Scholar @ Amazon ML Summer School ’26 (Jul 2026 – Aug 2026) [Fellowship · Completed]
 - Open Source Contributor @ GirlScript Summer of Code (GSSoC ’25 & ’26) (2025 – 2026) [Open Source · Selected & Active]
 - Founder & Creative Director @ The Essentialist (Oct 2025 – Present) [Independent Venture · Active]
-- Technical Writer @ Medium & Hashnode (Oct 2025 – Present) [Writing · Active]
+- Technical Writer @ Medium & GitHub Pages (Oct 2025 – Present) [Writing · Active]
 - ML Researcher — Deep Learning & CV Team @ The Machine Learning Club, VIT-AP (Aug 2025 – Present) [Campus Research · Active]
 - Undergraduate Robotics Researcher @ VIT-AP University — ECS Department (Jul 2025 – Present) [Academic Research · Active]
 - AI & Cloud Intern @ IBM SkillsBuild (Sep 2025 – Oct 2025) [Internship · Completed]
@@ -53,5 +54,7 @@ I am a Computer Science undergraduate at VIT-AP University working on applied ML
 /* PROFILES */
 GitHub: https://github.com/Panav-Payappagoudar
 LinkedIn: https://linkedin.com/in/panav-payappagoudar
+LeetCode: https://leetcode.com/u/Panav-Payappagoudar/
 Medium: https://panav-payappagoudar.medium.com/
 Cal.com: https://cal.com/panav-payappagoudar/consulting
+GitHub Pages (Writing): https://panav-payappagoudar.github.io/

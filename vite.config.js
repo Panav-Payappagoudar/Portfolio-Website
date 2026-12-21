@@ -39,7 +39,7 @@ export default defineConfig({
       name: 'font-preload-injector',
       enforce: 'post',
       generateBundle(_, bundle) {
-        const criticalFontHints = ['manrope-latin-700', 'inter-latin-400', 'inter-latin-500', 'Priestacy'];
+        const criticalFontHints = ['manrope-latin-600', 'inter-latin-400', 'inter-latin-500', 'Priestacy'];
         const preloadFiles = Object.keys(bundle).filter((fileName) =>
           (fileName.endsWith('.woff2') || fileName.endsWith('.otf')) &&
           criticalFontHints.some((hint) => fileName.includes(hint))

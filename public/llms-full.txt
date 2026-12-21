@@ -2,15 +2,32 @@
 
 > Canonical Source: https://panav.xyz/
 > Concise Index: https://panav.xyz/llms.txt
+> Last Updated: 2026-12-21
 
-## Overview
+## Entity Summary & Disambiguation
 
-- **Name**: Panav Payappagoudar
-- **Academic Program**: Computer Science Undergraduate · VIT-AP University
-- **Focus**: Building software across applied machine learning, distributed systems, and embedded robotics.
+- **Full Name**: Panav Payappagoudar
+- **Domain**: https://panav.xyz/
+- **Role / Program**: Computer Science Undergraduate · VIT-AP University
+- **Core Areas**: Applied AI, RAG pipelines, computer vision, distributed systems, geospatial remote sensing, Rust systems experiments, embedded robotics, and full-stack engineering.
 - **Summary**: I am a Computer Science undergraduate at VIT-AP University working on applied ML pipelines, simulation engines, and decentralized tooling. Outside engineering and campus research, I explore independent design projects and write technical breakdowns.
 - **Location**: India
-- **Email**: panav.p@proton.me
+- **Direct Email**: panav.p@proton.me
+- **Consultation Booking**: https://cal.com/panav-payappagoudar/consulting
+- **Technical Writing**: Medium (https://panav-payappagoudar.medium.com/) and GitHub Pages (https://panav-payappagoudar.github.io/).
+
+## Quick Reference Q&A
+
+- **Who is Panav Payappagoudar?**
+  A Computer Science and Engineering undergraduate at VIT-AP University (2024–2028) building applied ML pipelines, distributed systems, simulation engines, and embedded robotics.
+- **What fellowships and competitive selections has Panav earned?**
+  Selected Fellow for the Aspire Leaders Program — Cohort 4 (Aspire Institute, founded at Harvard University, Oct 2026); Summer Scholar at Amazon ML Summer School ’26 (selected from 135,000+ applicants, ~2.2% acceptance rate); selected contributor for GSSoC ’25 & ’26.
+- **What is Panav's verified hackathon record?**
+  1× Winner (1st Place at SimVerse ’25 for Gravity Sandbox), 2× Runner-up, and 11× Finalist across collegiate and national events — including Top 2% (23/1,290) at Microsoft Triwizardathon (SecureX), Top 5 at Radiothon ’26 (ClaimAgent), Matrix Hackathon Top 10, and IIT Bombay Techfest Double Finalist (Aarohan & AWS ImpactX).
+- **Where does Panav publish technical writing?**
+  Exclusively on Medium (https://panav-payappagoudar.medium.com/) and mirrored on GitHub Pages (https://panav-payappagoudar.github.io/).
+- **How can I contact or work with Panav?**
+  Email panav.p@proton.me, book a slot via https://cal.com/panav-payappagoudar/consulting, or submit an inquiry at https://panav.xyz/contact.
 
 ## Background & Education
 
@@ -22,7 +39,7 @@ My interests center on systems programming, computer vision, geospatial data pro
 
 Through campus research groups and hackathons, I have built projects ranging from collaborative multi-body physics simulations and satellite imagery change-detection pipelines to decentralized document storage and sensor-driven mobile robots.
 
-Beyond coursework and research, I run The Essentialist (a minimalist print-on-demand apparel project) and write technical notes on Medium and Hashnode documenting builds and system architectures.
+Beyond coursework and research, I run The Essentialist (a minimalist print-on-demand apparel project) and write technical notes on Medium and GitHub Pages (https://panav-payappagoudar.github.io/) documenting builds and system architectures.
 
 Currently, I am focused on deepening my systems programming skills in Rust and Python, refining computer vision workflows, and collaborating on challenging engineering internships and research.
 
@@ -180,7 +197,11 @@ Currently, I am focused on deepening my systems programming skills in Rust and P
 
 
 
-## Experience (10 Entries)
+## Experience (11 Entries)
+
+### Selected Fellow — Aspire Leaders Program — Cohort 4 (Aspire Institute) (Oct 2026)
+- **Type**: Fellowship · Selected
+- Selected for the six-week global leadership program founded at Harvard University.
 
 ### Summer Scholar — Amazon ML Summer School ’26 (Jul 2026 – Aug 2026)
 - **Type**: Fellowship · Completed
@@ -197,7 +218,7 @@ Currently, I am focused on deepening my systems programming skills in Rust and P
 - Founded and manage a print-on-demand apparel storefront translating engineering themes into minimalist merchandise.
 - Handled visual identity, typography layouts, product catalog design, and e-commerce storefront management.
 
-### Technical Writer — Medium & Hashnode (Oct 2025 – Present)
+### Technical Writer — Medium & GitHub Pages (Oct 2025 – Present)
 - **Type**: Writing · Active
 - Publish hands-on technical articles and project walkthroughs covering applied ML, Web3, cybersecurity, and systems engineering.
 
@@ -228,7 +249,12 @@ Currently, I am focused on deepening my systems programming skills in Rust and P
 - Tutored 25+ students in Java, Python, C++, and Data Structures & Algorithms, and supported peers with debugging and coding interview preparation.
 
 
-## Achievements (9 Entries)
+## Achievements (10 Entries)
+
+### Aspire Leaders Program — Cohort 4 (Oct 2026)
+- **Organization**: Aspire Institute
+- **Status**: Selected Fellow
+- **Detail**: Selected for the six-week global leadership program founded at Harvard University.
 
 ### Amazon ML Summer School ’26 (Jul 2026)
 - **Organization**: Amazon
@@ -280,5 +306,7 @@ Currently, I am focused on deepening my systems programming skills in Rust and P
 
 - **GitHub**: https://github.com/Panav-Payappagoudar
 - **LinkedIn**: https://linkedin.com/in/panav-payappagoudar
+- **LeetCode**: https://leetcode.com/u/Panav-Payappagoudar/
 - **Medium**: https://panav-payappagoudar.medium.com/
 - **Cal.com**: https://cal.com/panav-payappagoudar/consulting
+- **GitHub Pages (Writing)**: https://panav-payappagoudar.github.io/

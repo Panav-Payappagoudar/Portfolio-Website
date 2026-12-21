@@ -4,8 +4,8 @@
   "description": "Personal engineering portfolio of Panav Payappagoudar (VIT-AP University).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F9F9F9",
-  "theme_color": "#F9F9F9",
+  "background_color": "#F6F6F5",
+  "theme_color": "#F6F6F5",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

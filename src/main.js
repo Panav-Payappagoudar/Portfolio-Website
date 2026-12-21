@@ -1,7 +1,14 @@
 import './index.css';
 
-// 1. Reduced Motion Detection (used for background loading bars & decorative motion)
-const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 1. Reduced Motion Detection (reactive across Safari, Firefox, Chromium & OS toggles)
+const reducedMotionQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+  ? window.matchMedia('(prefers-reduced-motion: reduce)')
+  : null;
+const isReducedMotion = () => Boolean(reducedMotionQuery?.matches);
+let prefersReducedMotion = isReducedMotion();
+reducedMotionQuery?.addEventListener?.('change', (ev) => {
+  prefersReducedMotion = ev.matches;
+});
 
 // 2. Conditional Non-Blocking Loader (>= 300ms threshold only)
 const LOADER_DELAY_MS = 300;
@@ -42,7 +49,12 @@ function clearAllLoaders() {
 
 // Handle browser back/forward (bfcache) and tab hide cleanly
 window.addEventListener('pageshow', clearAllLoaders);
-window.addEventListener('pagehide', clearAllLoaders);
+window.addEventListener('pagehide', () => {
+  clearAllLoaders();
+  document.documentElement.classList.remove('nav-locked');
+  document.documentElement.style.overflow = '';
+  if (document.body) document.body.style.overflow = '';
+});
 
 // Only arm the conditional loader if initial DOM/document is still loading
 if (typeof document !== 'undefined' && document.readyState !== 'complete') {
@@ -131,6 +143,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let overlayAnimToken = 0;
 
   const syncThemeToggleUI = (isDark) => {
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#0A0A0B' : '#F6F6F5');
     if (!themeToggleBtn) return;
     themeToggleBtn.setAttribute('aria-pressed', String(isDark));
     themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
@@ -164,6 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
 
     const animateVisibleIcon = () => {
+      if (isReducedMotion()) return;
       const activeIcon = themeToggleBtn.querySelector(nextTheme === 'dark' ? '.theme-icon-sun' : '.theme-icon-moon');
       if (activeIcon && typeof activeIcon.animate === 'function') {
         activeIcon.animate(
@@ -175,6 +190,11 @@ document.addEventListener('DOMContentLoaded', () => {
         );
       }
     };
+
+    if (isReducedMotion()) {
+      applyTheme(nextTheme, true);
+      return;
+    }
 
     if (typeof document.startViewTransition === 'function') {
       const rect = themeToggleBtn.getBoundingClientRect();
@@ -284,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const morphToggleIcon = (toOpen) => {
     const bars = Array.from(navToggle?.querySelectorAll('span') || []);
-    if (bars.length !== 3 || typeof bars[0].animate !== 'function') {
+    if (isReducedMotion() || bars.length !== 3 || typeof bars[0].animate !== 'function') {
       navToggle?.classList.toggle('open', toOpen);
       return;
     }
@@ -351,6 +371,7 @@ document.addEventListener('DOMContentLoaded', () => {
       syncScrollPos(lockedScrollY);
       lastOverlayTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : navToggle;
 
+      document.documentElement.classList.add('nav-locked');
       document.documentElement.style.overflow = 'hidden';
       body.style.overflow = 'hidden';
       setBackgroundInert(true);
@@ -366,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navToggle.setAttribute('aria-expanded', 'true');
       navToggle.setAttribute('aria-label', 'Close navigation menu');
 
-      if (!immediate && typeof navOverlay.animate === 'function') {
+      if (!immediate && !isReducedMotion() && typeof navOverlay.animate === 'function') {
         navOverlay.animate(
           [{ opacity: startOpacity }, { opacity: 1 }],
           { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
@@ -429,6 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navToggle.setAttribute('aria-label', 'Open navigation menu');
 
       setBackgroundInert(false);
+      document.documentElement.classList.remove('nav-locked');
       document.documentElement.style.overflow = '';
       body.style.overflow = '';
 
@@ -443,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
         returnTarget.focus({ preventScroll: true });
       }
 
-      if (immediate || typeof navOverlay.animate !== 'function') {
+      if (immediate || isReducedMotion() || typeof navOverlay.animate !== 'function') {
         mainNav?.classList.remove('overlay-open');
         navOverlay.classList.remove('open', 'is-closing');
         return;
@@ -521,6 +543,14 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleNavOverlay(false);
       }
     });
+
+    // iOS Safari rubber-band background scroll guard while overlay is open
+    document.addEventListener('touchmove', (e) => {
+      if (!isOverlayOpen) return;
+      if (!navOverlay.contains(e.target) || navOverlay.scrollHeight <= navOverlay.clientHeight) {
+        e.preventDefault();
+      }
+    }, { passive: false });
 
     const overlayLinks = Array.from(navOverlay.querySelectorAll('.nav-overlay-link'));
     overlayLinks.forEach((link, idx) => {
@@ -659,9 +689,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     glideScrollTo = (y) => {
+      const clamped = Math.max(0, Math.min(maxScrollY(), y));
+      if (isReducedMotion()) {
+        syncScrollPos(clamped);
+        return;
+      }
       ensureWheelScrollReady();
       currentY = window.scrollY;
-      targetY = Math.max(0, Math.min(maxScrollY(), y));
+      targetY = clamped;
       if (!scrollRaf) {
         lastFrameTime = 0;
         scrollRaf = requestAnimationFrame(stepSmoothScroll);
@@ -669,7 +704,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addEventListener('wheel', (e) => {
-      if (e.ctrlKey || document.body.style.overflow === 'hidden') return;
+      if (isReducedMotion() || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (document.body.style.overflow === 'hidden' || document.documentElement.classList.contains('nav-locked')) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (canConsumeScroll(e.target, e.deltaY)) return;
 
@@ -677,7 +713,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ensureWheelScrollReady();
 
       let normalizedDelta = e.deltaY;
-      if (e.deltaMode === 1) normalizedDelta *= 28;
+      if (e.deltaMode === 1) normalizedDelta *= 32;
       else if (e.deltaMode === 2) normalizedDelta *= window.innerHeight * 0.85;
 
       if (!scrollRaf) {
@@ -771,6 +807,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (syncNav) syncNavActiveState(window.location.pathname);
 
+    // 8. Live IST Clock (subtle colophon detail on Home)
+    const istClockEls = document.querySelectorAll('[data-ist-clock]');
+    if (istClockEls.length) {
+      const renderIst = () => {
+        try {
+          const time = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date());
+          istClockEls.forEach((el) => { el.textContent = `${time} IST`; });
+        } catch {
+          istClockEls.forEach((el) => { el.textContent = 'IST'; });
+        }
+      };
+      renderIst();
+      const clockId = setInterval(renderIst, 30000);
+      signal.addEventListener('abort', () => clearInterval(clockId), { once: true });
+    }
+
     // 8a. Contact Page: Copy Email Address
     const copyEmailBtn = document.getElementById('copy-email-btn');
     const copyEmailStatus = document.getElementById('copy-email-status');
@@ -849,7 +906,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (signal.aborted) return;
 
         const rawCandidates = Array.from(document.querySelectorAll(
-          'main article, main .timeline-item, main section > div:first-child, main .divide-y > div, main .grid > div, .prose-custom > h2, .prose-custom > p, .prose-custom > ul'
+          'main article, main .timeline-item, main section > div:first-child, main .cap-row, main .beyond-card, main .contact-grid > div, .prose-custom > h2, .prose-custom > p, .prose-custom > ul'
         ));
 
         const candidateSet = new Set(rawCandidates);
@@ -870,7 +927,7 @@ document.addEventListener('DOMContentLoaded', () => {
             el.classList.add('reveal-visible');
             el.classList.remove('reveal-pending');
 
-            if (typeof el.animate === 'function') {
+            if (!isReducedMotion() && typeof el.animate === 'function') {
               el.animate(
                 [
                   { opacity: 0, transform: 'translate3d(0, 28px, 0) scale(0.986)' },
@@ -1001,6 +1058,11 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(updateTimelineProgress);
       window.addEventListener('scroll', requestTimelineUpdate, { passive: true, signal });
       window.addEventListener('resize', requestTimelineUpdate, { passive: true, signal });
+      if (typeof ResizeObserver !== 'undefined') {
+        const timelineResizeObserver = new ResizeObserver(requestTimelineUpdate);
+        timelineResizeObserver.observe(timelineContainer);
+        signal.addEventListener('abort', () => timelineResizeObserver.disconnect(), { once: true });
+      }
     }
 
     // 8f. Contact Page: ALTCHA Widget, Form Validation, and Success Modal
@@ -1059,7 +1121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const showStatus = (msg, isError = false) => {
       if (formStatusMsg) {
         formStatusMsg.textContent = msg;
-        formStatusMsg.className = `text-sm font-sans ${isError ? 'text-red-700 font-medium' : 'text-neutral-500'}`;
+        formStatusMsg.className = `form-status${isError ? ' is-error' : ''}`;
       }
     };
 
@@ -1282,8 +1344,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const footerEl = document.querySelector('footer');
     const htmlPromise = fetchRouteHtml(routeKey);
 
+    const reduce = isReducedMotion();
     let exitMainAnim = null;
-    if (!cameFromOverlay && currentMain && typeof currentMain.animate === 'function') {
+    if (!cameFromOverlay && !reduce && currentMain && typeof currentMain.animate === 'function') {
       const startMainOpacity = parseFloat(getComputedStyle(currentMain).opacity);
       const safeMainOp = Number.isNaN(startMainOpacity) ? 1 : startMainOpacity;
       currentMain.getAnimations().forEach((a) => a.cancel());
@@ -1297,7 +1360,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let exitFooterAnim = null;
-    if (!cameFromOverlay && footerEl && typeof footerEl.animate === 'function') {
+    if (!cameFromOverlay && !reduce && footerEl && typeof footerEl.animate === 'function') {
       const startFooterOpacity = parseFloat(getComputedStyle(footerEl).opacity);
       const safeFooterOp = Number.isNaN(startFooterOpacity) ? 1 : startFooterOpacity;
       footerEl.getAnimations().forEach((a) => a.cancel());
@@ -1309,8 +1372,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const [htmlString] = await Promise.all([
       htmlPromise,
-      exitMainAnim ? exitMainAnim.finished.catch(() => {}) : Promise.resolve(),
-      exitFooterAnim ? exitFooterAnim.finished.catch(() => {}) : Promise.resolve()
+      exitMainAnim ? exitMainAnim.finished.catch(() => { }) : Promise.resolve(),
+      exitFooterAnim ? exitFooterAnim.finished.catch(() => { }) : Promise.resolve()
     ]);
 
     if (navToken !== activeNavToken) return;
@@ -1347,12 +1410,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Sync head metadata cleanly
     if (parsedDoc.title) document.title = parsedDoc.title;
-    const nextDesc = parsedDoc.querySelector('meta[name="description"]')?.getAttribute('content');
-    const currDesc = document.querySelector('meta[name="description"]');
-    if (nextDesc && currDesc) currDesc.setAttribute('content', nextDesc);
-    const nextCanon = parsedDoc.querySelector('link[rel="canonical"]')?.getAttribute('href');
-    const currCanon = document.querySelector('link[rel="canonical"]');
-    if (nextCanon && currCanon) currCanon.setAttribute('href', nextCanon);
+    const syncMeta = (selector, attr = 'content') => {
+      const nextVal = parsedDoc.querySelector(selector)?.getAttribute(attr);
+      const currEl = document.querySelector(selector);
+      if (nextVal && currEl) currEl.setAttribute(attr, nextVal);
+    };
+    syncMeta('meta[name="description"]');
+    syncMeta('link[rel="canonical"]', 'href');
+    syncMeta('meta[property="og:title"]');
+    syncMeta('meta[property="og:description"]');
+    syncMeta('meta[property="og:url"]');
+    syncMeta('meta[name="twitter:title"]');
+    syncMeta('meta[name="twitter:description"]');
+    syncMeta('meta[name="twitter:url"]');
 
     if (pushHistory) {
       history.pushState({ url: targetUrl.href }, '', targetUrl.href);
@@ -1373,7 +1443,7 @@ document.addEventListener('DOMContentLoaded', () => {
       importedMain.focus({ preventScroll: true });
     }
 
-    if (typeof importedMain.animate === 'function') {
+    if (!reduce && typeof importedMain.animate === 'function') {
       importedMain.animate(
         [
           { opacity: 0, transform: 'translate3d(0, 18px, 0)' },
@@ -1388,7 +1458,7 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     }
 
-    if (footerEl && typeof footerEl.animate === 'function') {
+    if (!reduce && footerEl && typeof footerEl.animate === 'function') {
       footerEl.animate(
         [{ opacity: 0 }, { opacity: 1 }],
         {

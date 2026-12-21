@@ -53,6 +53,21 @@ Allow: /
 Disallow: /api/
 Disallow: /.netlify/
 
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+Disallow: /.netlify/
+
 # Dedicated AI Model-Training & Bulk Dataset Crawlers (Restricted)
 User-agent: GPTBot
 Disallow: /
@@ -87,7 +102,8 @@ Allow: /
 Disallow: /api/
 Disallow: /.netlify/
 
-# Machine-Readable Discovery References
+# Machine-Readable Discovery References (GEO / ARD)
 # Summary guide: https://panav.xyz/llms.txt
 # Complete reference: https://panav.xyz/llms-full.txt
+# Agentic Resource Discovery: https://panav.xyz/.well-known/ard.json
 Sitemap: https://panav.xyz/sitemap.xml
