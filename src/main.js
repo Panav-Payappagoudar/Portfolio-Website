@@ -1,14 +1,7 @@
 import './index.css';
 
-// 1. Reduced Motion Detection (reactive across Safari, Firefox, Chromium & OS toggles)
-const reducedMotionQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-  ? window.matchMedia('(prefers-reduced-motion: reduce)')
-  : null;
-const isReducedMotion = () => Boolean(reducedMotionQuery?.matches);
-let prefersReducedMotion = isReducedMotion();
-reducedMotionQuery?.addEventListener?.('change', (ev) => {
-  prefersReducedMotion = ev.matches;
-});
+// 1. Reduced Motion Detection (used strictly for background loading bars & decorative motion)
+const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 2. Conditional Non-Blocking Loader (>= 300ms threshold only)
 const LOADER_DELAY_MS = 300;
@@ -178,7 +171,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
 
     const animateVisibleIcon = () => {
-      if (isReducedMotion()) return;
       const activeIcon = themeToggleBtn.querySelector(nextTheme === 'dark' ? '.theme-icon-sun' : '.theme-icon-moon');
       if (activeIcon && typeof activeIcon.animate === 'function') {
         activeIcon.animate(
@@ -190,11 +182,6 @@ document.addEventListener('DOMContentLoaded', () => {
         );
       }
     };
-
-    if (isReducedMotion()) {
-      applyTheme(nextTheme, true);
-      return;
-    }
 
     if (typeof document.startViewTransition === 'function') {
       const rect = themeToggleBtn.getBoundingClientRect();
@@ -304,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const morphToggleIcon = (toOpen) => {
     const bars = Array.from(navToggle?.querySelectorAll('span') || []);
-    if (isReducedMotion() || bars.length !== 3 || typeof bars[0].animate !== 'function') {
+    if (bars.length !== 3 || typeof bars[0].animate !== 'function') {
       navToggle?.classList.toggle('open', toOpen);
       return;
     }
@@ -387,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navToggle.setAttribute('aria-expanded', 'true');
       navToggle.setAttribute('aria-label', 'Close navigation menu');
 
-      if (!immediate && !isReducedMotion() && typeof navOverlay.animate === 'function') {
+      if (!immediate && typeof navOverlay.animate === 'function') {
         navOverlay.animate(
           [{ opacity: startOpacity }, { opacity: 1 }],
           { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
@@ -465,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
         returnTarget.focus({ preventScroll: true });
       }
 
-      if (immediate || isReducedMotion() || typeof navOverlay.animate !== 'function') {
+      if (immediate || typeof navOverlay.animate !== 'function') {
         mainNav?.classList.remove('overlay-open');
         navOverlay.classList.remove('open', 'is-closing');
         return;
@@ -689,14 +676,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     glideScrollTo = (y) => {
-      const clamped = Math.max(0, Math.min(maxScrollY(), y));
-      if (isReducedMotion()) {
-        syncScrollPos(clamped);
-        return;
-      }
       ensureWheelScrollReady();
       currentY = window.scrollY;
-      targetY = clamped;
+      targetY = Math.max(0, Math.min(maxScrollY(), y));
       if (!scrollRaf) {
         lastFrameTime = 0;
         scrollRaf = requestAnimationFrame(stepSmoothScroll);
@@ -704,7 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addEventListener('wheel', (e) => {
-      if (isReducedMotion() || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       if (document.body.style.overflow === 'hidden' || document.documentElement.classList.contains('nav-locked')) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (canConsumeScroll(e.target, e.deltaY)) return;
@@ -927,7 +909,7 @@ document.addEventListener('DOMContentLoaded', () => {
             el.classList.add('reveal-visible');
             el.classList.remove('reveal-pending');
 
-            if (!isReducedMotion() && typeof el.animate === 'function') {
+            if (typeof el.animate === 'function') {
               el.animate(
                 [
                   { opacity: 0, transform: 'translate3d(0, 28px, 0) scale(0.986)' },
@@ -1344,9 +1326,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const footerEl = document.querySelector('footer');
     const htmlPromise = fetchRouteHtml(routeKey);
 
-    const reduce = isReducedMotion();
     let exitMainAnim = null;
-    if (!cameFromOverlay && !reduce && currentMain && typeof currentMain.animate === 'function') {
+    if (!cameFromOverlay && currentMain && typeof currentMain.animate === 'function') {
       const startMainOpacity = parseFloat(getComputedStyle(currentMain).opacity);
       const safeMainOp = Number.isNaN(startMainOpacity) ? 1 : startMainOpacity;
       currentMain.getAnimations().forEach((a) => a.cancel());
@@ -1360,7 +1341,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let exitFooterAnim = null;
-    if (!cameFromOverlay && !reduce && footerEl && typeof footerEl.animate === 'function') {
+    if (!cameFromOverlay && footerEl && typeof footerEl.animate === 'function') {
       const startFooterOpacity = parseFloat(getComputedStyle(footerEl).opacity);
       const safeFooterOp = Number.isNaN(startFooterOpacity) ? 1 : startFooterOpacity;
       footerEl.getAnimations().forEach((a) => a.cancel());
@@ -1443,7 +1424,7 @@ document.addEventListener('DOMContentLoaded', () => {
       importedMain.focus({ preventScroll: true });
     }
 
-    if (!reduce && typeof importedMain.animate === 'function') {
+    if (typeof importedMain.animate === 'function') {
       importedMain.animate(
         [
           { opacity: 0, transform: 'translate3d(0, 18px, 0)' },
@@ -1458,7 +1439,7 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     }
 
-    if (!reduce && footerEl && typeof footerEl.animate === 'function') {
+    if (footerEl && typeof footerEl.animate === 'function') {
       footerEl.animate(
         [{ opacity: 0 }, { opacity: 1 }],
         {
