@@ -31,25 +31,25 @@
 
 ## Background & Education
 
-- **VIT-AP University** — B.Tech in Computer Science and Engineering (2024 – 2028): School of Electronics & Computer Science (ECS Department). Member of the Machine Learning Club and ECS Robotics Research Group.
-- **Sri Chaitanya Techno School** — Intermediate (MPC & Computer Science) (2022 – 2024): Mathematics, Physics, Chemistry, and Python foundations.
+- **VIT-AP University** — B.Tech in Computer Science and Engineering (2024 – 2028)
+- **Sri Chaitanya Techno School** — Intermediate (MPC & Computer Science) (2022 – 2024)
 
-Computer Science and Engineering undergraduate at VIT-AP University (2024–2028).
-My interests center on systems programming, computer vision, geospatial data processing, and microcontroller robotics — particularly where mathematical modeling meets hands-on software engineering.
+Computer Science undergraduate at VIT-AP University (2024–2028).
+I focus on systems programming, applied machine learning, geospatial pipelines, and embedded robotics — building software where mathematical modeling meets practical execution.
 
-Through campus research groups and hackathons, I have built projects ranging from collaborative multi-body physics simulations and satellite imagery change-detection pipelines to decentralized document storage and sensor-driven mobile robots.
+At VIT-AP University, I work on deep learning and computer vision workflows with the Machine Learning Club alongside microcontroller robotics research in the School of Electronics & Computer Science.
 
-Beyond coursework and research, I run The Essentialist (a minimalist print-on-demand apparel project) and write technical notes on Medium and GitHub Pages (https://panav-payappagoudar.github.io/) documenting builds and system architectures.
+Outside coursework, I participate in national hackathons and open-source cohorts, experiment with systems tooling in Rust and Python, run The Essentialist, and publish technical notes on Medium and GitHub Pages (https://panav-payappagoudar.github.io/).
 
-Currently, I am focused on deepening my systems programming skills in Rust and Python, refining computer vision workflows, and collaborating on challenging engineering internships and research.
+Currently looking to collaborate on challenging engineering internships, applied AI systems, and research projects.
 
 ## Technical Capabilities
 
-- **AI, ML & Computer Vision**: PyTorch, TensorFlow, OpenCV, scikit-learn, LLMs / Gemini, RAG Pipelines, GANs / CNNs — Model training, vision pipelines, and applied LLM workflows.
-- **Geospatial & Scientific Computing**: Rasterio, GDAL, NumPy, PostGIS, Three.js / WebGL, MATLAB — Raster processing, spatial databases, and numerical simulations.
-- **Systems & Embedded Robotics**: Rust, C / C++, Embedded C++, Arduino UNO, Linux, Sensor Fusion — Userspace experiments, microcontroller firmware, and sensor integration.
-- **Backend & Full-Stack**: Python, FastAPI, Django / DRF, Node.js, PostgreSQL, Redis, Celery, React, Flutter / Dart, Docker — Web services, task queues, and cross-platform interfaces.
-- **Security & Web3**: Solidity, IPFS, Cryptographic Verification, Networking, Secure API Design — Decentralized storage patterns, smart contracts, and input hardening.
+- **AI, ML & Computer Vision**: PyTorch, TensorFlow, OpenCV, scikit-learn, LLMs / Gemini, RAG Pipelines, GANs / CNNs — Model training, vision, and LLM workflows.
+- **Geospatial & Scientific Computing**: Rasterio, GDAL, NumPy, PostGIS, Three.js / WebGL, MATLAB — Raster pipelines, PostGIS, and simulations.
+- **Systems & Embedded Robotics**: Rust, C / C++, Embedded C++, Arduino UNO, Linux, Sensor Fusion — Systems programming, firmware, and sensors.
+- **Backend & Full-Stack**: Python, FastAPI, Django / DRF, Node.js, PostgreSQL, Redis, Celery, React, Flutter / Dart, Docker — APIs, task queues, and interfaces.
+- **Security & Web3**: Solidity, IPFS, Cryptographic Verification, Networking, Secure API Design — Smart contracts, IPFS, and API security.
 
 ## Projects (12 Builds)
 

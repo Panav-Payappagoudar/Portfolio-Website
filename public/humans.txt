@@ -10,8 +10,8 @@ Building software across applied machine learning, distributed systems, and embe
 I am a Computer Science undergraduate at VIT-AP University working on applied ML pipelines, simulation engines, and decentralized tooling. Outside engineering and campus research, I explore independent design projects and write technical breakdowns.
 
 /* EDUCATION */
-- VIT-AP University — B.Tech in Computer Science and Engineering (2024 – 2028): School of Electronics & Computer Science (ECS Department). Member of the Machine Learning Club and ECS Robotics Research Group.
-- Sri Chaitanya Techno School — Intermediate (MPC & Computer Science) (2022 – 2024): Mathematics, Physics, Chemistry, and Python foundations.
+- VIT-AP University — B.Tech in Computer Science and Engineering (2024 – 2028)
+- Sri Chaitanya Techno School — Intermediate (MPC & Computer Science) (2022 – 2024)
 
 /* EXPERIENCE (11) */
 - Selected Fellow @ Aspire Leaders Program — Cohort 4 (Aspire Institute) (Oct 2026) [Fellowship · Selected]

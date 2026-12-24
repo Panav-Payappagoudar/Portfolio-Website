@@ -275,7 +275,7 @@ const llmsFullTxt = `# Panav Payappagoudar — Complete Portfolio Reference
 
 ## Background & Education
 
-${portfolioData.education.map(e => `- **${e.institution}** — ${e.degree} (${e.period}): ${e.detail}`).join('\n')}
+${portfolioData.education.map(e => `- **${e.institution}** — ${e.degree} (${e.period})${e.detail ? `: ${e.detail}` : ''}`).join('\n')}
 
 ${portfolioData.personalInfo.about.lead}
 ${portfolioData.personalInfo.about.paragraphs.join('\n\n')}
@@ -404,7 +404,7 @@ ${portfolioData.personalInfo.headline}
 ${portfolioData.personalInfo.subline}
 
 /* EDUCATION */
-${portfolioData.education.map(e => `- ${e.institution} — ${e.degree} (${e.period}): ${e.detail}`).join('\n')}
+${portfolioData.education.map(e => `- ${e.institution} — ${e.degree} (${e.period})${e.detail ? `: ${e.detail}` : ''}`).join('\n')}
 
 /* EXPERIENCE (${portfolioData.experience.length}) */
 ${portfolioData.experience.map(e => `- ${e.role} @ ${e.organization} (${e.period}) [${e.type}]`).join('\n')}

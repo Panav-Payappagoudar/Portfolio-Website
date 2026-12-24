@@ -157,16 +157,17 @@
             <span class="text-sm font-sans font-medium text-neutral-500 block mb-1.5">Direct Email</span>
             <button type="button" id="copy-email-btn" class="max-w-full text-lg sm:text-2xl font-heading font-bold text-[#111111] hover:text-neutral-600 transition-colors flex flex-wrap items-center gap-2.5 sm:gap-3 text-left py-1 min-h-[44px]" title="Copy email address">
               <span id="copy-email-status" class="break-anywhere">panav.p@proton.me</span>
-              <span class="text-xs font-sans font-medium text-neutral-600 bg-neutral-100 hover:bg-neutral-200 rounded-[6px] px-2.5 py-1 transition-colors shrink-0">Copy</span>
+              <span class="copy-tag" aria-live="polite">
+                <span class="copy-tag-inner">
+                  <span class="copy-tag-label copy-tag-default">Copy</span>
+                  <span class="copy-tag-label copy-tag-done" aria-hidden="true">Copied</span>
+                </span>
+              </span>
               <span class="sr-only">email address</span>
             </button>
           </div>
 
           <div class="p-5 sm:p-6 rounded-[6px] bg-[#FFFFFF] border border-neutral-200 space-y-4 text-sm font-sans">
-            <div>
-              <span class="text-[13px] text-neutral-500 block mb-0.5">Location</span>
-              <span class="text-[#111111] font-medium">India</span>
-            </div>
             <div>
               <span class="text-[13px] text-neutral-500 block mb-0.5">Availability</span>
               <span class="text-[#111111] font-medium leading-relaxed block">Open to internships, research collaborations &amp; technical discussions</span>

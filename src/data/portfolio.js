@@ -10,12 +10,12 @@ export const portfolioData = {
         "calendar": "https://cal.com/panav-payappagoudar/consulting",
         "medium": "https://panav-payappagoudar.medium.com/",
         "about": {
-            "lead": "Computer Science and Engineering undergraduate at VIT-AP University (2024–2028).",
+            "lead": "Computer Science undergraduate at VIT-AP University (2024–2028).",
             "paragraphs": [
-                "My interests center on systems programming, computer vision, geospatial data processing, and microcontroller robotics — particularly where mathematical modeling meets hands-on software engineering.",
-                "Through campus research groups and hackathons, I have built projects ranging from collaborative multi-body physics simulations and satellite imagery change-detection pipelines to decentralized document storage and sensor-driven mobile robots.",
-                "Beyond coursework and research, I run The Essentialist (a minimalist print-on-demand apparel project) and write technical notes on Medium and GitHub Pages documenting builds and system architectures.",
-                "Currently, I am focused on deepening my systems programming skills in Rust and Python, refining computer vision workflows, and collaborating on challenging engineering internships and research."
+                "I focus on systems programming, applied machine learning, geospatial pipelines, and embedded robotics — building software where mathematical modeling meets practical execution.",
+                "At VIT-AP University, I work on deep learning and computer vision workflows with the Machine Learning Club alongside microcontroller robotics research in the School of Electronics & Computer Science.",
+                "Outside coursework, I participate in national hackathons and open-source cohorts, experiment with systems tooling in Rust and Python, run The Essentialist, and publish technical notes on Medium and GitHub Pages.",
+                "Currently looking to collaborate on challenging engineering internships, applied AI systems, and research projects."
             ]
         }
     },
@@ -362,13 +362,13 @@ export const portfolioData = {
             "institution": "VIT-AP University",
             "degree": "B.Tech in Computer Science and Engineering",
             "period": "2024 – 2028",
-            "detail": "School of Electronics & Computer Science (ECS Department). Member of the Machine Learning Club and ECS Robotics Research Group."
+            "detail": ""
         },
         {
             "institution": "Sri Chaitanya Techno School",
             "degree": "Intermediate (MPC & Computer Science)",
             "period": "2022 – 2024",
-            "detail": "Mathematics, Physics, Chemistry, and Python foundations."
+            "detail": ""
         }
     ],
     "achievements": [
@@ -446,27 +446,27 @@ export const portfolioData = {
     "capabilities": [
         {
             "discipline": "AI, ML & Computer Vision",
-            "description": "Model training, vision pipelines, and applied LLM workflows.",
+            "description": "Model training, vision, and LLM workflows.",
             "skills": ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn", "LLMs / Gemini", "RAG Pipelines", "GANs / CNNs"]
         },
         {
             "discipline": "Geospatial & Scientific Computing",
-            "description": "Raster processing, spatial databases, and numerical simulations.",
+            "description": "Raster pipelines, PostGIS, and simulations.",
             "skills": ["Rasterio", "GDAL", "NumPy", "PostGIS", "Three.js / WebGL", "MATLAB"]
         },
         {
             "discipline": "Systems & Embedded Robotics",
-            "description": "Userspace experiments, microcontroller firmware, and sensor integration.",
+            "description": "Systems programming, firmware, and sensors.",
             "skills": ["Rust", "C / C++", "Embedded C++", "Arduino UNO", "Linux", "Sensor Fusion"]
         },
         {
             "discipline": "Backend & Full-Stack",
-            "description": "Web services, task queues, and cross-platform interfaces.",
+            "description": "APIs, task queues, and interfaces.",
             "skills": ["Python", "FastAPI", "Django / DRF", "Node.js", "PostgreSQL", "Redis", "Celery", "React", "Flutter / Dart", "Docker"]
         },
         {
             "discipline": "Security & Web3",
-            "description": "Decentralized storage patterns, smart contracts, and input hardening.",
+            "description": "Smart contracts, IPFS, and API security.",
             "skills": ["Solidity", "IPFS", "Cryptographic Verification", "Networking", "Secure API Design"]
         }
     ]

@@ -679,7 +679,7 @@ function generateAboutPage() {
         <div class="page-header-grid">
           <h1 class="page-title">About</h1>
           <p class="prose-lead">
-            Education, technical interests, campus research, and independent experiments.
+            Education, focus areas, and independent work.
           </p>
         </div>
       </header>
@@ -694,7 +694,7 @@ function generateAboutPage() {
                   <span class="micro-label tabular-nums">${esc(edu.period)}</span>
                   <div class="edu-school">${esc(edu.institution)}</div>
                   <div class="edu-degree">${esc(edu.degree)}</div>
-                  <p class="prose-body">${esc(edu.detail)}</p>
+                  ${edu.detail ? `<p class="prose-body">${esc(edu.detail)}</p>` : ''}
                 </div>
               `).join('')}
             </div>
@@ -744,7 +744,7 @@ function generateAboutPage() {
                 <span>Oct 2025 – Present</span>
               </div>
               <h3 class="work-card-title">The Essentialist</h3>
-              <p class="prose-body">A minimalist print-on-demand apparel storefront built around clean typography and software engineering culture.</p>
+              <p class="prose-body">Minimalist apparel storefront built around typography and engineering culture.</p>
             </div>
             <div>
               <a href="https://the-essentialist-2.creator-spring.com" target="_blank" rel="noopener noreferrer" class="text-action">Visit Storefront ↗</a>
@@ -758,7 +758,7 @@ function generateAboutPage() {
                 <span>Medium &amp; GitHub Pages</span>
               </div>
               <h3 class="work-card-title">Notes &amp; Walkthroughs</h3>
-              <p class="prose-body">Write-ups dissecting applied ML experiments, Web3 security designs, and hackathon build architectures.</p>
+              <p class="prose-body">Essays on applied ML experiments, Web3 security, and system builds.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem;">
               <a href="https://panav-payappagoudar.medium.com/" target="_blank" rel="noopener noreferrer" class="text-action">Read on Medium ↗</a>
@@ -813,16 +813,17 @@ function generateContactPage() {
             <span class="micro-label">Direct Email</span>
             <button type="button" id="copy-email-btn" class="copy-email-btn" title="Copy email address">
               <span id="copy-email-status" class="break-anywhere">${esc(portfolioData.personalInfo.email)}</span>
-              <span class="copy-tag">Copy</span>
+              <span class="copy-tag" aria-live="polite">
+                <span class="copy-tag-inner">
+                  <span class="copy-tag-label copy-tag-default">Copy</span>
+                  <span class="copy-tag-label copy-tag-done" aria-hidden="true">Copied</span>
+                </span>
+              </span>
               <span class="sr-only">email address</span>
             </button>
           </div>
 
           <div class="info-ledger">
-            <div class="info-row">
-              <span class="micro-label">Location</span>
-              <span class="info-value">India</span>
-            </div>
             <div class="info-row">
               <span class="micro-label">Availability</span>
               <span class="info-value">Open to internships, research collaborations &amp; technical discussions</span>

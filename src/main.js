@@ -6,7 +6,6 @@ const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia(
 // 2. Conditional Non-Blocking Loader (>= 300ms threshold only)
 const LOADER_DELAY_MS = 300;
 const LOADER_FAILSAFE_MS = 2500;
-const NAV_FAILSAFE_MS = 4000;
 
 let initialLoaderTimer = null;
 let navLoaderTimer = null;
@@ -137,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const syncThemeToggleUI = (isDark) => {
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#0A0A0B' : '#F6F6F5');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#111113' : '#F6F6F5');
     if (!themeToggleBtn) return;
     themeToggleBtn.setAttribute('aria-pressed', String(isDark));
     themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
@@ -812,30 +811,471 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 8a. Contact Page: Copy Email Address
     const copyEmailBtn = document.getElementById('copy-email-btn');
-    const copyEmailStatus = document.getElementById('copy-email-status');
-    if (copyEmailBtn && copyEmailStatus) {
+    const copyEmailTag = copyEmailBtn?.querySelector('.copy-tag');
+    if (copyEmailBtn && copyEmailTag) {
+      let copyResetTimer = null;
+      const hasDualLabels = Boolean(copyEmailTag.querySelector('.copy-tag-done'));
+      const defaultTagLabel = copyEmailTag.querySelector('.copy-tag-default');
+      const doneTagLabel = copyEmailTag.querySelector('.copy-tag-done');
+
+      const setCopiedVisualState = (toCopied) => {
+        const readTagColors = () => {
+          const cs = getComputedStyle(copyEmailTag);
+          return {
+            backgroundColor: cs.backgroundColor,
+            borderColor: cs.borderTopColor,
+            color: cs.color
+          };
+        };
+
+        const readLabelState = (el, fallbackTransform, fallbackOpacity) => {
+          const cs = getComputedStyle(el);
+          return {
+            opacity: Number(cs.opacity ?? fallbackOpacity),
+            transform: cs.transform === 'none' ? fallbackTransform : cs.transform
+          };
+        };
+
+        // 1. Snapshot live visual state before mutating classes
+        const fromTagColors = readTagColors();
+        const fromDefault = defaultTagLabel ? readLabelState(defaultTagLabel, 'translate3d(0, 0, 0)', toCopied ? 1 : 0) : null;
+        const fromDone = doneTagLabel ? readLabelState(doneTagLabel, 'translate3d(0, 0, 0)', toCopied ? 0 : 1) : null;
+
+        copyEmailTag.getAnimations().forEach((a) => a.cancel());
+        defaultTagLabel?.getAnimations().forEach((a) => a.cancel());
+        doneTagLabel?.getAnimations().forEach((a) => a.cancel());
+
+        // 2. Apply target DOM state cleanly with CSS transition temporarily bypassed to read exact final colors
+        copyEmailTag.style.transition = 'none';
+        copyEmailBtn.classList.toggle('is-copied', toCopied);
+        copyEmailTag.classList.toggle('is-copied', toCopied);
+        if (hasDualLabels) {
+          if (toCopied) {
+            defaultTagLabel?.setAttribute('aria-hidden', 'true');
+            doneTagLabel?.removeAttribute('aria-hidden');
+          } else {
+            defaultTagLabel?.removeAttribute('aria-hidden');
+            doneTagLabel?.setAttribute('aria-hidden', 'true');
+          }
+        } else {
+          copyEmailTag.textContent = toCopied ? 'Copied' : 'Copy';
+        }
+        void copyEmailTag.offsetWidth;
+        const toTagColors = readTagColors();
+        copyEmailTag.style.transition = '';
+
+        // 3. Gradual, unhurried surface fill & two-stage non-overlapping text glide
+        if (typeof copyEmailTag.animate === 'function') {
+          copyEmailTag.animate(
+            [fromTagColors, toTagColors],
+            { duration: 760, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' }
+          );
+        }
+
+        if (!hasDualLabels || typeof defaultTagLabel?.animate !== 'function' || typeof doneTagLabel?.animate !== 'function') {
+          return;
+        }
+
+        if (toCopied) {
+          const doneMidFlight = fromDone.opacity > 0.05;
+          defaultTagLabel.animate(
+            [fromDefault, { opacity: 0, transform: 'translate3d(0, -10px, 0)' }],
+            { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' }
+          );
+          doneTagLabel.animate(
+            [
+              doneMidFlight ? fromDone : { opacity: 0, transform: 'translate3d(0, 10px, 0)' },
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            {
+              duration: 540,
+              delay: doneMidFlight ? 0 : 220,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'backwards'
+            }
+          );
+        } else {
+          const defaultMidFlight = fromDefault.opacity > 0.05;
+          doneTagLabel.animate(
+            [fromDone, { opacity: 0, transform: 'translate3d(0, 10px, 0)' }],
+            { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' }
+          );
+          defaultTagLabel.animate(
+            [
+              defaultMidFlight ? fromDefault : { opacity: 0, transform: 'translate3d(0, -10px, 0)' },
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            {
+              duration: 540,
+              delay: defaultMidFlight ? 0 : 220,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'backwards'
+            }
+          );
+        }
+      };
+
+      signal.addEventListener('abort', () => {
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+      }, { once: true });
+
       copyEmailBtn.addEventListener('click', async () => {
         const emailText = 'panav.p@proton.me';
-        const origText = copyEmailStatus.textContent;
+        const alreadyCopied = copyEmailTag.classList.contains('is-copied');
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(emailText);
           } else {
             const tempInput = document.createElement('input');
             tempInput.value = emailText;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;font-size:16px;';
             document.body.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
             tempInput.remove();
           }
-          copyEmailStatus.textContent = 'Copied panav.p@proton.me';
-          copyEmailStatus.classList.add('underline');
-          setTimeout(() => {
-            copyEmailStatus.textContent = origText;
-            copyEmailStatus.classList.remove('underline');
-          }, 2200);
+
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          if (!alreadyCopied) {
+            setCopiedVisualState(true);
+          }
+
+          copyResetTimer = setTimeout(() => {
+            copyResetTimer = null;
+            setCopiedVisualState(false);
+          }, 2600);
         } catch (err) {
           console.warn('Clipboard copy unavailable:', err);
+        }
+      }, { signal });
+    }
+
+    // 8a-2. Contact Page: Smooth Animated Custom Topic Dropdown
+    const nativeTopicSelect = document.getElementById('form-topic');
+    if (nativeTopicSelect && nativeTopicSelect.tagName === 'SELECT' && !nativeTopicSelect.dataset.enhanced) {
+      nativeTopicSelect.dataset.enhanced = 'true';
+      const fieldGroup = nativeTopicSelect.closest('.field-group');
+      const topicLabel = fieldGroup?.querySelector('label[for="form-topic"]');
+      if (topicLabel && !topicLabel.id) topicLabel.id = 'form-topic-label';
+
+      const options = Array.from(nativeTopicSelect.options);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'topic-select';
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.id = 'form-topic';
+      trigger.className = 'topic-trigger';
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      if (topicLabel) trigger.setAttribute('aria-labelledby', topicLabel.id);
+
+      const triggerValue = document.createElement('span');
+      triggerValue.className = 'topic-trigger-value';
+      const initialOpt = options[nativeTopicSelect.selectedIndex] || options[0];
+      triggerValue.textContent = initialOpt?.textContent || 'General Inquiry';
+
+      const svgNs = 'http://www.w3.org/2000/svg';
+      const chevron = document.createElementNS(svgNs, 'svg');
+      chevron.setAttribute('class', 'topic-chevron');
+      chevron.setAttribute('viewBox', '0 0 12 12');
+      chevron.setAttribute('fill', 'none');
+      chevron.setAttribute('stroke', 'currentColor');
+      chevron.setAttribute('stroke-width', '1.5');
+      chevron.setAttribute('stroke-linecap', 'square');
+      chevron.setAttribute('aria-hidden', 'true');
+      const chevPath = document.createElementNS(svgNs, 'path');
+      chevPath.setAttribute('d', 'M2.5 4.5L6 8L9.5 4.5');
+      chevron.appendChild(chevPath);
+
+      trigger.appendChild(triggerValue);
+      trigger.appendChild(chevron);
+
+      const menu = document.createElement('ul');
+      menu.className = 'topic-menu';
+      menu.id = 'form-topic-listbox';
+      menu.setAttribute('role', 'listbox');
+      if (topicLabel) menu.setAttribute('aria-labelledby', topicLabel.id);
+      trigger.setAttribute('aria-controls', menu.id);
+
+      let selectedIndex = Math.max(0, nativeTopicSelect.selectedIndex);
+      let highlightedIndex = selectedIndex;
+      let menuOpen = false;
+      let menuAnimToken = 0;
+
+      const optionEls = options.map((opt, idx) => {
+        const li = document.createElement('li');
+        li.id = `form-topic-option-${idx}`;
+        li.className = 'topic-option';
+        li.setAttribute('role', 'option');
+        li.setAttribute('data-value', opt.value);
+        li.setAttribute('aria-selected', String(idx === selectedIndex));
+        if (idx === selectedIndex) li.classList.add('is-selected');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = opt.textContent || opt.value;
+
+        const checkSvg = document.createElementNS(svgNs, 'svg');
+        checkSvg.setAttribute('class', 'topic-option-mark');
+        checkSvg.setAttribute('viewBox', '0 0 14 14');
+        checkSvg.setAttribute('fill', 'none');
+        checkSvg.setAttribute('stroke', 'currentColor');
+        checkSvg.setAttribute('stroke-width', '1.6');
+        checkSvg.setAttribute('stroke-linecap', 'square');
+        checkSvg.setAttribute('aria-hidden', 'true');
+        const checkPath = document.createElementNS(svgNs, 'path');
+        checkPath.setAttribute('d', 'M2.5 7.5L5.5 10.5L11.5 3.5');
+        checkSvg.appendChild(checkPath);
+
+        li.appendChild(textSpan);
+        li.appendChild(checkSvg);
+        menu.appendChild(li);
+        return li;
+      });
+
+      // Keep underlying <select name="topic"> cleanly synced for form submission
+      nativeTopicSelect.id = 'form-topic-native';
+      nativeTopicSelect.classList.add('sr-only');
+      nativeTopicSelect.setAttribute('tabindex', '-1');
+      nativeTopicSelect.setAttribute('aria-hidden', 'true');
+
+      nativeTopicSelect.parentNode.insertBefore(wrapper, nativeTopicSelect);
+      wrapper.appendChild(trigger);
+      wrapper.appendChild(menu);
+
+      const syncHighlight = (idx) => {
+        highlightedIndex = Math.max(0, Math.min(optionEls.length - 1, idx));
+        optionEls.forEach((el, i) => {
+          el.classList.toggle('is-highlighted', i === highlightedIndex);
+        });
+        if (menuOpen) {
+          trigger.setAttribute('aria-activedescendant', optionEls[highlightedIndex]?.id || '');
+        }
+      };
+
+      const snapshotChevronTransform = (fallback) => {
+        const cs = getComputedStyle(chevron);
+        return cs.transform === 'none' ? fallback : cs.transform;
+      };
+
+      const animateChevron = (toOpen, fromTransform) => {
+        if (typeof chevron.animate !== 'function') return;
+        chevron.getAnimations().forEach((a) => a.cancel());
+        chevron.animate(
+          [
+            { transform: fromTransform },
+            { transform: toOpen ? 'rotate(180deg)' : 'rotate(0deg)' }
+          ],
+          { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      };
+
+      const openTopicMenu = () => {
+        if (menuOpen) return;
+        const token = ++menuAnimToken;
+        menuOpen = true;
+
+        const fromChev = snapshotChevronTransform('rotate(0deg)');
+        const rect = trigger.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const spaceAbove = rect.top;
+        const upward = spaceBelow < 230 && spaceAbove > spaceBelow;
+        wrapper.classList.toggle('is-upward', upward);
+
+        menu.getAnimations().forEach((a) => a.cancel());
+        optionEls.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+
+        wrapper.classList.remove('is-closing');
+        wrapper.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        syncHighlight(selectedIndex);
+        animateChevron(true, fromChev);
+
+        if (typeof menu.animate === 'function') {
+          const fromClip = upward ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)';
+          const fromY = upward ? '6px' : '-6px';
+          menu.animate(
+            [
+              { opacity: 0, clipPath: fromClip, transform: `translate3d(0, ${fromY}, 0)` },
+              { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+
+          optionEls.forEach((el, idx) => {
+            if (token !== menuAnimToken) return;
+            el.animate(
+              [
+                { opacity: 0, transform: `translate3d(0, ${upward ? -8 : 8}px, 0)` },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+              ],
+              {
+                duration: 420,
+                delay: 65 + idx * 52,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'backwards'
+              }
+            );
+          });
+        }
+      };
+
+      const closeTopicMenu = ({ restoreFocus = false } = {}) => {
+        if (!menuOpen) return;
+        const token = ++menuAnimToken;
+        menuOpen = false;
+        const fromChev = snapshotChevronTransform('rotate(180deg)');
+        const upward = wrapper.classList.contains('is-upward');
+
+        menu.getAnimations().forEach((a) => a.cancel());
+        optionEls.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+
+        wrapper.classList.add('is-closing');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.removeAttribute('aria-activedescendant');
+        animateChevron(false, fromChev);
+
+        if (restoreFocus) {
+          trigger.focus({ preventScroll: true });
+        }
+
+        if (typeof menu.animate !== 'function') {
+          wrapper.classList.remove('is-open', 'is-closing', 'is-upward');
+          return;
+        }
+
+        const totalOpts = optionEls.length;
+        optionEls.forEach((el, idx) => {
+          const reverseDelay = (totalOpts - 1 - idx) * 28;
+          el.animate(
+            [
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+              { opacity: 0, transform: `translate3d(0, ${upward ? -5 : 5}px, 0)` }
+            ],
+            { duration: 240, delay: reverseDelay, easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)', fill: 'both' }
+          );
+        });
+
+        const toClip = upward ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)';
+        const toY = upward ? '6px' : '-6px';
+        const cs = getComputedStyle(menu);
+        const startOp = Number(cs.opacity ?? 1);
+        const closeAnim = menu.animate(
+          [
+            { opacity: startOp, clipPath: 'inset(0% 0% 0% 0%)', transform: 'translate3d(0, 0, 0)' },
+            { opacity: 0, clipPath: toClip, transform: `translate3d(0, ${toY}, 0)` }
+          ],
+          { duration: 400, delay: 75, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'both' }
+        );
+
+        closeAnim.finished.catch(() => { }).finally(() => {
+          if (token !== menuAnimToken || menuOpen) return;
+          wrapper.classList.remove('is-open', 'is-closing', 'is-upward');
+          menu.getAnimations().forEach((a) => a.cancel());
+          optionEls.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+        });
+      };
+
+      const selectTopicIndex = (idx, { closeAfter = true, animateText = true } = {}) => {
+        const nextIdx = Math.max(0, Math.min(options.length - 1, idx));
+        const opt = options[nextIdx];
+        if (!opt) return;
+
+        const changed = nextIdx !== selectedIndex;
+        selectedIndex = nextIdx;
+        highlightedIndex = nextIdx;
+
+        optionEls.forEach((el, i) => {
+          const active = i === selectedIndex;
+          el.classList.toggle('is-selected', active);
+          el.setAttribute('aria-selected', String(active));
+        });
+
+        if (nativeTopicSelect.value !== opt.value) {
+          nativeTopicSelect.value = opt.value;
+          nativeTopicSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        const nextLabel = opt.textContent || opt.value;
+        if (triggerValue.textContent !== nextLabel) {
+          triggerValue.textContent = nextLabel;
+          if (animateText && changed && typeof triggerValue.animate === 'function') {
+            triggerValue.getAnimations().forEach((a) => a.cancel());
+            triggerValue.animate(
+              [
+                { opacity: 0, transform: 'translate3d(0, 8px, 0)' },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+              ],
+              { duration: 440, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+          }
+        }
+
+        if (closeAfter) {
+          closeTopicMenu({ restoreFocus: true });
+        }
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (menuOpen) closeTopicMenu({ restoreFocus: true });
+        else openTopicMenu();
+      }, { signal });
+
+      optionEls.forEach((el, idx) => {
+        el.addEventListener('pointerenter', () => {
+          if (menuOpen) syncHighlight(idx);
+        }, { signal });
+
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectTopicIndex(idx, { closeAfter: true, animateText: true });
+        }, { signal });
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!menuOpen) openTopicMenu();
+          else syncHighlight(highlightedIndex + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!menuOpen) openTopicMenu();
+          else syncHighlight(highlightedIndex - 1);
+        } else if (e.key === 'Home' && menuOpen) {
+          e.preventDefault();
+          syncHighlight(0);
+        } else if (e.key === 'End' && menuOpen) {
+          e.preventDefault();
+          syncHighlight(optionEls.length - 1);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!menuOpen) {
+            openTopicMenu();
+          } else {
+            selectTopicIndex(highlightedIndex, { closeAfter: true, animateText: true });
+          }
+        } else if (e.key === 'Escape' && menuOpen) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeTopicMenu({ restoreFocus: true });
+        } else if (e.key === 'Tab' && menuOpen) {
+          closeTopicMenu({ restoreFocus: false });
+        }
+      }, { signal });
+
+      document.addEventListener('click', (e) => {
+        if (menuOpen && !wrapper.contains(e.target) && !topicLabel?.contains(e.target)) {
+          closeTopicMenu({ restoreFocus: false });
+        }
+      }, { signal });
+
+      nativeTopicSelect.addEventListener('change', () => {
+        const idx = Math.max(0, nativeTopicSelect.selectedIndex);
+        if (idx !== selectedIndex) {
+          selectTopicIndex(idx, { closeAfter: false, animateText: true });
         }
       }, { signal });
     }
@@ -1284,6 +1724,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Yield a macrotask after initial shell listeners to keep initial main-thread task < 50ms
+  let activeNavToken = 0;
+
   setTimeout(() => {
     if (activeNavToken === 0) mountPageFeatures({ syncNav: false });
   }, 0);
@@ -1291,7 +1733,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------
   // 9. APPLE-INSPIRED SMOOTH ROUTE TRANSITIONS (PERSISTENT NAV SHELL)
   // -------------------------------------------------------------
-  let activeNavToken = 0;
 
   const fetchRouteHtml = async (routeKey) => {
     if (prefetchedHtml.has(routeKey)) {

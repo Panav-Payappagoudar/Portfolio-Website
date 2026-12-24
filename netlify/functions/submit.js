@@ -619,7 +619,7 @@ export async function handler(event) {
     }
 
     // 8. Verify SMTP Availability
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    if (!process.env.EMAIL_USER?.trim() || !process.env.EMAIL_PASS?.trim()) {
       const correlationId = logDiagnostic('SMTP_UNAVAILABLE', { endpoint: 'submit', clientIp });
       return {
         statusCode: 503,
@@ -654,7 +654,7 @@ export async function handler(event) {
 
     // 10. Send Owner Notification + Sender Acknowledgment Emails (bounded network timeouts)
     const smtpUser = process.env.EMAIL_USER.trim();
-    const sanitizedHeaderName = sanitizeHeaderValue(name);
+    const sanitizedHeaderName = sanitizeHeaderValue(name) || 'Visitor';
     const safeTopic = topic || 'General Inquiry';
     const rawRecipient = (process.env.NOTIFICATION_EMAIL || smtpUser || CONTACT_EMAIL).trim();
     const recipientEmail = validator.isEmail(rawRecipient) ? rawRecipient : smtpUser;

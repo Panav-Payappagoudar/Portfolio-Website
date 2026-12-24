@@ -73,8 +73,12 @@ export default defineConfig({
       name: 'netlify-functions-dev',
       configureServer(server) {
         server.middlewares.use(async (req, res, next) => {
-          const host = req.headers.host || 'localhost:5173';
-          const url = new URL(req.url, `http://${host}`);
+          let url;
+          try {
+            url = new URL(req.url || '/', 'http://localhost');
+          } catch {
+            return next();
+          }
           const pathname = url.pathname;
 
           let handlerFn = null;
