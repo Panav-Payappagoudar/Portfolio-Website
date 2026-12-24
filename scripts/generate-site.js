@@ -152,7 +152,7 @@ function renderHead(pageTitle, pageDescription, canonicalPath = '/', options = {
   return `
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#F6F6F5">
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
     <meta name="apple-mobile-web-app-title" content="Panav">
@@ -191,7 +191,7 @@ function renderHead(pageTitle, pageDescription, canonicalPath = '/', options = {
     <meta name="twitter:image" content="https://panav.xyz/og-image.png">
 
     ${includeJsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
-    <script>(()=>{try{var s=localStorage.getItem('panav-theme'),d=matchMedia('(prefers-color-scheme:dark)').matches,t=s?s==='dark':d;if(t){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}}catch{}})();</script>
+    <script>(()=>{try{if(localStorage.getItem('panav-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}}catch{}})();</script>
     <link rel="stylesheet" href="/src/index.css">
   `;
 }

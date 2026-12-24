@@ -137,6 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncThemeToggleUI = (isDark) => {
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#111113' : '#F6F6F5');
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', isDark ? 'dark' : 'light');
     if (!themeToggleBtn) return;
     themeToggleBtn.setAttribute('aria-pressed', String(isDark));
     themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
@@ -228,19 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => root.classList.remove('theme-fallback-transition'), 700);
     }
   });
-
-  if (typeof window !== 'undefined' && window.matchMedia) {
-    const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
-    darkMedia.addEventListener?.('change', (ev) => {
-      try {
-        if (!localStorage.getItem('panav-theme')) {
-          applyTheme(ev.matches ? 'dark' : 'light', false);
-        }
-      } catch {
-        applyTheme(ev.matches ? 'dark' : 'light', false);
-      }
-    });
-  }
 
   const handleScrollState = () => {
     if (!mainNav) return;

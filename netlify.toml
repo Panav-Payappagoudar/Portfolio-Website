@@ -94,7 +94,7 @@
     # - form-action 'self' (Restricts form target destinations)
     # - frame-ancestors 'none' (Enforces anti-clickjacking)
     # - object-src 'none' (Blocks legacy plugins)
-    Content-Security-Policy = "default-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' blob: 'sha256-DMyLhTKmZfXP2pgsmnZKfS/UvhEeTyVHvg7BYJ3hOrM='; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'self' https://panav.xyz https://www.panav.xyz https://*.netlify.app; worker-src 'self' blob: data:; child-src 'self' blob:; upgrade-insecure-requests;"
+    Content-Security-Policy = "default-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' blob: 'sha256-TI0P7RadTkr+ZYzDWrpFxfd4OGeYgLNp7pXkmi+qHHY='; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'self' https://panav.xyz https://www.panav.xyz https://*.netlify.app; worker-src 'self' blob: data:; child-src 'self' blob:; upgrade-insecure-requests;"
 
     # 2. HTTP Strict Transport Security (HSTS - 1 year, includes subdomains, preload-ready)
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
