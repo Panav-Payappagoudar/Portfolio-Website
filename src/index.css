@@ -1788,7 +1788,7 @@ select.field-input {
   margin: 0;
   padding: 0;
   max-height: min(60vh, 18rem);
-  overflow-y: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   background-color: var(--surface);
@@ -1797,6 +1797,10 @@ select.field-input {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+.topic-select.is-scrollable .topic-menu {
+  overflow-y: auto;
 }
 
 .topic-select.is-upward .topic-menu {

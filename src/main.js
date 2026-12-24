@@ -1075,7 +1075,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menu.getAnimations().forEach((a) => a.cancel());
         optionEls.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
 
-        wrapper.classList.remove('is-closing');
+        wrapper.classList.remove('is-closing', 'is-scrollable');
         wrapper.classList.add('is-open');
         trigger.setAttribute('aria-expanded', 'true');
         syncHighlight(selectedIndex);
@@ -1084,7 +1084,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof menu.animate === 'function') {
           const fromClip = upward ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)';
           const fromY = upward ? '6px' : '-6px';
-          menu.animate(
+          const openAnim = menu.animate(
             [
               { opacity: 0, clipPath: fromClip, transform: `translate3d(0, ${fromY}, 0)` },
               { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', transform: 'translate3d(0, 0, 0)' }
@@ -1092,9 +1092,10 @@ document.addEventListener('DOMContentLoaded', () => {
             { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
           );
 
+          let lastOptAnim = null;
           optionEls.forEach((el, idx) => {
             if (token !== menuAnimToken) return;
-            el.animate(
+            lastOptAnim = el.animate(
               [
                 { opacity: 0, transform: `translate3d(0, ${upward ? -8 : 8}px, 0)` },
                 { opacity: 1, transform: 'translate3d(0, 0, 0)' }
@@ -1107,6 +1108,18 @@ document.addEventListener('DOMContentLoaded', () => {
               }
             );
           });
+
+          Promise.all([
+            openAnim.finished.catch(() => { }),
+            lastOptAnim ? lastOptAnim.finished.catch(() => { }) : Promise.resolve()
+          ]).then(() => {
+            if (token !== menuAnimToken || !menuOpen) return;
+            if (menu.scrollHeight > menu.clientHeight + 2) {
+              wrapper.classList.add('is-scrollable');
+            }
+          });
+        } else if (menu.scrollHeight > menu.clientHeight + 2) {
+          wrapper.classList.add('is-scrollable');
         }
       };
 
@@ -1120,6 +1133,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menu.getAnimations().forEach((a) => a.cancel());
         optionEls.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
 
+        wrapper.classList.remove('is-scrollable');
         wrapper.classList.add('is-closing');
         trigger.setAttribute('aria-expanded', 'false');
         trigger.removeAttribute('aria-activedescendant');
@@ -1130,7 +1144,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (typeof menu.animate !== 'function') {
-          wrapper.classList.remove('is-open', 'is-closing', 'is-upward');
+          wrapper.classList.remove('is-open', 'is-closing', 'is-upward', 'is-scrollable');
           return;
         }
 
@@ -1160,7 +1174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         closeAnim.finished.catch(() => { }).finally(() => {
           if (token !== menuAnimToken || menuOpen) return;
-          wrapper.classList.remove('is-open', 'is-closing', 'is-upward');
+          wrapper.classList.remove('is-open', 'is-closing', 'is-upward', 'is-scrollable');
           menu.getAnimations().forEach((a) => a.cancel());
           optionEls.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
         });
