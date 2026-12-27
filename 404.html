@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth bg-[#F9F9F9] text-[#111111]">
+<html lang="en">
 <head>
   
     <meta charset="UTF-8">
@@ -47,9 +47,8 @@
     <link rel="stylesheet" href="/src/index.css">
   
 </head>
-<body class="antialiased selection:bg-[#111111] selection:text-white bg-[#F9F9F9] text-[#111111] min-h-screen flex flex-col justify-between">
+<body>
   
-    <!-- Conditional non-blocking loader (displayed only if loading exceeds ~300ms) -->
     <div id="site-loader" class="site-loader" aria-hidden="true" role="status" aria-live="polite">
       <div class="site-loader-inner">
         <span class="site-loader-label">Panav Payappagoudar</span>
@@ -59,15 +58,10 @@
       </div>
     </div>
 
-    <!-- Non-blocking top progress bar -->
     <div id="page-progress-bar" class="page-progress-bar" aria-hidden="true"></div>
 
-    <!-- Skip to main content -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-sans focus:font-medium focus:rounded-[6px] focus:outline-none shadow-lg">
-      Skip to content
-    </a>
+    <a href="#main-content" class="sr-only">Skip to content</a>
 
-    <!-- Top Navigation Bar (Wordmark + Theme Toggle + Minimal Overlay Trigger) -->
     <nav class="nav" id="main-nav" aria-label="Main Navigation">
       <a href="/" class="nav-brand" aria-label="Panav Payappagoudar Homepage">
         <span class="nav-wordmark">Panav Payappagoudar</span>
@@ -75,16 +69,15 @@
 
       <div class="nav-controls">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
-          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
         </button>
 
-        <!-- Minimal Overlay Trigger (Morphs cleanly to X when active) -->
         <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-overlay">
           <span></span>
           <span></span>
@@ -93,7 +86,6 @@
       </div>
     </nav>
 
-    <!-- Full-Screen Minimalist Navigation Overlay -->
     <div id="nav-overlay" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
       <nav class="nav-overlay-nav" aria-label="Primary pages">
         <ul class="nav-overlay-list">
@@ -139,49 +131,39 @@
     </div>
   
 
-  <main id="main-content" class="flex-1 flex items-center justify-center pt-28 pb-20 px-5 sm:px-6">
-    <div class="max-w-2xl w-full text-left">
-      <div class="pb-4 mb-6 border-b border-neutral-200 flex items-center gap-2 font-sans text-sm text-neutral-500">
-        <span class="text-[#111111] font-semibold">404</span>
-        <span class="text-neutral-300" aria-hidden="true">·</span>
-        <span>Page Not Found</span>
-      </div>
-
-      <h1 class="font-heading page-title font-bold text-[#111111] tracking-tight mb-4">
-        This page could not be located.
-      </h1>
-
-      <p class="body-copy text-neutral-600 font-normal mb-8 max-w-xl">
-        The page you requested may have moved, been renamed, or does not exist.
-      </p>
-
-      <div class="flex flex-wrap items-center gap-3 pt-6 border-t border-neutral-200">
-        <a href="/" class="px-5 py-3 min-h-[44px] bg-[#111111] hover:bg-neutral-800 text-white font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center gap-2 group">
-          <span>Return Home</span>
-          <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
-        </a>
-        <a href="/work" class="px-5 py-3 min-h-[44px] bg-white hover:bg-neutral-50 text-[#111111] border border-neutral-300 font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center">
-          Explore Work
-        </a>
-        <a href="/contact" class="px-5 py-3 min-h-[44px] bg-transparent hover:bg-neutral-100 text-neutral-700 hover:text-[#111111] font-medium text-sm font-sans rounded-[6px] transition-colors inline-flex items-center">
-          Contact
-        </a>
+  <main id="main-content" class="notfound-wrap">
+    <div class="px-frame">
+      <div class="notfound-inner">
+        <p class="kicker tabular-nums">
+          <span class="kicker-line" aria-hidden="true"></span>
+          <span>404 · Page Not Found</span>
+        </p>
+        <h1 class="page-title">This page could not be located.</h1>
+        <p class="prose-lead">The page you requested may have moved, been renamed, or does not exist.</p>
+        <div class="hero-actions" style="padding-top:1rem;border-top:1px solid var(--rule);">
+          <a href="/" class="btn-primary">
+            <span>Return Home</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/work" class="text-action">Explore Work</a>
+          <a href="/contact" class="text-action">Contact</a>
+        </div>
       </div>
     </div>
   </main>
 
   
-    <footer class="py-10 sm:py-12 border-t border-neutral-200 bg-[#FFFFFF] text-[13px] sm:text-sm font-sans text-neutral-500">
-      <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 text-left">
-        <div>
+    <footer class="site-footer">
+      <div class="px-frame">
+        <div class="footer-inner">
           <span>© 2024–2026 Panav Payappagoudar</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-          <a href="/privacy.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Privacy</a>
-          <a href="/terms.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Terms</a>
-          <a href="https://github.com/Panav-Payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">GitHub ↗</a>
-          <a href="https://linkedin.com/in/panav-payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">LinkedIn ↗</a>
-          <a href="https://panav-payappagoudar.medium.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Medium ↗</a>
+          <div class="footer-links">
+            <a href="/privacy.html" class="link-subtle">Privacy</a>
+            <a href="/terms.html" class="link-subtle">Terms</a>
+            <a href="https://github.com/Panav-Payappagoudar" target="_blank" rel="noopener noreferrer" class="link-subtle">GitHub ↗</a>
+            <a href="https://linkedin.com/in/panav-payappagoudar" target="_blank" rel="noopener noreferrer" class="link-subtle">LinkedIn ↗</a>
+            <a href="https://panav-payappagoudar.medium.com/" target="_blank" rel="noopener noreferrer" class="link-subtle">Medium ↗</a>
+          </div>
         </div>
       </div>
     </footer>

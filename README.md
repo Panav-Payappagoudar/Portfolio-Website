@@ -1,16 +1,16 @@
 # Panav Payappagoudar — Portfolio (`panav.xyz`)
 
-Source code for [**panav.xyz**](https://panav.xyz), a minimalist, static-generated multi-page engineering portfolio built with **Vite**, **Tailwind CSS**, self-hosted typography (**Manrope**, **Inter**, and **Priestacy**), progressive client-side navigation, and **Netlify Functions** for ALTCHA proof-of-work contact verification.
+Source code for [**panav.xyz**](https://panav.xyz), a minimalist, static-generated multi-page engineering portfolio built with **Vite**, self-hosted typography (**Manrope**, **Inter**, and **Priestacy**), quiet monochrome light & OLED-calibrated dark themes, progressive client-side navigation, and **Netlify Functions** for ALTCHA proof-of-work contact verification.
 
 ---
 
 ## Features
 
 - **Static Multi-Page Architecture**: Generates clean extensionless routes (`/`, `/work`, `/experience`, `/achievements`, `/about`, `/contact`) plus legal/error pages (`privacy.html`, `terms.html`, `404.html`) from a single structured data module (`src/data/portfolio.js`).
-- **Soft Navigation & View Transitions**: Persistent top navigation bar (`Home` / `Explore` / `Contact`), route prefetching, smooth DOM-swapped page transitions (`softNavigate`), inertial wheel scrolling on fine-pointer devices, and a View Transitions API radial theme toggle with synchronous FOUC prevention (`panav-theme`).
-- **Self-Hosted Fonts & Asset Optimization**: Bundles WOFF2 font weights from `@fontsource/manrope` and `@fontsource/inter` alongside the local `Priestacy.otf` navbar wordmark, with automated `<link rel="preload">` injection during the Vite build (`vite.config.js`).
-- **SEO & AI Discoverability**: Generates Schema.org JSON-LD graphs (`Person`, `WebSite`, `CollectionPage`, `SoftwareSourceCode`), `public/og-image.png` via `satori` + `@resvg/resvg-js`, `sitemap.xml` (backed by Git commit dates), `robots.txt` (allowing search and retrieval crawlers while restricting model-training bots), `llms.txt`, `llms-full.txt`, `humans.txt`, and `.well-known/ard.json`.
-- **Hardened Contact Pipeline**: Protected by cryptographic ALTCHA SHA-256 challenges, `@netlify/blobs` distributed anti-replay storage, rate limiting, Zod validation, disposable-domain checks, honeypot filtering, strict CSP headers, and Nodemailer Gmail SMTP delivery.
+- **Soft Navigation & View Transitions**: Morphing hamburger trigger opening a full-screen minimalist navigation overlay (`Home`, `Work`, `Experience`, `Achievements`, `About`, `Contact`), route prefetching, smooth DOM-swapped page transitions (`softNavigate`), Apple-weighted inertial wheel scrolling on fine-pointer devices, and a View Transitions API radial theme toggle defaulting first-time visitors to light mode (`#F6F6F5`) with an OLED-calibrated dark mode (`#111113`).
+- **Self-Hosted Fonts & Brand Assets**: Bundles WOFF2 font weights from `@fontsource/manrope` and `@fontsource/inter` alongside the local `Priestacy.otf` navbar wordmark, Enso favicon/touch icons, and automated `<link rel="preload">` injection during the Vite build (`vite.config.js`).
+- **SEO & AI Discoverability (GEO)**: Generates Schema.org JSON-LD graphs (`Person`, `WebSite`, `CollectionPage`, `SoftwareSourceCode`), `public/og-image.png` via `satori` + `@resvg/resvg-js`, `sitemap.xml` (backed by Git commit dates), `robots.txt` (allowing search and retrieval crawlers while restricting model-training bots), `llms.txt`, `llms-full.txt`, `humans.txt`, and `.well-known/ard.json`.
+- **Hardened Contact Pipeline**: Protected by cryptographic ALTCHA SHA-256 challenges, `@netlify/blobs` distributed anti-replay storage, rate limiting, Zod validation, disposable-domain checks, honeypot filtering, strict CSP headers, and Nodemailer Gmail SMTP delivery sending monochrome-templated owner notifications plus automated sender confirmation emails.
 
 ---
 
@@ -56,12 +56,12 @@ npm run dev
 
 | Route | Source Template | Purpose |
 | :--- | :--- | :--- |
-| `/` | `index.html` | Personal introduction, headline, and curated CTAs (`/work`, `/contact`). |
+| `/` | `index.html` | Personal introduction, hero statement, live IST colophon metadata, and curated CTAs (`/work`, `/contact`). |
 | `/work` | `work/index.html` | 12 engineering projects (5 flagship projects with specs and expandable case studies + 7 secondary builds). |
-| `/experience` | `experience/index.html` | Chronological timeline across research, internships, open-source cohorts, writing, and mentoring with a scroll-linked SVG progress rail. |
-| `/achievements` | `achievements/index.html` | 9 verified hackathon placements, fellowships, and certifications. |
+| `/experience` | `experience/index.html` | Chronological timeline across 11 fellowships, research roles, internships, open-source cohorts, writing, and mentoring with a scroll-linked SVG progress rail. |
+| `/achievements` | `achievements/index.html` | 10 verified hackathon placements, fellowships (Aspire Leaders Cohort 4, Amazon ML Summer School ’26), and certifications. |
 | `/about` | `about/index.html` | Education background, narrative bio, technical focus areas, and side projects. |
-| `/contact` | `contact/index.html` | Copyable direct email, Cal.com link, profiles, and ALTCHA-verified contact form. |
+| `/contact` | `contact/index.html` | Animated `Copy ↔ Copied` direct email button, Cal.com link, profiles, animated Topic selector, and ALTCHA-verified contact form. |
 | `/privacy.html`, `/terms.html`, `/404.html` | Root HTML files | Legal notices and custom fallback page sharing the global shell. |
 
 ---

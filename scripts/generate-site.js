@@ -391,10 +391,10 @@ function generateWorkPage() {
       </header>
 
       <section class="work-section" aria-labelledby="flagship-heading">
-        <div class="section-head">
+        <div class="work-section-head">
           <div>
             <p class="micro-label">Selected Work</p>
-            <h2 id="flagship-heading" class="section-title">Flagship Systems &amp; Architectures</h2>
+            <h2 id="flagship-heading" class="section-title">Featured Projects</h2>
           </div>
           <span class="micro-label tabular-nums">01 — ${padNum(flagshipProjects.length)}</span>
         </div>
@@ -402,39 +402,34 @@ function generateWorkPage() {
         <div class="work-flagship-list">
           ${flagshipProjects.map((p, idx) => `
             <article id="${esc(p.id)}" class="work-entry">
-              <div class="work-meta-bar">
-                <div class="work-meta-left">
-                  <span class="work-index">${padNum(idx + 1)}</span>
-                  <span aria-hidden="true">/</span>
-                  <span>${esc(p.category)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>${esc(p.year)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>${esc(p.status)}</span>
-                </div>
-                ${p.accolade ? `<span class="work-accolade">${esc(p.accolade)}</span>` : ''}
-              </div>
-
               <div class="work-split">
-                <div class="work-copy">
-                  <div>
-                    <h3 class="work-title">${esc(p.title)}</h3>
-                    <p class="work-subtitle">${esc(p.subtitle)}</p>
+                <div class="work-identity">
+                  <div class="work-meta micro-label tabular-nums">
+                    <span>${padNum(idx + 1)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${esc(p.category)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${esc(p.year)}</span>
                   </div>
-                  <p class="prose-body">${esc(p.description)}</p>
-                  <div class="work-tech">${p.technologies.map(t => esc(t)).join(' &nbsp;·&nbsp; ')}</div>
+                  <h3 class="work-title">${esc(p.title)}</h3>
+                  <p class="work-subtitle">${esc(p.subtitle)}</p>
+                  ${p.accolade ? `<p class="work-accolade">${esc(p.accolade)}</p>` : ''}
                 </div>
 
-                <div class="work-spec-panel">
-                  <div class="micro-label work-spec-head">Technical Details</div>
-                  <ul class="spec-list">
-                    ${(p.specs || []).map(s => `
-                      <li>
-                        <span class="spec-dash" aria-hidden="true"></span>
-                        <span>${esc(s)}</span>
-                      </li>
-                    `).join('')}
-                  </ul>
+                <div class="work-detail">
+                  <p class="prose-body">${esc(p.description)}</p>
+                  <div class="work-tech">${p.technologies.map(t => esc(t)).join(', ')}</div>
+
+                  ${p.specs?.length ? `
+                    <ul class="spec-list">
+                      ${p.specs.map(s => `
+                        <li>
+                          <span class="spec-dash" aria-hidden="true"></span>
+                          <span>${esc(s)}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  ` : ''}
 
                   <div class="work-links-row">
                     <div class="work-links-left">
@@ -454,15 +449,15 @@ function generateWorkPage() {
                 <div id="case-${esc(p.id)}" class="case-study-drawer hidden">
                   <div class="drawer-grid">
                     <div class="drawer-cell">
-                      <span class="micro-label tabular-nums">01 — Problem Context</span>
+                      <span class="micro-label tabular-nums">01 · Context</span>
                       <p>${esc(p.caseStudy.context)}</p>
                     </div>
                     <div class="drawer-cell">
-                      <span class="micro-label tabular-nums">02 — Implementation</span>
+                      <span class="micro-label tabular-nums">02 · Approach</span>
                       <p>${esc(p.caseStudy.approach)}</p>
                     </div>
                     <div class="drawer-cell">
-                      <span class="micro-label tabular-nums">03 — Outcome</span>
+                      <span class="micro-label tabular-nums">03 · Outcome</span>
                       <p>${esc(p.caseStudy.outcome)}</p>
                     </div>
                   </div>
@@ -474,35 +469,35 @@ function generateWorkPage() {
       </section>
 
       <section class="work-section" aria-labelledby="secondary-heading">
-        <div class="section-head">
+        <div class="work-section-head">
           <div>
             <p class="micro-label">Experiments &amp; Additional Builds</p>
-            <h2 id="secondary-heading" class="section-title">Specialized Systems, Tooling &amp; Research Models</h2>
+            <h2 id="secondary-heading" class="section-title">Additional Projects</h2>
           </div>
           <span class="micro-label tabular-nums">${padNum(flagshipProjects.length + 1)} — ${padNum(projects.length)}</span>
         </div>
 
-        <div class="work-secondary-grid">
+        <div class="work-archive-list">
           ${secondaryProjects.map((p, idx) => `
-            <article id="${esc(p.id)}" class="work-secondary-card">
-              <div class="work-card-top">
-                <div class="work-meta-left">
-                  <span class="work-index">${padNum(idx + flagshipProjects.length + 1)}</span>
+            <article id="${esc(p.id)}" class="work-archive-row">
+              <div class="work-identity">
+                <div class="work-meta micro-label tabular-nums">
+                  <span>${padNum(idx + flagshipProjects.length + 1)}</span>
                   <span aria-hidden="true">·</span>
                   <span>${esc(p.category)}</span>
                   <span aria-hidden="true">·</span>
                   <span>${esc(p.year)}</span>
                 </div>
-                <div>
-                  <h3 class="work-card-title">${esc(p.title)}</h3>
-                  <p class="work-subtitle">${esc(p.subtitle)}</p>
-                </div>
-                <p class="prose-body">${esc(p.description)}</p>
+                <h3 class="work-card-title">${esc(p.title)}</h3>
+                <p class="work-subtitle">${esc(p.subtitle)}</p>
               </div>
 
-              <div class="work-card-foot">
-                <div class="work-tech">${p.technologies.map(t => esc(t)).join(' · ')}</div>
-                ${p.repoUrl ? `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-action">GitHub ↗</a>` : ''}
+              <div class="work-detail">
+                <p class="prose-body">${esc(p.description)}</p>
+                <div class="work-archive-foot">
+                  <div class="work-tech">${p.technologies.map(t => esc(t)).join(', ')}</div>
+                  ${p.repoUrl ? `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-action">GitHub ↗</a>` : ''}
+                </div>
               </div>
             </article>
           `).join('')}
@@ -672,47 +667,53 @@ function generateAboutPage() {
   <main id="main-content" class="page-shell">
     <div class="px-frame">
       <header class="page-header">
-        <p class="kicker">
+        <p class="kicker rise-1">
           <span class="kicker-line" aria-hidden="true"></span>
           <span>Background</span>
         </p>
         <div class="page-header-grid">
-          <h1 class="page-title">About</h1>
-          <p class="prose-lead">
-            Education, focus areas, and independent work.
+          <h1 class="page-title rise-2">About</h1>
+          <p class="prose-lead rise-2">
+            ${esc(about.lead || 'Education, focus areas, and independent work.')}
           </p>
         </div>
       </header>
 
-      <section class="about-section">
+      <section class="about-section" aria-labelledby="about-overview-heading">
         <div class="about-split">
           <div>
-            <h2 class="micro-label">Education</h2>
-            <div class="edu-rail">
-              ${educationList.map(edu => `
-                <div class="edu-item">
-                  <span class="micro-label tabular-nums">${esc(edu.period)}</span>
-                  <div class="edu-school">${esc(edu.institution)}</div>
-                  <div class="edu-degree">${esc(edu.degree)}</div>
-                  ${edu.detail ? `<p class="prose-body">${esc(edu.detail)}</p>` : ''}
-                </div>
-              `).join('')}
-            </div>
+            <h2 id="about-overview-heading" class="micro-label">Overview</h2>
           </div>
 
           <div class="about-narrative">
-            <p class="about-lead">${esc(about.lead)}</p>
             ${(about.paragraphs || []).map(p => `<p class="prose-body">${esc(p)}</p>`).join('')}
           </div>
         </div>
       </section>
 
-      <section class="about-section" aria-labelledby="capabilities-heading">
-        <div class="section-head">
+      <section class="about-section" aria-labelledby="about-edu-heading">
+        <div class="about-split">
           <div>
-            <p class="micro-label">Technical Focus</p>
-            <h2 id="capabilities-heading" class="section-title">Tools &amp; Areas of Work</h2>
+            <h2 id="about-edu-heading" class="micro-label">Education</h2>
           </div>
+
+          <div class="edu-strip">
+            ${educationList.map(edu => `
+              <div class="edu-item">
+                <span class="micro-label tabular-nums">${esc(edu.period)}</span>
+                <div class="edu-school">${esc(edu.institution)}</div>
+                <div class="edu-degree">${esc(edu.degree)}</div>
+                ${edu.detail ? `<p class="prose-body">${esc(edu.detail)}</p>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="capabilities-heading">
+        <div class="about-section-head">
+          <p class="micro-label">Technical Focus</p>
+          <h2 id="capabilities-heading" class="section-title">Tools &amp; Areas of Work</h2>
         </div>
 
         <div class="cap-table">
@@ -722,18 +723,16 @@ function generateAboutPage() {
                 <h3 class="cap-name">${esc(c.discipline)}</h3>
                 <p class="cap-desc">${esc(c.description)}</p>
               </div>
-              <div class="cap-skills">${c.skills.map(s => esc(s)).join(' &nbsp;·&nbsp; ')}</div>
+              <div class="cap-skills">${c.skills.map(s => esc(s)).join(', ')}</div>
             </div>
           `).join('')}
         </div>
       </section>
 
       <section class="about-section" aria-labelledby="beyond-heading">
-        <div class="section-head">
-          <div>
-            <p class="micro-label">Side Projects &amp; Writing</p>
-            <h2 id="beyond-heading" class="section-title">Outside Research</h2>
-          </div>
+        <div class="about-section-head">
+          <p class="micro-label">Side Projects &amp; Writing</p>
+          <h2 id="beyond-heading" class="section-title">Outside Research</h2>
         </div>
 
         <div class="beyond-grid">
@@ -836,7 +835,7 @@ function generateContactPage() {
 
           <div>
             <span class="micro-label" style="display:block;margin-bottom:0.65rem;">Profiles &amp; Writing</span>
-            ${portfolioData.socials.map(s => `
+            ${portfolioData.socials.filter(s => s.name !== 'Cal.com').map(s => `
               <div class="social-row">
                 <span>${esc(s.name)}</span>
                 <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="link-subtle" style="color:var(--ink);">${esc(s.handle)} ↗</a>
@@ -863,24 +862,14 @@ function generateContactPage() {
             </div>
 
             <div class="field-group">
-              <label for="form-topic" class="micro-label">Topic</label>
-              <select id="form-topic" name="topic" class="field-input">
-                <option value="General Inquiry">General Inquiry</option>
-                <option value="Internship / Engineering Role">Internship / Engineering Role</option>
-                <option value="Research Collaboration">Research Collaboration</option>
-                <option value="Project / Technical Question">Project / Technical Question</option>
-              </select>
-            </div>
-
-            <div class="field-group">
               <label for="form-message" class="micro-label">Message <span aria-hidden="true">*</span></label>
-              <textarea id="form-message" name="message" rows="6" required aria-required="true" class="field-input" placeholder="Share details regarding your inquiry, project, or question..."></textarea>
+              <textarea id="form-message" name="message" rows="5" required aria-required="true" class="field-input" placeholder="Share details regarding your inquiry, project, or question..."></textarea>
             </div>
 
             <div class="consent-box">
               <input type="checkbox" id="form-consent" name="consent" required aria-required="true" />
               <label for="form-consent">
-                I voluntarily submit this information and acknowledge that it will be used solely to respond to my inquiry, in accordance with the <a href="/privacy.html">Privacy Policy</a>. <span aria-hidden="true">*</span>
+                I voluntarily submit this information and acknowledge that it will be used solely to respond to my inquiry, in accordance with the <a href="/privacy.html">Privacy Policy</a>.
               </label>
             </div>
 
@@ -958,7 +947,7 @@ function generatePrivacyPage() {
             <span>Legal &amp; Governance</span>
           </p>
           <h1 class="page-title">Privacy Policy</h1>
-          <p class="micro-label tabular-nums">Last updated: November 2026</p>
+          <p class="micro-label tabular-nums">Last updated: December 2026</p>
         </header>
 
         <article class="prose-custom">

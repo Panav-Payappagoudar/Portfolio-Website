@@ -13,12 +13,15 @@ async function generateOGImage() {
     const manropeBoldPath = path.join(__dirname, '..', 'node_modules', '@fontsource', 'manrope', 'files', 'manrope-latin-700-normal.woff');
     const interRegPath = path.join(__dirname, '..', 'node_modules', '@fontsource', 'inter', 'files', 'inter-latin-400-normal.woff');
     const interMedPath = path.join(__dirname, '..', 'node_modules', '@fontsource', 'inter', 'files', 'inter-latin-500-normal.woff');
+    const ensoPath = path.join(__dirname, '..', 'public', 'android-chrome-192x192.png');
 
-    const [fontBoldBuffer, fontRegBuffer, fontMedBuffer] = await Promise.all([
+    const [fontBoldBuffer, fontRegBuffer, fontMedBuffer, ensoBuffer] = await Promise.all([
         fs.readFile(manropeBoldPath),
         fs.readFile(interRegPath),
         fs.readFile(interMedPath),
+        fs.readFile(ensoPath),
     ]);
+    const ensoDataUri = `data:image/png;base64,${ensoBuffer.toString('base64')}`;
 
     const svg = await satori(
         {
@@ -70,7 +73,7 @@ async function generateOGImage() {
                                             textTransform: 'uppercase',
                                             color: '#6E6E74',
                                         },
-                                        children: 'Panav Payappagoudar · India'
+                                        children: 'Panav Payappagoudar · Software & Applied AI'
                                     }
                                 }
                             ]
@@ -162,14 +165,39 @@ async function generateOGImage() {
                                     props: {
                                         style: {
                                             display: 'flex',
-                                            fontFamily: 'Manrope',
-                                            fontSize: 20,
-                                            fontWeight: 700,
-                                            color: '#0B0B0C',
-                                            letterSpacing: '-0.025em',
+                                            alignItems: 'center',
+                                            gap: '12px',
                                         },
-                                        children: 'panav.xyz'
-                                    }
+                                        children: [
+                                            {
+                                                type: 'img',
+                                                props: {
+                                                    src: ensoDataUri,
+                                                    width: 26,
+                                                    height: 26,
+                                                    style: {
+                                                        width: '26px',
+                                                        height: '26px',
+                                                        objectFit: 'contain',
+                                                    },
+                                                },
+                                            },
+                                            {
+                                                type: 'div',
+                                                props: {
+                                                    style: {
+                                                        display: 'flex',
+                                                        fontFamily: 'Manrope',
+                                                        fontSize: 20,
+                                                        fontWeight: 700,
+                                                        color: '#0B0B0C',
+                                                        letterSpacing: '-0.025em',
+                                                    },
+                                                    children: 'panav.xyz',
+                                                },
+                                            },
+                                        ],
+                                    },
                                 }
                             ]
                         }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth bg-[#F9F9F9] text-[#111111]">
+<html lang="en">
 <head>
   
     <meta charset="UTF-8">
@@ -42,14 +42,13 @@
     <meta name="twitter:description" content="Verified hackathon results, open-source selections, and training programs earned by Panav Payappagoudar.">
     <meta name="twitter:image" content="https://panav.xyz/og-image.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://panav.xyz/#website","name":"Panav Payappagoudar","url":"https://panav.xyz/","author":{"@id":"https://panav.xyz/#person"},"publisher":{"@id":"https://panav.xyz/#person"}},{"@type":"Person","@id":"https://panav.xyz/#person","name":"Panav Payappagoudar","url":"https://panav.xyz/","email":"mailto:panav.p@proton.me","jobTitle":"Computer Science Undergraduate & Applied ML Engineer","description":"Building software across applied machine learning, distributed systems, and embedded robotics.","affiliation":{"@type":"CollegeOrUniversity","name":"VIT-AP University"},"knowsAbout":["Applied Machine Learning","Computer Vision","Distributed Systems","Remote Sensing & Geospatial Analysis","Embedded Robotics","Rust","Python"],"sameAs":["https://github.com/Panav-Payappagoudar","https://linkedin.com/in/panav-payappagoudar","https://panav-payappagoudar.medium.com/","https://cal.com/panav-payappagoudar/consulting"]},{"@type":"WebPage","@id":"https://panav.xyz/achievements#webpage","url":"https://panav.xyz/achievements","name":"Achievements & Recognition | Panav Payappagoudar","description":"Verified hackathon results, open-source selections, and training programs earned by Panav Payappagoudar.","isPartOf":{"@id":"https://panav.xyz/#website"},"about":{"@id":"https://panav.xyz/#person"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://panav.xyz/#website","name":"Panav Payappagoudar","url":"https://panav.xyz/","author":{"@id":"https://panav.xyz/#person"},"publisher":{"@id":"https://panav.xyz/#person"}},{"@type":"Person","@id":"https://panav.xyz/#person","name":"Panav Payappagoudar","url":"https://panav.xyz/","email":"mailto:panav.p@proton.me","jobTitle":"Computer Science Undergraduate & Applied ML Engineer","description":"Building software across applied machine learning, distributed systems, and embedded robotics.","address":{"@type":"PostalAddress","addressCountry":"IN"},"affiliation":{"@type":"CollegeOrUniversity","name":"VIT-AP University"},"knowsAbout":["Applied Machine Learning","Retrieval-Augmented Generation (RAG)","Computer Vision","Distributed Systems","Remote Sensing & Geospatial Analysis","Embedded Robotics","Rust","Python"],"award":["Selected Fellow — Aspire Leaders Program Cohort 4 (Aspire Institute, Oct 2026)","Summer Scholar — Amazon ML Summer School ’26 (135,000+ applicants, ~2.2% acceptance)","1st Place Winner — SimVerse ’25 (Gravity Sandbox)","Top 2% (23/1,290) — Microsoft Triwizardathon (SecureX)","Top 5 Finalist — Radiothon ’26 (ClaimAgent)","Double Finalist — IIT Bombay Techfest (Aarohan & AWS ImpactX)"],"sameAs":["https://github.com/Panav-Payappagoudar","https://linkedin.com/in/panav-payappagoudar","https://leetcode.com/u/Panav-Payappagoudar/","https://panav-payappagoudar.medium.com/","https://cal.com/panav-payappagoudar/consulting","https://panav-payappagoudar.github.io/"]},{"@type":"WebPage","@id":"https://panav.xyz/achievements#webpage","url":"https://panav.xyz/achievements","name":"Achievements & Recognition | Panav Payappagoudar","description":"Verified hackathon results, open-source selections, and training programs earned by Panav Payappagoudar.","isPartOf":{"@id":"https://panav.xyz/#website"},"about":{"@id":"https://panav.xyz/#person"}}]}</script>
     <script>(()=>{try{if(localStorage.getItem('panav-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}}catch{}})();</script>
     <link rel="stylesheet" href="/src/index.css">
   
 </head>
-<body class="antialiased bg-[#F9F9F9] text-[#111111] min-h-screen flex flex-col justify-between selection:bg-[#111111] selection:text-white">
+<body>
   
-    <!-- Conditional non-blocking loader (displayed only if loading exceeds ~300ms) -->
     <div id="site-loader" class="site-loader" aria-hidden="true" role="status" aria-live="polite">
       <div class="site-loader-inner">
         <span class="site-loader-label">Panav Payappagoudar</span>
@@ -59,15 +58,10 @@
       </div>
     </div>
 
-    <!-- Non-blocking top progress bar -->
     <div id="page-progress-bar" class="page-progress-bar" aria-hidden="true"></div>
 
-    <!-- Skip to main content -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-sans focus:font-medium focus:rounded-[6px] focus:outline-none shadow-lg">
-      Skip to content
-    </a>
+    <a href="#main-content" class="sr-only">Skip to content</a>
 
-    <!-- Top Navigation Bar (Wordmark + Theme Toggle + Minimal Overlay Trigger) -->
     <nav class="nav" id="main-nav" aria-label="Main Navigation">
       <a href="/" class="nav-brand" aria-label="Panav Payappagoudar Homepage">
         <span class="nav-wordmark">Panav Payappagoudar</span>
@@ -75,16 +69,15 @@
 
       <div class="nav-controls">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
-          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
         </button>
 
-        <!-- Minimal Overlay Trigger (Morphs cleanly to X when active) -->
         <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-overlay">
           <span></span>
           <span></span>
@@ -93,7 +86,6 @@
       </div>
     </nav>
 
-    <!-- Full-Screen Minimalist Navigation Overlay -->
     <div id="nav-overlay" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
       <nav class="nav-overlay-nav" aria-label="Primary pages">
         <ul class="nav-overlay-list">
@@ -139,243 +131,131 @@
     </div>
   
 
-  <main id="main-content" class="flex-grow pt-24 sm:pt-32">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 py-10 sm:py-12 text-left">
-      <!-- Page Header -->
-      <header class="mb-12 sm:mb-14 pb-8 border-b border-neutral-200 space-y-3 sm:space-y-4">
-        <p class="text-sm font-sans font-medium text-neutral-500">Recognition &amp; Programs</p>
-        <h1 class="font-heading page-title font-bold tracking-tight text-[#111111]">Achievements</h1>
-        <p class="font-sans body-copy text-neutral-600 max-w-2xl font-normal">
-          Hackathon placements, competitive program selections, and technical milestones across undergraduate study.
+  <main id="main-content" class="page-shell">
+    <div class="px-frame">
+      <header class="page-header">
+        <p class="kicker">
+          <span class="kicker-line" aria-hidden="true"></span>
+          <span>Recognition &amp; Programs</span>
         </p>
+        <div class="page-header-grid">
+          <h1 class="page-title">Achievements</h1>
+          <p class="prose-lead">
+            Hackathon placements, competitive program selections, and technical milestones across undergraduate study.
+          </p>
+        </div>
       </header>
 
-      <!-- Editorial Chronological List -->
-      <div class="divide-y divide-neutral-200 border-b border-neutral-200">
+      <div class="ach-list">
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">01</span>
-                <span aria-hidden="true">·</span>
-                <span>Jul 2026</span>
-              </div>
-              <div class="font-medium text-neutral-600">
-                Selected &amp; Completed
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">01</span>
+            <span class="ach-date">Oct 2026</span>
+            <div class="ach-body">
+              <h2 class="ach-title">Aspire Leaders Program — Cohort 4</h2>
+              <div class="ach-org">Aspire Institute</div>
+              <p class="ach-detail">Selected for the six-week global leadership program founded at Harvard University.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                Amazon ML Summer School ’26
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                Amazon
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                Selected from over 135,000 applicants (~2.2% acceptance rate) for machine learning coursework and sessions led by Amazon Applied Scientists.
-              </p>
-            </div>
+            <span class="ach-status ">Selected Fellow</span>
           </article>
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">02</span>
-                <span aria-hidden="true">·</span>
-                <span>2025</span>
-              </div>
-              <div class="font-semibold text-[#111111]">
-                Winner
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">02</span>
+            <span class="ach-date">Jul 2026</span>
+            <div class="ach-body">
+              <h2 class="ach-title">Amazon ML Summer School ’26</h2>
+              <div class="ach-org">Amazon</div>
+              <p class="ach-detail">Selected from over 135,000 applicants (~2.2% acceptance rate) for machine learning coursework and sessions led by Amazon Applied Scientists.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                SimVerse ’25 Hackathon — 1st Place
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                SimVerse
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                Won 1st place for Gravity Sandbox, a collaborative real-time N-body physics engine built with WebSockets and Three.js.
-              </p>
-            </div>
+            <span class="ach-status ">Selected &amp; Completed</span>
           </article>
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">03</span>
-                <span aria-hidden="true">·</span>
-                <span>2025</span>
-              </div>
-              <div class="font-medium text-neutral-600">
-                Finalist
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">03</span>
+            <span class="ach-date">2025</span>
+            <div class="ach-body">
+              <h2 class="ach-title">SimVerse ’25 Hackathon — 1st Place</h2>
+              <div class="ach-org">SimVerse</div>
+              <p class="ach-detail">Won 1st place for Gravity Sandbox, a collaborative real-time N-body physics engine built with WebSockets and Three.js.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                Microsoft Triwizardathon — Top 2% (23rd / 1,290)
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                Microsoft
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                Ranked 23rd out of 1,290 engineering teams for SecureX, a decentralized document management and Q&amp;A prototype using IPFS, Solidity, and LangChain.
-              </p>
-            </div>
+            <span class="ach-status is-winner">Winner</span>
           </article>
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">04</span>
-                <span aria-hidden="true">·</span>
-                <span>2026</span>
-              </div>
-              <div class="font-medium text-neutral-600">
-                Finalist
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">04</span>
+            <span class="ach-date">2025</span>
+            <div class="ach-body">
+              <h2 class="ach-title">Microsoft Triwizardathon — Top 2% (23rd / 1,290)</h2>
+              <div class="ach-org">Microsoft</div>
+              <p class="ach-detail">Ranked 23rd out of 1,290 engineering teams for SecureX, a decentralized document management and Q&amp;A prototype using IPFS, Solidity, and LangChain.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                Radiothon ’26 — Top 5
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                Radiothon
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                Placed Top 5 finalist with ClaimAgent, an automated clinical prior-authorization workflow prototype using Gemini 2.5 RAG and Playwright.
-              </p>
-            </div>
+            <span class="ach-status ">Finalist</span>
           </article>
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">05</span>
-                <span aria-hidden="true">·</span>
-                <span>2025 – 2026</span>
-              </div>
-              <div class="font-medium text-neutral-600">
-                Finalist
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">05</span>
+            <span class="ach-date">2026</span>
+            <div class="ach-body">
+              <h2 class="ach-title">Radiothon ’26 — Top 5</h2>
+              <div class="ach-org">Radiothon</div>
+              <p class="ach-detail">Placed Top 5 finalist with ClaimAgent, an automated clinical prior-authorization workflow prototype using Gemini 2.5 RAG and Playwright.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                IIT Bombay Techfest — Double Finalist
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                IIT Bombay
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                Reached the finals across both the Aarohan and AWS ImpactX competition tracks.
-              </p>
-            </div>
+            <span class="ach-status ">Finalist</span>
           </article>
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">06</span>
-                <span aria-hidden="true">·</span>
-                <span>2025</span>
-              </div>
-              <div class="font-medium text-neutral-600">
-                Finalist
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">06</span>
+            <span class="ach-date">2025 – 2026</span>
+            <div class="ach-body">
+              <h2 class="ach-title">IIT Bombay Techfest — Double Finalist</h2>
+              <div class="ach-org">IIT Bombay</div>
+              <p class="ach-detail">Reached the finals across both the Aarohan and AWS ImpactX competition tracks.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                Matrix Hackathon — Top 10
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                Matrix Hackathon
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                Finished inside the Top 10 teams in the Matrix Hackathon.
-              </p>
-            </div>
+            <span class="ach-status ">Finalist</span>
           </article>
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">07</span>
-                <span aria-hidden="true">·</span>
-                <span>2025 – 2026</span>
-              </div>
-              <div class="font-medium text-neutral-600">
-                Selected Contributor
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">07</span>
+            <span class="ach-date">2025</span>
+            <div class="ach-body">
+              <h2 class="ach-title">Matrix Hackathon — Top 10</h2>
+              <div class="ach-org">Matrix Hackathon</div>
+              <p class="ach-detail">Finished inside the Top 10 teams in the Matrix Hackathon.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                GirlScript Summer of Code (GSSoC ’25 &amp; ’26)
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                GirlScript Foundation
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                Selected across consecutive 2025 and 2026 open-source contribution cohorts.
-              </p>
-            </div>
+            <span class="ach-status ">Finalist</span>
           </article>
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">08</span>
-                <span aria-hidden="true">·</span>
-                <span>2024 – 2026</span>
-              </div>
-              <div class="font-medium text-neutral-600">
-                Track Record
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">08</span>
+            <span class="ach-date">2025 – 2026</span>
+            <div class="ach-body">
+              <h2 class="ach-title">GirlScript Summer of Code (GSSoC ’25 &amp; ’26)</h2>
+              <div class="ach-org">GirlScript Foundation</div>
+              <p class="ach-detail">Selected across consecutive 2025 and 2026 open-source contribution cohorts.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                Overall Hackathon Record
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                Collegiate &amp; National Events
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                1× Winner, 2× Runner-up, and 11× Finalist across university and national developer hackathons.
-              </p>
-            </div>
+            <span class="ach-status ">Selected Contributor</span>
           </article>
         
-          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-            <div class="md:col-span-4 space-y-1 text-sm font-sans">
-              <div class="flex items-center gap-2 text-neutral-500">
-                <span class="text-[#111111] font-medium">09</span>
-                <span aria-hidden="true">·</span>
-                <span>2025</span>
-              </div>
-              <div class="font-medium text-neutral-600">
-                Certified
-              </div>
+          <article class="ach-row">
+            <span class="ach-num">09</span>
+            <span class="ach-date">2024 – 2026</span>
+            <div class="ach-body">
+              <h2 class="ach-title">Overall Hackathon Record</h2>
+              <div class="ach-org">Collegiate &amp; National Events</div>
+              <p class="ach-detail">1× Winner, 2× Runner-up, and 11× Finalist across university and national developer hackathons.</p>
             </div>
-
-            <div class="md:col-span-8 space-y-2">
-              <h2 class="font-heading card-title font-bold text-[#111111] tracking-tight">
-                Six Sigma White Belt Certification
-              </h2>
-              <div class="text-sm font-sans font-medium text-neutral-500">
-                Quality Management
-              </div>
-              <p class="body-copy text-neutral-700 font-sans pt-1">
-                Completed introductory White Belt certification covering process improvement and quality control fundamentals.
-              </p>
+            <span class="ach-status ">Track Record</span>
+          </article>
+        
+          <article class="ach-row">
+            <span class="ach-num">10</span>
+            <span class="ach-date">2025</span>
+            <div class="ach-body">
+              <h2 class="ach-title">Six Sigma White Belt Certification</h2>
+              <div class="ach-org">Quality Management</div>
+              <p class="ach-detail">Completed introductory White Belt certification covering process improvement and quality control fundamentals.</p>
             </div>
+            <span class="ach-status ">Certified</span>
           </article>
         
       </div>
@@ -383,17 +263,17 @@
   </main>
 
   
-    <footer class="py-10 sm:py-12 border-t border-neutral-200 bg-[#FFFFFF] text-[13px] sm:text-sm font-sans text-neutral-500">
-      <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 text-left">
-        <div>
+    <footer class="site-footer">
+      <div class="px-frame">
+        <div class="footer-inner">
           <span>© 2024–2026 Panav Payappagoudar</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-          <a href="/privacy.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Privacy</a>
-          <a href="/terms.html" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Terms</a>
-          <a href="https://github.com/Panav-Payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">GitHub ↗</a>
-          <a href="https://linkedin.com/in/panav-payappagoudar" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">LinkedIn ↗</a>
-          <a href="https://panav-payappagoudar.medium.com/" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1">Medium ↗</a>
+          <div class="footer-links">
+            <a href="/privacy.html" class="link-subtle">Privacy</a>
+            <a href="/terms.html" class="link-subtle">Terms</a>
+            <a href="https://github.com/Panav-Payappagoudar" target="_blank" rel="noopener noreferrer" class="link-subtle">GitHub ↗</a>
+            <a href="https://linkedin.com/in/panav-payappagoudar" target="_blank" rel="noopener noreferrer" class="link-subtle">LinkedIn ↗</a>
+            <a href="https://panav-payappagoudar.medium.com/" target="_blank" rel="noopener noreferrer" class="link-subtle">Medium ↗</a>
+          </div>
         </div>
       </div>
     </footer>
