@@ -149,7 +149,7 @@ function buildEmailShell({ title, preheader, eyebrowLeft, eyebrowRight, contentH
   <style type="text/css">
     html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; -webkit-text-size-adjust: 100% !important; -ms-text-size-adjust: 100% !important; }
     table, td { mso-table-lspace: 0pt !important; mso-table-rspace: 0pt !important; }
-    a[x-apple-data-detectors], #MessageViewBody a, u + #body a { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
     @media only screen and (max-width: 600px) {
       .email-outer-pad { padding: 16px 10px 24px 10px !important; }
       .email-section-pad { padding-left: 20px !important; padding-right: 20px !important; }
@@ -197,11 +197,18 @@ function buildEmailShell({ title, preheader, eyebrowLeft, eyebrowRight, contentH
 
 function buildOwnerEmail({ smtpUser, recipientEmail, name, sanitizedHeaderName, email, safeTopic, message, clientIp, receivedAt }) {
   const greetingName = getGreetingName(sanitizedHeaderName);
-  const replyHref = escapeAttr(`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Re: ${safeTopic}`)}`);
+  const replySubject = safeTopic ? `Re: ${safeTopic}` : 'Re: Your inquiry on panav.xyz';
+  const emailSubject = safeTopic ? `${safeTopic} — ${sanitizedHeaderName}` : `New inquiry — ${sanitizedHeaderName}`;
+  const replyHref = escapeAttr(`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(replySubject)}`);
   const plainSnippet = message.replace(/\s+/g, ' ').trim().slice(0, 120);
   const safeName = validator.escape(name);
   const safeEmail = validator.escape(email);
-  const safeTopicHtml = validator.escape(safeTopic);
+  const topicRowHtml = safeTopic
+    ? `\n      <tr>
+        <td class="email-label-col" style="padding:11px 12px 11px 0;width:96px;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#66666E;">Topic</td>
+        <td style="padding:11px 0;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:14px;line-height:1.45;color:#0B0B0C;">${validator.escape(safeTopic)}</td>
+      </tr>`
+    : '';
   const safeReceivedAt = validator.escape(receivedAt);
   const safeIp = validator.escape(clientIp);
   const safeGreeting = validator.escape(greetingName);
@@ -218,12 +225,8 @@ function buildOwnerEmail({ smtpUser, recipientEmail, name, sanitizedHeaderName, 
       </tr>
       <tr>
         <td class="email-label-col" style="padding:11px 12px 11px 0;width:96px;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#66666E;">Email</td>
-        <td style="padding:11px 0;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:14px;line-height:1.45;color:#0B0B0C;word-break:break-all;overflow-wrap:anywhere;"><a href="mailto:${escapeAttr(email)}" style="color:#0B0B0C;text-decoration:underline;text-underline-offset:2px;">${safeEmail}</a></td>
-      </tr>
-      <tr>
-        <td class="email-label-col" style="padding:11px 12px 11px 0;width:96px;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#66666E;">Topic</td>
-        <td style="padding:11px 0;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:14px;line-height:1.45;color:#0B0B0C;">${safeTopicHtml}</td>
-      </tr>
+        <td style="padding:11px 0;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:14px;line-height:1.45;color:#0B0B0C;word-break:break-all;overflow-wrap:anywhere;"><a href="mailto:${escapeAttr(email)}" style="color:#0B0B0C;text-decoration:underline;text-underline-offset:2px;"><span style="color:#0B0B0C;text-decoration:underline;">${safeEmail}</span></a></td>
+      </tr>${topicRowHtml}
       <tr>
         <td class="email-label-col" style="padding:11px 12px 11px 0;width:96px;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#66666E;">Received</td>
         <td style="padding:11px 0;vertical-align:top;border-bottom:1px solid #E5E5E3;font-size:14px;line-height:1.45;color:#3E3E44;">${safeReceivedAt}</td>
@@ -240,7 +243,7 @@ function buildOwnerEmail({ smtpUser, recipientEmail, name, sanitizedHeaderName, 
     <table role="presentation" class="email-cta-table" cellpadding="0" cellspacing="0" border="0">
       <tr>
         <td style="background-color:#0B0B0C;">
-          <a href="${replyHref}" class="email-cta-btn" style="display:inline-block;padding:12px 20px;font-size:13px;font-weight:500;letter-spacing:0.01em;color:#F6F6F5;text-decoration:none;border:1px solid #0B0B0C;">Reply to ${safeGreeting} &rarr;</a>
+          <a href="${replyHref}" class="email-cta-btn" style="display:inline-block;padding:12px 20px;font-size:13px;font-weight:500;letter-spacing:0.01em;color:#F6F6F5;text-decoration:none;border:1px solid #0B0B0C;"><span style="color:#F6F6F5;text-decoration:none;">Reply to ${safeGreeting} &rarr;</span></a>
         </td>
       </tr>
     </table>
@@ -259,13 +262,13 @@ function buildOwnerEmail({ smtpUser, recipientEmail, name, sanitizedHeaderName, 
     from: `"${sanitizedHeaderName} via panav.xyz" <${smtpUser}>`,
     to: recipientEmail,
     replyTo: email,
-    subject: `${safeTopic} — ${sanitizedHeaderName}`,
+    subject: emailSubject,
     text: [
       `NEW INQUIRY — PANAV.XYZ`,
       ``,
       `From: ${name}`,
       `Email: ${email}`,
-      `Topic: ${safeTopic}`,
+      ...(safeTopic ? [`Topic: ${safeTopic}`] : []),
       `Received: ${receivedAt}`,
       `Client IP: ${clientIp}`,
       ``,
@@ -276,7 +279,7 @@ function buildOwnerEmail({ smtpUser, recipientEmail, name, sanitizedHeaderName, 
       `Sent via ${SITE_URL}/contact`
     ].join('\n'),
     html: buildEmailShell({
-      title: `${safeTopic} — ${sanitizedHeaderName}`,
+      title: emailSubject,
       preheader: `${name}: ${plainSnippet}`,
       eyebrowLeft: 'panav.xyz',
       eyebrowRight: 'Inbound Inquiry',
@@ -289,7 +292,8 @@ function buildOwnerEmail({ smtpUser, recipientEmail, name, sanitizedHeaderName, 
 function buildAcknowledgmentEmail({ smtpUser, replyToEmail, name, sanitizedHeaderName, email, safeTopic, message, receivedAt }) {
   const greetingName = getGreetingName(sanitizedHeaderName);
   const safeGreeting = validator.escape(greetingName);
-  const safeTopicHtml = validator.escape(safeTopic);
+  const boxLabel = safeTopic ? validator.escape(safeTopic) : 'Message';
+  const emailSubject = safeTopic ? `Message received — ${safeTopic}` : 'Message received — Panav Payappagoudar';
   const safeReceivedAt = validator.escape(receivedAt);
   const messageHtml = escapeHtmlWithBreaks(message);
 
@@ -297,7 +301,7 @@ function buildAcknowledgmentEmail({ smtpUser, replyToEmail, name, sanitizedHeade
     <h1 style="margin:0 0 20px 0;font-size:24px;font-weight:600;letter-spacing:-0.025em;line-height:1.25;color:#0B0B0C;">Message received</h1>
 
     <p style="margin:0 0 14px 0;font-size:14px;line-height:1.7;color:#0B0B0C;">Hi ${safeGreeting},</p>
-    <p style="margin:0 0 14px 0;font-size:14px;line-height:1.7;color:#3E3E44;">Thanks for getting in touch through <a href="${SITE_URL}" style="color:#0B0B0C;text-decoration:underline;text-underline-offset:2px;">panav.xyz</a>. I've received your message and will reply directly once I've had a chance to read through it.</p>
+    <p style="margin:0 0 14px 0;font-size:14px;line-height:1.7;color:#3E3E44;">Thanks for getting in touch through <a href="${SITE_URL}" style="color:#0B0B0C;text-decoration:underline;text-underline-offset:2px;"><span style="color:#0B0B0C;text-decoration:underline;">panav.xyz</span></a>. I've received your message and will reply directly once I've had a chance to read through it.</p>
     <p style="margin:0 0 22px 0;font-size:14px;line-height:1.7;color:#3E3E44;">For your records, here is a copy of what you submitted:</p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#F6F6F5;border:1px solid #E5E5E3;border-collapse:collapse;margin-bottom:24px;">
@@ -305,7 +309,7 @@ function buildAcknowledgmentEmail({ smtpUser, replyToEmail, name, sanitizedHeade
         <td style="padding:12px 20px;border-bottom:1px solid #E5E5E3;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
             <tr>
-              <td align="left" class="email-stack-cell" style="font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#66666E;line-height:1.4;">${safeTopicHtml}</td>
+              <td align="left" class="email-stack-cell" style="font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#66666E;line-height:1.4;">${boxLabel}</td>
               <td align="right" class="email-stack-cell" style="font-size:11px;color:#66666E;line-height:1.4;">${safeReceivedAt}</td>
             </tr>
           </table>
@@ -316,7 +320,7 @@ function buildAcknowledgmentEmail({ smtpUser, replyToEmail, name, sanitizedHeade
       </tr>
     </table>
 
-    <p style="margin:0 0 26px 0;font-size:13px;line-height:1.65;color:#66666E;">If you'd like to add more context, simply reply to this email. For time-sensitive discussions, you can also <a href="${CAL_URL}" style="color:#0B0B0C;text-decoration:underline;text-underline-offset:2px;">schedule a time directly</a>.</p>
+    <p style="margin:0 0 26px 0;font-size:13px;line-height:1.65;color:#66666E;">If you'd like to add more context, simply reply to this email. For time-sensitive discussions, you can also <a href="${CAL_URL}" target="_blank" rel="noopener noreferrer" style="color:#0B0B0C;font-weight:600;text-decoration:underline;text-underline-offset:3px;"><span style="color:#0B0B0C;font-weight:600;text-decoration:underline;">schedule a time directly &#8599;</span></a>.</p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-top:1px solid #E5E5E3;border-collapse:collapse;">
       <tr>
@@ -329,14 +333,14 @@ function buildAcknowledgmentEmail({ smtpUser, replyToEmail, name, sanitizedHeade
   `;
 
   const footerHtml = `
-    <p style="margin:0;font-size:11px;line-height:1.6;color:#66666E;">This is an automated confirmation sent because this email address was submitted on <a href="${SITE_URL}/contact" style="color:#66666E;text-decoration:underline;">panav.xyz/contact</a>. If this wasn't you, you can safely disregard it.</p>
+    <p style="margin:0;font-size:11px;line-height:1.6;color:#66666E;">This is an automated confirmation sent because this email address was submitted on <a href="${SITE_URL}/contact" style="color:#66666E;text-decoration:underline;"><span style="color:#66666E;text-decoration:underline;">panav.xyz/contact</span></a>. If this wasn't you, you can safely disregard it.</p>
   `;
 
   return {
     from: `"Panav Payappagoudar" <${smtpUser}>`,
     to: email,
     replyTo: replyToEmail,
-    subject: `Message received — ${safeTopic}`,
+    subject: emailSubject,
     headers: {
       'Auto-Submitted': 'auto-replied',
       'X-Auto-Response-Suppress': 'All',
@@ -349,7 +353,7 @@ function buildAcknowledgmentEmail({ smtpUser, replyToEmail, name, sanitizedHeade
       ``,
       `For your records, here is a copy of what you submitted:`,
       ``,
-      `Topic: ${safeTopic}`,
+      ...(safeTopic ? [`Topic: ${safeTopic}`] : []),
       `Sent: ${receivedAt}`,
       ``,
       `${message}`,
@@ -363,7 +367,7 @@ function buildAcknowledgmentEmail({ smtpUser, replyToEmail, name, sanitizedHeade
       `Automated confirmation for ${name} (${email}). If you did not submit this form, you can safely disregard this email.`
     ].join('\n'),
     html: buildEmailShell({
-      title: `Message received — ${safeTopic}`,
+      title: emailSubject,
       preheader: `Thanks for reaching out via panav.xyz. I've received your message and will reply directly.`,
       eyebrowLeft: 'Panav Payappagoudar',
       eyebrowRight: 'Confirmation',
@@ -655,7 +659,7 @@ export async function handler(event) {
     // 10. Send Owner Notification + Sender Acknowledgment Emails (bounded network timeouts)
     const smtpUser = process.env.EMAIL_USER.trim();
     const sanitizedHeaderName = sanitizeHeaderValue(name) || 'Visitor';
-    const safeTopic = topic || 'General Inquiry';
+    const safeTopic = typeof topic === 'string' ? topic.trim() : '';
     const rawRecipient = (process.env.NOTIFICATION_EMAIL || smtpUser || CONTACT_EMAIL).trim();
     const recipientEmail = validator.isEmail(rawRecipient) ? rawRecipient : smtpUser;
     const rawAckReplyTo = (process.env.NOTIFICATION_EMAIL || CONTACT_EMAIL).trim();
