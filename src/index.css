@@ -1808,19 +1808,37 @@ altcha-widget,
   align-items: center;
 }
 
+@keyframes altchaSwapIn {
+  from { opacity: 0; transform: scale(0.84); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 #altcha-widget .altcha-checkbox {
   width: 17px;
   height: 17px;
-  display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+#altcha-widget .altcha-checkbox:not(.altcha-hidden) {
+  display: flex;
+}
+
+#altcha-widget .altcha-hidden {
+  display: none !important;
+}
+
+#altcha-widget [data-state="verified"] .altcha-checkbox {
+  animation: altchaSwapIn 0.24s var(--ease-out) both;
 }
 
 #altcha-widget .altcha-main > svg {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
+  display: block;
+  animation: altchaSwapIn 0.2s var(--ease-out) both;
 }
 
 altcha-widget .altcha-spinner { transform-box: view-box; transform-origin: 12px 12px; }
