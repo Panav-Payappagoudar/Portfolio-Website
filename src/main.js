@@ -853,11 +853,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const toTagColors = readTagColors();
         copyEmailTag.style.transition = '';
 
-        // 3. Gradual, unhurried surface fill & two-stage non-overlapping text glide
+        // 3. Gradual forward fill & slightly brisker return transition
         if (typeof copyEmailTag.animate === 'function') {
           copyEmailTag.animate(
             [fromTagColors, toTagColors],
-            { duration: 760, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' }
+            {
+              duration: toCopied ? 760 : 460,
+              easing: toCopied ? 'cubic-bezier(0.45, 0, 0.25, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)'
+            }
           );
         }
 
@@ -887,7 +890,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const defaultMidFlight = fromDefault.opacity > 0.05;
           doneTagLabel.animate(
             [fromDone, { opacity: 0, transform: 'translate3d(0, 10px, 0)' }],
-            { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' }
+            { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' }
           );
           defaultTagLabel.animate(
             [
@@ -895,8 +898,8 @@ document.addEventListener('DOMContentLoaded', () => {
               { opacity: 1, transform: 'translate3d(0, 0, 0)' }
             ],
             {
-              duration: 540,
-              delay: defaultMidFlight ? 0 : 220,
+              duration: 340,
+              delay: defaultMidFlight ? 0 : 110,
               easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
               fill: 'backwards'
             }
@@ -933,10 +936,120 @@ document.addEventListener('DOMContentLoaded', () => {
           copyResetTimer = setTimeout(() => {
             copyResetTimer = null;
             setCopiedVisualState(false);
-          }, 2600);
+          }, 1850);
         } catch (err) {
           console.warn('Clipboard copy unavailable:', err);
         }
+      }, { signal });
+    }
+
+    // 8a-2. Contact Page: Frame-by-Frame Pixel-Drawn Handwritten Two-Stroke Pen Tick
+    const consentCheckbox = document.getElementById('form-consent');
+    const consentControl = consentCheckbox?.closest('.consent-control');
+    const consentVisual = consentControl?.querySelector('.consent-visual');
+    const consentPath = consentVisual?.querySelector('svg path');
+    let resetConsentVisual = null;
+    if (consentCheckbox && consentControl && consentVisual && consentPath) {
+      consentControl.classList.add('is-js');
+      const measuredLen = typeof consentPath.getTotalLength === 'function'
+        ? consentPath.getTotalLength()
+        : 26.75;
+      const STROKE_LEN = measuredLen > 0 ? measuredLen : 26.75;
+      const REST_OFFSET = Math.ceil(STROKE_LEN + 3);
+      const CORNER_P = 0.308;
+
+      consentPath.style.transition = 'none';
+      consentPath.style.strokeDasharray = `${REST_OFFSET}px`;
+
+      let progress = consentCheckbox.checked ? 1 : 0;
+      let startProgress = progress;
+      let animRaf = null;
+      let animStartTime = 0;
+
+      const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOutQuad = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+
+      const renderProgress = (p) => {
+        const clamped = Math.max(0, Math.min(1, p));
+        progress = clamped;
+        if (clamped <= 0.002) {
+          consentPath.style.opacity = '0';
+          consentPath.style.strokeDashoffset = `${REST_OFFSET}px`;
+        } else {
+          consentPath.style.opacity = '1';
+          const offsetPx = STROKE_LEN * (1 - clamped);
+          consentPath.style.strokeDashoffset = `${Math.max(0, offsetPx).toFixed(2)}px`;
+        }
+      };
+
+      const cancelTickRaf = () => {
+        if (animRaf !== null) {
+          cancelAnimationFrame(animRaf);
+          animRaf = null;
+        }
+      };
+
+      resetConsentVisual = () => {
+        cancelTickRaf();
+        renderProgress(0);
+      };
+
+      signal.addEventListener('abort', cancelTickRaf, { once: true });
+      renderProgress(progress);
+
+      const runTickAnimation = (toChecked) => {
+        cancelTickRaf();
+        const targetProgress = toChecked ? 1 : 0;
+        startProgress = progress;
+        if (Math.abs(targetProgress - startProgress) < 0.005) {
+          renderProgress(targetProgress);
+          return;
+        }
+
+        const totalDuration = toChecked ? 660 : 420;
+        animStartTime = 0;
+
+        const step = (now) => {
+          if (signal.aborted) return;
+          if (!animStartTime) animStartTime = now;
+          const elapsed = now - animStartTime;
+          const u = Math.min(1, elapsed / totalDuration);
+
+          if (toChecked) {
+            if (startProgress < CORNER_P) {
+              // Phase 1 (0..38%): Top-to-bottom downstroke -> Phase 2 (38..48%): natural corner pause -> Phase 3 (48..100%): diagonal side-upward stroke out
+              let nextP;
+              if (u <= 0.38) {
+                nextP = startProgress + (CORNER_P - startProgress) * easeOutCubic(u / 0.38);
+              } else if (u <= 0.48) {
+                nextP = CORNER_P + 0.014 * ((u - 0.38) / 0.10);
+              } else {
+                const cornerNow = CORNER_P + 0.014;
+                nextP = cornerNow + (1 - cornerNow) * easeOutCubic((u - 0.48) / 0.52);
+              }
+              renderProgress(nextP);
+            } else {
+              renderProgress(startProgress + (1 - startProgress) * easeOutCubic(u));
+            }
+          } else {
+            // Smooth reverse stroke retraction from tip back down past corner and off entry
+            const nextP = startProgress * (1 - easeInOutQuad(u));
+            renderProgress(nextP);
+          }
+
+          if (u < 1) {
+            animRaf = requestAnimationFrame(step);
+          } else {
+            animRaf = null;
+            renderProgress(targetProgress);
+          }
+        };
+
+        animRaf = requestAnimationFrame(step);
+      };
+
+      consentCheckbox.addEventListener('change', () => {
+        runTickAnimation(consentCheckbox.checked);
       }, { signal });
     }
 
@@ -1358,8 +1471,12 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
           contactForm.querySelectorAll('input:not([type="hidden"]), textarea').forEach((el) => {
-            if (el.type === 'checkbox') el.checked = false;
-            else el.value = '';
+            if (el.type === 'checkbox') {
+              el.checked = false;
+              if (el.id === 'form-consent' && resetConsentVisual) resetConsentVisual();
+            } else {
+              el.value = '';
+            }
           });
 
           showStatus('');
